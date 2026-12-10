@@ -10,7 +10,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview",
-    "prebuild": "node scripts/generate-course-meta.mjs"
+    "prebuild": "node scripts/generate-course-meta.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",
@@ -95,6 +96,7 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2",
     "vite": "^6.1.0",
-    "vite-plugin-pwa": "^0.21.1"
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.2.4"
   }
 }
