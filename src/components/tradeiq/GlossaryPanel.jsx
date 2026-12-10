@@ -12,10 +12,14 @@ export default function GlossaryPanel({ open, onClose, course }) {
   // definition when a term appears more than once.
   const glossary = React.useMemo(() => {
     const byTerm = new Map();
-    for (const entry of course?.glossary || []) {
-      if (!entry?.term) continue;
+    for (const raw of course?.glossary || []) {
+      if (!raw?.term) continue;
+      // Uploaded courses use either "def" (the documented key) or "definition"
+      // (what some generators emit). Normalise here so search and the expanded
+      // row both work instead of crashing on, or showing, an undefined def.
+      const entry = { term: String(raw.term), def: String(raw.def ?? raw.definition ?? "") };
       const existing = byTerm.get(entry.term);
-      if (!existing || (entry.def || "").length > (existing.def || "").length) {
+      if (!existing || entry.def.length > existing.def.length) {
         byTerm.set(entry.term, entry);
       }
     }
