@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { notifyDataChanged } from "@/lib/sync";
+import { notifyDataChanged, getDeviceId } from "@/lib/sync";
 import {
   COURSES,
   PASS_THRESHOLD,
@@ -45,6 +45,9 @@ const DEFAULT_PROGRESS = {
   last_assessment: null,
   assessment_history: [],
   srs_data: {},
+  // XP earned per device, so sync can add two devices' XP instead of keeping
+  // the larger total (see mergeXp). Maintained by save(); nothing else writes it.
+  xp_ledger: {},
   courses: {},
 };
 
@@ -88,6 +91,14 @@ export function ProgressProvider({ children }) {
     (updates) => {
       if (!progress) return null;
       const updated = ensureCourses({ ...progress, ...updates });
+      // Callers add XP by writing a new total_xp; book the gain to this device.
+      const xpGain = (updated.total_xp || 0) - (progress.total_xp || 0);
+      if (xpGain > 0) {
+        const device = getDeviceId();
+        const ledger = { ...(progress.xp_ledger || {}) };
+        ledger[device] = (Number(ledger[device]) || 0) + xpGain;
+        updated.xp_ledger = ledger;
+      }
       setProgress(updated);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
@@ -173,16 +184,23 @@ export function ProgressProvider({ children }) {
     [progress, getCourseProgress, saveCourseProgress, save]
   );
 
+  // Resets are stamped with reset_at so sync treats them as authoritative.
+  // Without the stamp the merge (which only ever adds) would restore everything
+  // from the cloud copy on the next sync, and the reset would silently undo
+  // itself. The reset is saved and pushed like any other change, rather than by
+  // deleting the key, so it reaches the account and other devices.
   const resetProgress = useCallback(() => {
+    const fresh = ensureCourses({ ...DEFAULT_PROGRESS, reset_at: new Date().toISOString() });
+    setProgress(fresh);
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
     } catch {}
-    setProgress(ensureCourses({ ...DEFAULT_PROGRESS }));
+    notifyDataChanged();
   }, []);
 
   const resetCourseProgress = useCallback((courseId) => {
     if (!progress) return;
-    saveCourseProgress(courseId, defaultCourseProgress());
+    saveCourseProgress(courseId, { ...defaultCourseProgress(), reset_at: new Date().toISOString() });
   }, [progress, saveCourseProgress]);
 
   const recordDailyComplete = useCallback(() => {

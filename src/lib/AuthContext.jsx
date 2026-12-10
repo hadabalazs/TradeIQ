@@ -43,16 +43,20 @@ export const AuthProvider = ({ children }) => {
     return () => sub.subscription.unsubscribe();
   }, [runSync]);
 
-  // When returning to the tab, push any pending local changes up and pull a
-  // fresh merge — but only reload if the merge added something. No forced
+  // When returning to the tab, merge with whatever other devices pushed while
+  // this one was away — but only reload if the merge added something. No forced
   // mid-session reloads for no reason.
+  //
+  // This used to push first and pull second. The push overwrote the cloud row
+  // with this device's snapshot, so the pull only ever read back its own data
+  // and the other devices' progress was gone from the cloud. syncOnLogin reads,
+  // merges and writes the union in one pass, so no separate push is needed.
   useEffect(() => {
     const onVisible = async () => {
       if (document.visibilityState !== 'visible') return;
       const uid = session?.user?.id;
       if (!uid) return;
       try {
-        await pushToCloud();
         const result = await syncOnLogin(uid);
         if (result === 'merged-changed') window.location.reload();
       } catch { /* ignore */ }

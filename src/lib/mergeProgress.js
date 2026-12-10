@@ -7,10 +7,32 @@
 // completed topics, quiz bests, streaks, XP and SRS history survive no matter
 // which device syncs when, or how often you redeploy.
 //
-// The rule for every field is "keep the better/union value", never "replace".
+// The rule for every field is "keep the better/union value", never "replace" —
+// with three deliberate exceptions, because a pure union cannot express a
+// learner REMOVING something:
+//
+//   1. Resets. A full reset stamps `reset_at` on the progress blob, a course
+//      reset stamps it on that course. When the two sides disagree, the side
+//      with the newer stamp wins outright for that scope; unioning would put the
+//      wiped progress straight back on the next sync.
+//   2. Deleted notes. Recorded as tombstones under NOTE_TOMBSTONES so a note
+//      deleted on one device is not resurrected by another.
+//   3. Removed course downloads. Recorded as tombstone records in the custom
+//      course list, for the same reason.
+//
+// XP is not a max either: two devices that each earned XP from the same total
+// must add up, not keep the larger. See mergeXp.
+
+// Reserved key inside the notes object: { [noteId]: deletedAtIso }.
+export const NOTE_TOMBSTONES = '__deleted__';
 
 function uniq(arr) {
   return Array.from(new Set(arr || []));
+}
+
+// ISO timestamps compare correctly as strings; a missing stamp sorts first.
+function newer(x, y) {
+  return String(x || '') > String(y || '');
 }
 
 // Assessment history entries are objects, so Set-based uniq won't collapse the
@@ -24,7 +46,15 @@ function dedupeByDate(entries) {
 }
 
 // Merge two per-course progress objects.
-function mergeCourse(a = {}, b = {}) {
+export function mergeCourse(a = {}, b = {}) {
+  // A course reset on one device must not be undone by the other device's
+  // pre-reset progress. The side that saw the newer reset is authoritative for
+  // the whole course. (Progress made on the other device after the reset but
+  // before it synced is lost — the price of a reset meaning anything at all.)
+  if ((a.reset_at || b.reset_at) && a.reset_at !== b.reset_at) {
+    return newer(a.reset_at, b.reset_at) ? { ...a } : { ...b };
+  }
+
   const out = { ...a, ...b };
   out.completed_topics = uniq([...(a.completed_topics || []), ...(b.completed_topics || [])]);
   out.passed_first_time = uniq([...(a.passed_first_time || []), ...(b.passed_first_time || [])]);
@@ -71,11 +101,38 @@ function mergeCourse(a = {}, b = {}) {
   return out;
 }
 
+function ledgerSum(ledger) {
+  return Object.values(ledger || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+}
+
+// XP as a per-device grow-only counter.
+//
+// Taking max(total_xp) undercounts: from a shared 100, device A earning 50 and
+// device B earning 30 must give 180, not 150. Each device records what it has
+// earned in `xp_ledger[deviceId]` (only ever increasing); XP from before the
+// ledger existed is the `base` — whatever part of a side's total its ledger
+// does not explain. Merging takes the per-device max of the ledger, the larger
+// base, and adds them up.
+export function mergeXp(a, b) {
+  const ledger = {};
+  for (const id of uniq([...Object.keys(a.xp_ledger || {}), ...Object.keys(b.xp_ledger || {})])) {
+    ledger[id] = Math.max(Number(a.xp_ledger?.[id]) || 0, Number(b.xp_ledger?.[id]) || 0);
+  }
+  const baseA = Math.max(0, (a.total_xp || 0) - ledgerSum(a.xp_ledger));
+  const baseB = Math.max(0, (b.total_xp || 0) - ledgerSum(b.xp_ledger));
+  return { total_xp: Math.max(baseA, baseB) + ledgerSum(ledger), xp_ledger: ledger };
+}
+
 // Merge two top-level progress blobs. Neither side is trusted as "newer" —
 // we take the union / max of everything.
 export function mergeProgress(a, b) {
   if (!a) return b || null;
   if (!b) return a;
+
+  // A full reset wins outright over everything recorded before it.
+  if ((a.reset_at || b.reset_at) && a.reset_at !== b.reset_at) {
+    return newer(a.reset_at, b.reset_at) ? a : b;
+  }
 
   const courses = {};
   for (const id of uniq([...Object.keys(a.courses || {}), ...Object.keys(b.courses || {})])) {
@@ -89,8 +146,8 @@ export function mergeProgress(a, b) {
     user_name: (b.user_name || a.user_name || ""),
     knowledge_level: b.knowledge_level || a.knowledge_level || "beginner",
     onboarded: !!(a.onboarded || b.onboarded),
+    ...mergeXp(a, b),
     // counters: take the max so nothing regresses.
-    total_xp: Math.max(a.total_xp || 0, b.total_xp || 0),
     streak_count: Math.max(a.streak_count || 0, b.streak_count || 0),
     best_streak: Math.max(a.best_streak || 0, b.best_streak || 0),
     // history: union of active/daily days; keep the latest markers.
@@ -136,24 +193,74 @@ export function mergeSrsCards(a, b) {
   return out;
 }
 
-// Merge custom (admin-published) courses by id; prefer the incoming version.
+// Merge downloaded (custom) course records.
+//
+// Records are keyed by course_id, not by their random local id: re-downloading
+// a course replaces its record with a new id, so keying on id made every
+// device's old copy survive alongside the new one. Per course the most recent
+// record wins — a download (created_date) or a removal tombstone (deleted_at).
+// Tombstones are kept in the list so the removal reaches every device; on a tie
+// the live record wins.
+function courseRecordTime(c) {
+  return String(c?._deleted ? c.deleted_at : c?.created_date || '');
+}
+
 export function mergeCustomCourses(a, b) {
   if (!a) return b || null;
   if (!b) return a;
-  const byId = {};
+  const byKey = new Map();
   for (const c of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
-    if (c && c.id) byId[c.id] = c;
+    if (!c || !(c.course_id || c.id)) continue;
+    const key = c.course_id || c.id;
+    const prev = byKey.get(key);
+    if (!prev) { byKey.set(key, c); continue; }
+    const tPrev = courseRecordTime(prev);
+    const tNext = courseRecordTime(c);
+    if (tNext > tPrev || (tNext === tPrev && prev._deleted && !c._deleted)) byKey.set(key, c);
   }
-  return Object.values(byId);
+  return [...byKey.values()];
 }
 
-// Merge notes objects (keyed by topic/lesson id); prefer the longer/newer note.
+// Merge lesson notes: { [lessonKey]: Note[] } plus the tombstone map.
+//
+// Notes on the same lesson from two devices are a union by note id — the old
+// "keep the longer value" rule compared String(array) lengths and silently
+// dropped one device's notes. Deleted ids are unioned too and filtered out, so
+// a deletion is not undone by a device that still has the note.
 export function mergeNotes(a, b) {
   if (!a) return b || null;
   if (!b) return a;
-  const out = { ...a };
-  for (const [k, v] of Object.entries(b)) {
-    if (!out[k] || String(v).length >= String(out[k]).length) out[k] = v;
+
+  const tombstones = { ...(a[NOTE_TOMBSTONES] || {}), ...(b[NOTE_TOMBSTONES] || {}) };
+  const out = {};
+  for (const key of uniq([...Object.keys(a), ...Object.keys(b)])) {
+    if (key === NOTE_TOMBSTONES) continue;
+    const va = a[key];
+    const vb = b[key];
+    if (Array.isArray(va) || Array.isArray(vb)) {
+      const byId = new Map();
+      for (const n of [...(Array.isArray(va) ? va : []), ...(Array.isArray(vb) ? vb : [])]) {
+        if (n?.id && !tombstones[n.id]) byId.set(n.id, n);
+      }
+      const notes = [...byId.values()].sort((x, y) =>
+        String(x.created_date || '').localeCompare(String(y.created_date || '')));
+      if (notes.length) out[key] = notes;
+    } else {
+      // Legacy plain-string note: no ids to union on, keep the longer one.
+      const pick = va == null ? vb : vb == null ? va : (String(vb).length >= String(va).length ? vb : va);
+      if (pick != null) out[key] = pick;
+    }
   }
+  if (Object.keys(tombstones).length) out[NOTE_TOMBSTONES] = tombstones;
   return out;
+}
+
+// Merge every synced column at once.
+export function mergeSnapshots(cloud, local) {
+  return {
+    progress: mergeProgress(cloud?.progress || null, local?.progress || null),
+    srs_cards: mergeSrsCards(cloud?.srs_cards || {}, local?.srs_cards || {}),
+    notes: mergeNotes(cloud?.notes || null, local?.notes || null),
+    custom_courses: mergeCustomCourses(cloud?.custom_courses || null, local?.custom_courses || null),
+  };
 }
