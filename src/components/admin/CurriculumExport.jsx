@@ -101,7 +101,7 @@ function buildCourseExportText(course) {
     text += `GLOSSARY\n`;
     text += `${"=".repeat(80)}\n\n`;
     course.glossary.forEach((g) => {
-      text += `${g.term}: ${g.def}\n\n`;
+      text += `${g.term}: ${g.def ?? g.definition ?? ""}\n\n`;
     });
   }
 
