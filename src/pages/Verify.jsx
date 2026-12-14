@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ShieldCheck, ShieldX, ShieldAlert, CheckCircle2, Award, Loader2 } from "lucide-react";
 import Logo from "@/components/tradeiq/Logo";
+import { academyName } from "@/lib/academies";
 import { verifyCertificate } from "@/lib/certificates";
 
 // SECURITY: this page previously rendered "Certificate Verified — this is a
@@ -59,12 +60,14 @@ export default function Verify() {
         </div>
         <h2 className="font-slab text-2xl text-tiq-ink font-bold mb-2">Certificate Verified</h2>
         <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-          This certificate was issued by TradeIQ Academy and is recorded in our register.
+          This certificate was issued by {academyName(c.issuer)}
+          {c.issuer && c.issuer !== "tradeiq" ? ", part of TradeIQ Academy," : ""} and is recorded in our register.
         </p>
 
         <dl className="text-left rounded-lg border border-tiq-border bg-tiq-mintLight/40 divide-y divide-tiq-border mb-6">
           {[
             ["Awarded to", c.learner_name],
+            ["Issued by", academyName(c.issuer)],
             ["Course", c.course_title],
             ["Final score", `${c.score}%`],
             ["Issued", new Date(c.issued_at).toLocaleDateString()],

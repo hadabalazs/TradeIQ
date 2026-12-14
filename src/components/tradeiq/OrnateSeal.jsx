@@ -18,9 +18,10 @@ import React from "react";
 // bytes inside the URI cannot be rewritten, so what exports is exactly what
 // renders. It also scopes the gradient ids to the image, so the three
 // certificate layouts that are mounted at once no longer share `#sealGold`.
-const SEAL_TEXT = "TRADEIQ ACADEMY · PROFESSIONAL CERTIFICATION · ";
-
-const SEAL_SVG = (() => {
+// The ring text names the issuing academy, so the seal is built per issuer and
+// cached — it is ~128 elements and every certificate layout renders it.
+function buildSealSvg(issuerName) {
+  const SEAL_TEXT = `${issuerName.toUpperCase()} · PROFESSIONAL CERTIFICATION · `;
   const cx = 50, cy = 50;
   const outerR = 47;
   const textR = 37;
@@ -94,14 +95,20 @@ const SEAL_SVG = (() => {
       `<circle cx="${cx}" cy="${cy}" r="1.2" fill="#704F1E" opacity="0.5"/>` +
     `</svg>`
   );
-})();
+}
 
-export const SEAL_DATA_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(SEAL_SVG)}`;
+const sealCache = new Map();
+export function sealDataUri(issuerName = "TradeIQ Academy") {
+  if (!sealCache.has(issuerName)) {
+    sealCache.set(issuerName, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildSealSvg(issuerName))}`);
+  }
+  return sealCache.get(issuerName);
+}
 
-export default function OrnateSeal({ size = 88, className = "" }) {
+export default function OrnateSeal({ size = 88, className = "", issuerName = "TradeIQ Academy" }) {
   return (
     <img
-      src={SEAL_DATA_URI}
+      src={sealDataUri(issuerName)}
       alt=""
       aria-hidden="true"
       width={size}

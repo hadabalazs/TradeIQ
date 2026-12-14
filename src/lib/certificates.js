@@ -90,3 +90,16 @@ export async function verifyCertificate(certId) {
   if (!row) return { status: 'invalid' };
   return { status: 'valid', certificate: row };
 }
+
+// Switch the academy imprint on the caller's own certificate. Returns the
+// stored issuer, or null when it could not be saved (offline, no certificate
+// yet, or migration 009 not run) — callers keep showing the previous issuer.
+export async function setCertificateIssuer(courseId, issuer) {
+  if (!courseId || !issuer) return null;
+  const { data, error } = await supabase.rpc('set_certificate_issuer', {
+    p_course_id: courseId,
+    p_issuer: issuer,
+  });
+  if (error) return null;
+  return data || null;
+}
