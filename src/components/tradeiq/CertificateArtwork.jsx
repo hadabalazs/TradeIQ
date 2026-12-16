@@ -78,6 +78,7 @@ export default function CertificateArtwork({
   name,
   courseName,
   certText,
+  editionText,
   score,
   formattedDate,
   certId,
@@ -221,6 +222,11 @@ export default function CertificateArtwork({
               <p className="font-slab text-tiq-ink font-bold" style={{ fontSize: T.course, marginBottom: big ? 14 : 12 }}>
                 {courseName}
               </p>
+              {editionText && (
+                <p className="text-slate-500 uppercase tracking-wider" style={{ fontSize: big ? T.body * 0.7 : 11, marginTop: big ? -6 : -8, marginBottom: big ? 12 : 10 }}>
+                  {editionText}
+                </p>
+              )}
               <p
                 className="text-slate-600 mx-auto leading-relaxed"
                 style={{ fontSize: big ? T.body * 0.85 : 12, maxWidth: big ? size.w * 0.7 : 448, marginBottom: big ? 0 : 28 }}

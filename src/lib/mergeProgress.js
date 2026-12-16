@@ -23,6 +23,8 @@
 // XP is not a max either: two devices that each earned XP from the same total
 // must add up, not keep the larger. See mergeXp.
 
+import { mergeEditions } from './editions';
+
 // Reserved key inside the notes object: { [noteId]: deletedAtIso }.
 export const NOTE_TOMBSTONES = '__deleted__';
 
@@ -95,6 +97,13 @@ export function mergeCourse(a = {}, b = {}) {
   out.enrolled_at =
     [a.enrolled_at, b.enrolled_at].filter(Boolean).sort()[0] || null;
   out.final_assessment_score = Math.max(a.final_assessment_score || 0, b.final_assessment_score || 0);
+  // Passes per course edition. A side with no `editions` but `certified` is a
+  // pass from before editions existed, and is merged in as the original
+  // edition, so a pass of the new edition on one device cannot hide the older
+  // certificate the learner earned on another.
+  const editions = mergeEditions(a, b);
+  if (editions) out.editions = editions;
+  else delete out.editions;
   // knowledge_level / level_set: prefer whichever has been explicitly set.
   out.level_set = !!(a.level_set || b.level_set);
   out.knowledge_level = b.level_set ? b.knowledge_level : (a.level_set ? a.knowledge_level : (b.knowledge_level || a.knowledge_level || "beginner"));

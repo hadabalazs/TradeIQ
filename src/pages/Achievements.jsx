@@ -1,3 +1,4 @@
+import { passedEditions, editionScore, editionLabel } from "@/lib/editions";
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -83,7 +84,19 @@ export default function Achievements() {
           certified: !!cp.certified,
         });
       }
-      if (cp.certified) certified.push({ course, score: cp.final_assessment_score || 0 });
+      // One certificate per edition passed: a pass of an earlier edition is
+      // kept when the course is updated, alongside any pass of the new one.
+      const editions = passedEditions(cp);
+      for (const edition of editions) {
+        certified.push({
+          course,
+          edition,
+          score: editionScore(cp, edition) || cp.final_assessment_score || 0,
+          // Name the edition only when it tells two certificates apart, or the
+          // learner's one certificate is for an older edition of the course.
+          label: editions.length > 1 || (course.edition && edition !== course.edition) ? editionLabel(edition) : null,
+        });
+      }
     }
 
     return {
@@ -173,10 +186,10 @@ export default function Achievements() {
         </div>
       ) : (
         <ul className="grid sm:grid-cols-2 gap-4 mb-10">
-          {stats.certified.map(({ course, score }) => (
-            <li key={course.id}>
+          {stats.certified.map(({ course, score, edition, label }) => (
+            <li key={`${course.id}:${edition}`}>
               <button
-                onClick={() => setOpenCert({ course, score })}
+                onClick={() => setOpenCert({ course, score, edition })}
                 className="w-full text-left rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 hover:border-emerald-500/50 transition flex items-center gap-3"
               >
                 <div className="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0">
@@ -184,7 +197,7 @@ export default function Achievements() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-tiq-ink truncate">{course.title}</p>
-                  <p className="text-xs text-slate-500">Final score {score}% · Certified</p>
+                  <p className="text-xs text-slate-500">Final score {score}% · Certified{label ? ` · ${label}` : ""}</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0" />
               </button>
@@ -253,6 +266,7 @@ export default function Achievements() {
           <div className="w-full max-w-3xl my-6" onClick={(e) => e.stopPropagation()}>
             <Certificate
               course={openCert.course}
+              edition={openCert.edition}
               name={learnerName}
               score={openCert.score}
               date={new Date()}

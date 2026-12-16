@@ -12,6 +12,7 @@ import CourseIntro from "@/components/tradeiq/CourseIntro";
 import DilemmaCard from "@/components/tradeiq/DilemmaCard";
 import DilemmaModal from "@/components/tradeiq/DilemmaModal";
 import Certificate from "@/components/tradeiq/Certificate";
+import { passedEditions, defaultCertificateEdition, hasNewerEditionToTake, editionLabel } from "@/lib/editions";
 import { getDilemmasForCourse } from "@/lib/dilemmas";
 import { useDilemmaCompletions } from "@/lib/dilemmaProgress";
 
@@ -23,6 +24,7 @@ export default function Dashboard() {
   const { isCompleted } = useDilemmaCompletions();
   const [selectedDilemma, setSelectedDilemma] = useState(null);
   const [showDilemmas, setShowDilemmas] = useState(false);
+  const [certEdition, setCertEdition] = useState(null);
 
   usePageTitle(course?.title);
 
@@ -60,6 +62,14 @@ export default function Dashboard() {
   // where it reads as the reward at the end of the module list.
   const showCertificateEarly = !isAuthenticated;
 
+  // Editions the learner holds a certificate for. After a course update the
+  // earlier one stays theirs; the new edition is a separate certificate.
+  const heldEditions = passedEditions(courseProg);
+  const shownEdition = (certEdition && heldEditions.includes(certEdition))
+    ? certEdition
+    : defaultCertificateEdition(course, courseProg);
+  const newerEdition = hasNewerEditionToTake(course, courseProg);
+
   const certificateBlock = (
     <div className="mb-8">
       <div className="flex items-center gap-2 mb-3">
@@ -68,13 +78,47 @@ export default function Dashboard() {
           {courseProg.certified ? "Your Certificate" : "What you'll earn"}
         </h2>
       </div>
+      {heldEditions.length > 1 && (
+        <div className="flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Certificate edition">
+          {[...heldEditions].sort().reverse().map((ed) => (
+            <button
+              key={ed}
+              role="tab"
+              aria-selected={ed === shownEdition}
+              onClick={() => setCertEdition(ed)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                ed === shownEdition
+                  ? "bg-tiq-mint text-white border-tiq-mint"
+                  : "bg-white text-slate-600 border-tiq-border hover:bg-tiq-mintLight"
+              }`}
+            >
+              {editionLabel(ed)}
+            </button>
+          ))}
+        </div>
+      )}
       <Certificate
         course={course}
+        edition={shownEdition || undefined}
         name={progress?.user_name || "Your Name"}
         score={courseProg.final_assessment_score || 0}
         date={courseProg.certified ? new Date() : null}
         preview={!courseProg.certified}
       />
+      {newerEdition && (
+        <div className="mt-4 rounded-lg border border-tiq-border bg-tiq-mintLight/40 p-4 text-sm text-slate-600 text-center">
+          <p className="mb-2">
+            This course has been updated to the {editionLabel(course.edition)}. Your certificate above stays valid.
+            Pass the new final assessment to earn a {editionLabel(course.edition)} certificate as well.
+          </p>
+          <Link
+            to={`/course/${course.id}/final`}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-tiq-mint text-white font-semibold hover:bg-tiq-mint/90 transition"
+          >
+            Take the {editionLabel(course.edition)} assessment <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      )}
       {!courseProg.certified && (
         <p className="text-center text-sm text-slate-500 mt-4">
           {allDone

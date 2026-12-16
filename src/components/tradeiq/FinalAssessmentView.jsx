@@ -10,6 +10,7 @@ import FlagQuestion from "@/components/tradeiq/FlagQuestion";
 import { FillInBlankQuestion, SortingQuestion } from "@/components/tradeiq/QuestionTypes";
 import TermMatchQuestion from "@/components/tradeiq/TermMatchQuestion";
 import { completedInCourse } from "@/lib/ProgressContext";
+import { currentEdition, editionLabel, hasPassedEdition, hasNewerEditionToTake, recordEditionResult } from "@/lib/editions";
 
 export default function FinalAssessmentView() {
   const { courseId } = useParams();
@@ -49,6 +50,11 @@ export default function FinalAssessmentView() {
   // Counted against the course, so a stale topic id cannot unlock certification.
   const allCompleted =
     completedInCourse(course, courseProg.completed_topics).length >= totalTopics || courseProg.unlock_all;
+  // The edition sat today. A pass of an earlier edition is kept as it is; this
+  // attempt can only add a certificate for the current one.
+  const edition = currentEdition(course);
+  const passedCurrent = hasPassedEdition(courseProg, edition);
+  const newerEdition = hasNewerEditionToTake(course, courseProg);
   const question = shuffledAssessment[current];
   const isLast = current === shuffledAssessment.length - 1;
 
@@ -80,9 +86,10 @@ export default function FinalAssessmentView() {
             ...courseProg,
             final_assessment_score: Math.max(pct, courseProg.final_assessment_score || 0),
             certified: passed || courseProg.certified || false,
+            editions: recordEditionResult(courseProg, edition, pct, passed),
           },
         },
-        total_xp: (progress?.total_xp || 0) + correctCount * 10 + (passed && !courseProg.certified ? 100 : 0),
+        total_xp: (progress?.total_xp || 0) + correctCount * 10 + (passed && !passedCurrent ? 100 : 0),
       });
 
       // Record the certificate so it can actually be verified. Certificates are
@@ -95,6 +102,7 @@ export default function FinalAssessmentView() {
           courseId: course.id,
           courseTitle: course.certificateTitle || course.title,
           learnerName: progress?.user_name || user.email?.split("@")[0] || "Learner",
+          edition,
         }).catch(() => { /* offline or not yet migrated — cert stays unissued */ });
       }
 
@@ -128,7 +136,7 @@ export default function FinalAssessmentView() {
           <h2 className="font-slab text-lg text-tiq-ink font-bold">Certificate Preview</h2>
           <div className="w-16" />
         </div>
-        <Certificate course={course} name={progress?.user_name} score={courseProg.final_assessment_score || 0} date={new Date()} preview />
+        <Certificate course={course} edition={edition} name={progress?.user_name} score={0} date={new Date()} preview />
         <p className="text-center text-sm text-slate-500 mt-4">This is a preview. Pass the final assessment to earn your certificate.</p>
       </div>
     );
@@ -153,8 +161,14 @@ export default function FinalAssessmentView() {
           </div>
         ) : (
           <div>
-            {courseProg.certified && (
+            {passedCurrent && (
               <p className="text-sm text-emerald-600 mb-4">You're already certified! Retake to improve your score.</p>
+            )}
+            {newerEdition && (
+              <p className="text-sm text-slate-600 mb-4 max-w-lg mx-auto">
+                This course has been updated to the {editionLabel(edition)}. Your certificate for the earlier
+                edition stays valid. Pass this assessment to earn a {editionLabel(edition)} certificate as well.
+              </p>
             )}
             <div className="flex items-center justify-center gap-3">
               <button
@@ -217,7 +231,7 @@ export default function FinalAssessmentView() {
                 </button>
               </div>
             </div>
-            <Certificate course={course} name={certName || progress?.user_name} score={score} date={new Date()} />
+            <Certificate course={course} edition={edition} name={certName || progress?.user_name} score={Math.max(score, courseProg.editions?.[edition]?.score || 0)} date={new Date()} />
           </>
         ) : (
           <div className="max-w-2xl mx-auto text-center py-8">

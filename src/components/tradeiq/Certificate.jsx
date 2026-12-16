@@ -9,13 +9,23 @@ import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import CertificateArtwork, { VARIANT_SIZE } from "@/components/tradeiq/CertificateArtwork";
 import { qrDataUri } from "@/lib/qrcode";
+import { ORIGINAL_EDITION, currentEdition, defaultCertificateEdition, editionLabel, editionScore, hasPassedEdition } from "@/lib/editions";
 
-export default function Certificate({ course, name, score, date, preview = false }) {
+export default function Certificate({ course, name, score: scoreProp, date, preview = false, edition: editionProp }) {
   const { isAuthenticated, user } = useAuth();
   const { progress } = useProgress();
-  // The certificate is real once the course is certified — `preview` is the
+  const courseProg = progress?.courses?.[course?.id];
+  // Which edition of the course this certificate is for. Each edition the
+  // learner passed has its own certificate; by default show the current
+  // edition's if passed, otherwise the latest earlier one.
+  const edition = editionProp || defaultCertificateEdition(course, courseProg) || currentEdition(course);
+  // The certificate is real once that edition is passed — `preview` is the
   // caller saying "this is a mock-up", not a statement about entitlement.
-  const isCertified = !!progress?.courses?.[course?.id]?.certified;
+  const isCertified = hasPassedEdition(courseProg, edition);
+  const score = !preview && isCertified ? (editionScore(courseProg, edition) || scoreProp) : scoreProp;
+  // Printed only on certificates for a dated edition, so certificates issued
+  // before editions existed look exactly as they did.
+  const editionText = course?.edition && edition !== ORIGINAL_EDITION ? editionLabel(edition) : null;
   const certRef = useRef(null);
   const portraitRef = useRef(null);
   const squareRef = useRef(null);
@@ -56,8 +66,9 @@ export default function Certificate({ course, name, score, date, preview = false
       setIssued(null);
       return () => { alive = false; };
     }
+    setIssued(null);
     (async () => {
-      const existing = await getCertificateForCourse(user.id, course.id);
+      const existing = await getCertificateForCourse(user.id, course.id, edition);
       if (!alive) return;
       if (existing) { setIssued(existing); return; }
       const certId = await issueCertificate({
@@ -65,11 +76,12 @@ export default function Certificate({ course, name, score, date, preview = false
         courseId: course.id,
         courseTitle: course.certificateTitle || course.title,
         learnerName: name || user.email?.split("@")[0] || "Learner",
+        edition,
       });
       if (alive && certId) setIssued({ cert_id: certId });
     })().catch(() => { /* offline or table absent — falls back below */ });
     return () => { alive = false; };
-  }, [isAuthenticated, user?.id, course?.id, preview, isCertified, name, score]);
+  }, [isAuthenticated, user?.id, course?.id, preview, isCertified, name, score, edition]);
 
   const certId = issued?.cert_id || null;
 
@@ -88,7 +100,7 @@ export default function Certificate({ course, name, score, date, preview = false
     if (!certId || id === issuerId || savingIssuer) return;
     setSavingIssuer(id);
     setIssuerError(false);
-    const saved = await setCertificateIssuer(course.id, id);
+    const saved = await setCertificateIssuer(course.id, id, edition);
     if (saved) setIssued((prev) => ({ ...(prev || {}), cert_id: certId, issuer: saved }));
     else setIssuerError(true);
     setSavingIssuer(null);
@@ -174,6 +186,7 @@ export default function Certificate({ course, name, score, date, preview = false
     name,
     courseName,
     certText,
+    editionText,
     score,
     formattedDate,
     certId,

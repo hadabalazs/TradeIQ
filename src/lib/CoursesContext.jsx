@@ -5,7 +5,7 @@ import { fetchCourseOverrides } from '@/lib/courseOverrides';
 import { fetchContentOverrides } from '@/lib/contentOverrides';
 import { generateFinalAssessment } from '@/lib/courseUtils';
 import { listCustomCourses } from '@/lib/localStore';
-import { fetchCatalog, cachedCatalog, downloadCourse, fetchCourseById, removeDownloadedCourse, downloadedCourseIds } from '@/lib/remoteCourses';
+import { fetchCatalog, cachedCatalog, downloadCourse, fetchCourseById, removeDownloadedCourse, downloadedCourseIds, staleDownloads } from '@/lib/remoteCourses';
 
 const CoursesContext = createContext(null);
 
@@ -20,6 +20,8 @@ function entityToCourse(entity) {
     // lifted out here. Without this an uploaded course's intro was dropped and
     // the course page fell back to the one-line catalog description.
     intro: data.intro || '',
+    // Revision of the course (e.g. "2026-12"); certificates are per edition.
+    edition: data.edition || null,
     category: entity.category || 'General',
     level: entity.level || 'Intermediate',
     certificateText: entity.certificate_text || entity.title,
@@ -64,7 +66,20 @@ export function CoursesProvider({ children }) {
   useEffect(() => {
     loadDownloaded();
     // Refresh the remote catalog in the background (best effort — offline is fine)
-    fetchCatalog().then(setCatalog).catch(() => {});
+    // Then bring any downloaded course up to date with its published version.
+    // Progress is keyed by course and topic id, which a re-upload keeps, so
+    // nothing the learner has done is lost.
+    fetchCatalog()
+      .then(async (items) => {
+        setCatalog(items);
+        const stale = staleDownloads(items);
+        if (stale.length === 0) return;
+        for (const id of stale) {
+          try { await downloadCourse(id); } catch { /* offline: keep the copy we have */ }
+        }
+        loadDownloaded();
+      })
+      .catch(() => {});
     // Admin question corrections. Read for everyone including guests — a
     // suppressed question must stay hidden regardless of who is looking. Failure
     // (offline, or the migration not yet run) leaves courses exactly as shipped.

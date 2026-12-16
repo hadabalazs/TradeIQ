@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ORIGINAL_EDITION, editionLabel } from "@/lib/editions";
 import { useParams, Link } from "react-router-dom";
 import { ShieldCheck, ShieldX, ShieldAlert, CheckCircle2, Award, Loader2 } from "lucide-react";
 import Logo from "@/components/tradeiq/Logo";
@@ -69,6 +70,7 @@ export default function Verify() {
             ["Awarded to", c.learner_name],
             ["Issued by", academyName(c.issuer)],
             ["Course", c.course_title],
+            ...(c.edition && c.edition !== ORIGINAL_EDITION ? [["Edition", editionLabel(c.edition)]] : []),
             ["Final score", `${c.score}%`],
             ["Issued", new Date(c.issued_at).toLocaleDateString()],
           ].map(([label, value]) => (
