@@ -3,7 +3,8 @@ import { Download, Share2, Loader2, Check, Cloud, Smartphone, Image as ImageIcon
 import { Link } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { useProgress } from "@/lib/ProgressContext";
-import { getCertificateForCourse, issueCertificate } from "@/lib/certificates";
+import { getCertificateForCourse, issueCertificate, setCertificateIssuer } from "@/lib/certificates";
+import { ACADEMIES, DEFAULT_ACADEMY, academyName, areaAcademyFor } from "@/lib/academies";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import CertificateArtwork, { VARIANT_SIZE } from "@/components/tradeiq/CertificateArtwork";
@@ -71,6 +72,27 @@ export default function Certificate({ course, name, score, date, preview = false
   }, [isAuthenticated, user?.id, course?.id, preview, isCertified, name, score]);
 
   const certId = issued?.cert_id || null;
+
+  // Issuing academy. TradeIQ by default; a course in a recognisable subject area
+  // also offers a specialist imprint, which the learner can pick once the course
+  // is certified. The choice is stored on the certificate record so the
+  // verification page names the same academy the certificate does.
+  const areaAcademy = areaAcademyFor(course);
+  const issuerId = ACADEMIES[issued?.issuer] ? issued.issuer : DEFAULT_ACADEMY;
+  const issuerName = academyName(issuerId);
+  const canChooseIssuer = !!areaAcademy && isCertified && !preview && isAuthenticated;
+  const [savingIssuer, setSavingIssuer] = useState(null);
+  const [issuerError, setIssuerError] = useState(false);
+
+  const chooseIssuer = async (id) => {
+    if (!certId || id === issuerId || savingIssuer) return;
+    setSavingIssuer(id);
+    setIssuerError(false);
+    const saved = await setCertificateIssuer(course.id, id);
+    if (saved) setIssued((prev) => ({ ...(prev || {}), cert_id: certId, issuer: saved }));
+    else setIssuerError(true);
+    setSavingIssuer(null);
+  };
   const verifyUrl = certId ? `${window.location.origin}/verify/${certId}` : null;
   // Generated locally rather than fetched from api.qrserver.com. Sending each
   // certificate id to a third party to have it drawn is a disclosure a
@@ -104,12 +126,13 @@ export default function Certificate({ course, name, score, date, preview = false
         ...(size ? { width: size.w, height: size.h, windowWidth: size.w, windowHeight: size.h } : {}),
       });
       const safeName = (name || "Learner").replace(/\s+/g, "_");
+      const fileBrand = issuerName.replace(/\s+Academy$/, "");
 
       if (variant === "square") {
         const jpeg = canvas.toDataURL("image/jpeg", 0.92);
         const a = document.createElement("a");
         a.href = jpeg;
-        a.download = `TradeIQ_Certificate_${safeName}_LinkedIn.jpg`;
+        a.download = `${fileBrand}_Certificate_${safeName}_LinkedIn.jpg`;
         a.click();
         return;
       }
@@ -120,7 +143,7 @@ export default function Certificate({ course, name, score, date, preview = false
         format: [canvas.width, canvas.height],
       });
       pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, canvas.width, canvas.height);
-      pdf.save(`TradeIQ_Certificate_${safeName}${variant === "portrait" ? "_Portrait" : ""}.pdf`);
+      pdf.save(`${fileBrand}_Certificate_${safeName}${variant === "portrait" ? "_Portrait" : ""}.pdf`);
     } catch (e) {
       console.error("Certificate export failed:", e);
     } finally {
@@ -129,11 +152,11 @@ export default function Certificate({ course, name, score, date, preview = false
   };
 
   const handleShare = async () => {
-    const shareText = `I earned my TradeIQ Certificate in ${courseName} with a score of ${score}%!`;
+    const shareText = `I earned my ${issuerName} certificate in ${courseName} with a score of ${score}%!`;
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "TradeIQ Certificate",
+          title: `${issuerName} Certificate`,
           text: shareText,
           url: window.location.href,
         });
@@ -159,10 +182,47 @@ export default function Certificate({ course, name, score, date, preview = false
     isAuthenticated,
     preview,
     verifyHost: typeof window !== "undefined" ? window.location.host : "",
+    issuerName,
   };
 
   return (
     <div className="max-w-3xl mx-auto">
+      {canChooseIssuer && (
+        <div className="mb-4 rounded-xl border border-tiq-border bg-tiq-mintLight/50 p-4">
+          <p className="text-sm font-semibold text-tiq-ink mb-1">Issuing academy</p>
+          <p className="text-xs text-slate-500 mb-3">
+            This course is in {areaAcademy.name}&rsquo;s area ({areaAcademy.area.toLowerCase()}). Choose which name your
+            certificate is issued under. The certificate ID and verification link stay the same.
+          </p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Issuing academy">
+            {[ACADEMIES[DEFAULT_ACADEMY], areaAcademy].map((a) => {
+              const active = a.id === issuerId;
+              return (
+                <button
+                  key={a.id}
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => chooseIssuer(a.id)}
+                  disabled={!certId || !!savingIssuer}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition disabled:opacity-60 ${
+                    active ? "bg-tiq-mint text-white border-tiq-mint" : "bg-white text-slate-700 border-tiq-border hover:bg-tiq-mintLight"
+                  }`}
+                >
+                  {savingIssuer === a.id ? <Loader2 className="w-4 h-4 animate-spin" /> : active ? <Check className="w-4 h-4" /> : null}
+                  {a.name}
+                </button>
+              );
+            })}
+          </div>
+          {!certId && (
+            <p className="text-xs text-slate-500 mt-2">Available once your certificate ID has been issued.</p>
+          )}
+          {issuerError && (
+            <p className="text-xs text-red-600 mt-2">Couldn&rsquo;t save the change. Check your connection and try again.</p>
+          )}
+        </div>
+      )}
+
       <div ref={certRef}>
         <CertificateArtwork variant="classic" {...artProps} />
       </div>

@@ -86,6 +86,7 @@ export default function CertificateArtwork({
   isAuthenticated,
   preview = false,
   verifyHost,
+  issuerName = "TradeIQ Academy",
 }) {
   const size = VARIANT_SIZE[variant];
   const big = variant !== "classic";
@@ -181,12 +182,12 @@ export default function CertificateArtwork({
               <div className="flex items-center justify-center gap-2" style={{ marginBottom: big ? 6 : 4 }}>
                 <Logo size={big ? 44 : 26} />
                 <h2 className="font-slab text-tiq-ink font-bold" style={{ fontSize: big ? T.course : 16 }}>
-                  TradeIQ Academy
+                  {issuerName}
                 </h2>
               </div>
               <div style={{ marginBottom: big ? T.pad * 0.45 : 24 }}><Rule w={big ? 56 : 32} dot={big ? 6 : 4} /></div>
 
-              <OrnateSeal size={T.seal} className="mx-auto" />
+              <OrnateSeal size={T.seal} className="mx-auto" issuerName={issuerName} />
 
               <p
                 className="text-tiq-mint uppercase font-semibold"
@@ -253,7 +254,7 @@ export default function CertificateArtwork({
 
               <div className="mx-auto" style={{ maxWidth: big ? size.w * 0.42 : 320 }}>
                 <p className="font-slab text-tiq-ink italic" style={{ fontSize: big ? T.body : 12, marginBottom: 4 }}>
-                  TradeIQ Academy
+                  {issuerName}
                 </p>
                 <div className="w-full h-px bg-tiq-ink/30" style={{ marginBottom: 4 }} />
                 <p className="text-slate-500 uppercase tracking-wider" style={{ fontSize: big ? T.meta : 8 }}>Issued By</p>
@@ -268,7 +269,7 @@ export default function CertificateArtwork({
                     : "Preview only — not yet earned"}
                 </p>
                 <p className="text-slate-400 italic" style={{ fontSize: big ? T.meta * 0.9 : 8, marginTop: 4 }}>
-                  TradeIQ Academy &middot; This certificate does not expire
+                  {issuerName === "TradeIQ Academy" ? "TradeIQ Academy" : `${issuerName}, part of TradeIQ Academy`} &middot; This certificate does not expire
                 </p>
               </div>
             </div>
