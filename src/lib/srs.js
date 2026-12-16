@@ -37,10 +37,11 @@ import { remapQuestionId } from '@/lib/questionOverrides';
 
 export { questionId };
 
-// Identity used for card storage. A question that has been corrected by an admin
-// override resolves to its replacement's id, so review history written before
-// the correction still applies afterwards — fixing a typo must not reset
-// everyone's spacing on that question.
+// Identity used for card storage: the id of the question's ORIGINAL wording. A
+// question corrected by an admin override, or reworded in a content review,
+// resolves back to that id, so review history written before the correction
+// still applies afterwards — fixing a typo must not reset everyone's spacing on
+// that question.
 function cardKey(q) {
   return remapQuestionId(questionId(q));
 }

@@ -69,7 +69,7 @@ Because supply is tied to refinery, gas plant and smelter activity rather than t
           },
           {
             q: "Thermal coal is primarily used for:",
-            options: ["Steelmaking", "Power generation (electricity)", "Fertiliser production", "Battery manufacturing"],
+            options: ["Steelmaking", "Power generation (electricity)", "Fertiliser production", "Cement kiln feedstock only"],
             answer: 1,
             explain: "Thermal coal is burned in power stations to generate electricity. Coking coal, by contrast, is used in steelmaking."
           }
@@ -106,7 +106,7 @@ No single actor. Benchmarks aggregate reported deals and bids/offers; the physic
           },
           {
             q: "The API4 index is calculated as the average of:",
-            options: ["The LME copper price and Platts coal", "The Argus fob Richards Bay 6,000 assessment and the McCloskey Richards Bay FOB marker", "Two Platts sulphur assessments", "The ICE Brent and WTI crude prices"],
+            options: ["The Argus and Platts CIF ARA coal assessments", "The Argus fob Richards Bay 6,000 assessment and the McCloskey Richards Bay FOB marker", "The ICE Rotterdam coal futures settlement and the globalCOAL Newcastle index", "The Platts Richards Bay assessment and the South African Coal Exporters' list price"],
             answer: 1,
             explain: "API4 averages the Argus fob Richards Bay 6,000 assessment and the McCloskey Richards Bay FOB marker. API4 futures trade on ICE Futures Europe."
           },
@@ -118,7 +118,7 @@ No single actor. Benchmarks aggregate reported deals and bids/offers; the physic
           },
           {
             q: "A physical cargo is most commonly priced as:",
-            options: ["A fixed price unrelated to any index", "Benchmark price plus or minus a quality/location premium", "The exchange margin requirement", "Whatever the bank's LC states"],
+            options: ["A fixed price agreed bilaterally, with no reference to any index", "Benchmark price plus or minus a quality/location premium", "The futures settlement price on the day the cargo is loaded", "The price shown on the buyer's letter of credit, as issued"],
             answer: 1,
             explain: "Physical deals are typically priced off a published benchmark with a premium or discount reflecting grade, location and timing."
           }
@@ -247,7 +247,7 @@ Under a **documentary credit**, the bank pays against documents, not against the
           },
           {
             q: "A coal quality certificate (assay) primarily confirms:",
-            options: ["The vessel's seaworthiness", "The grade/specification such as calorific value, ash and sulphur content", "The buyer's creditworthiness", "The Incoterm used"],
+            options: ["The vessel's seaworthiness and its fitness to carry the cargo", "The grade/specification such as calorific value, ash and sulphur content", "The quantity loaded, measured by draft survey at the load port", "The country of origin, for customs and sanctions purposes"],
             answer: 1,
             explain: "The assay is independent confirmation of quality/grade (CV, ash, sulphur, volatiles for coal), which triggers acceptance and often final pricing."
           },
@@ -315,13 +315,13 @@ A mix of **geology** (rich, accessible deposits), historical **mining investment
           },
           {
             q: "Mozambique's Tete province is best known for exporting:",
-            options: ["Thermal coal", "Coking (metallurgical) coal", "Sulphur", "Phosphate rock"],
+            options: ["Thermal coal for power stations", "Coking (metallurgical) coal", "Sulphur from gas processing", "Phosphate rock for fertiliser"],
             answer: 1,
             explain: "Tete province is a major coking (metallurgical) coal region for steelmaking, with the Moatize mine as its flagship operation."
           },
           {
             q: "Why is sulphur demand strongly linked to Morocco?",
-            options: ["Morocco refines crude oil", "Morocco's OCP Group produces phosphate fertiliser requiring sulphuric acid", "Morocco smelts copper", "Morocco exports thermal coal"],
+            options: ["Morocco refines large volumes of imported crude oil", "Morocco's OCP Group produces phosphate fertiliser requiring sulphuric acid", "Morocco smelts copper and needs sulphur for leaching", "Morocco's power stations use sulphur to clean flue gas"],
             answer: 1,
             explain: "OCP Group is the world's largest phosphate producer. Sulphur is converted to sulphuric acid, which is used to process phosphate rock into fertiliser."
           },
@@ -404,7 +404,7 @@ The **Tete province** in central Mozambique contains one of the world's largest 
 - **2026**: production set to soar ~15%
 
 ### Export corridors
-Mozambique is landlocked, so coal must travel overland to a port:
+Moatize lies far inland in Tete province, so coal must travel by rail to Mozambique's coast:
 - The **Nacala Corridor** — a rail line to the port of Nacala-a-Velha (Nacala Logistics Corridor), built to export Moatize coal.
 - The **Beira Corridor** — the older Sena railway line to the port of Beira, limited in capacity.
 
@@ -413,7 +413,7 @@ Mozambique is landlocked, so coal must travel overland to a port:
         quiz: [
           {
             q: "Who currently owns the majority (95%) of the Moatize coal mine?",
-            options: ["Vale", "Vulcan (Naveen Jindal's company)", "Glencore", "Anglo American"],
+            options: ["Vale (the Brazilian miner)", "Vulcan (Naveen Jindal's company)", "JSW Steel (India's steelmaker)", "The Mozambican government"],
             answer: 1,
             explain: "Vulcan, a company of Indian businessman Naveen Jindal, acquired the Moatize mine from Vale in 2021–2022 and holds 95% ownership."
           },
@@ -431,7 +431,7 @@ Mozambique is landlocked, so coal must travel overland to a port:
           },
           {
             q: "Mozambique's Tete province mainly produces:",
-            options: ["Thermal coal for power generation", "Coking (metallurgical) coal for steelmaking", "Sulphur for fertiliser", "Phosphate rock"],
+            options: ["Thermal coal for power generation", "Coking (metallurgical) coal for steelmaking", "Sulphur for fertiliser production", "Anthracite for domestic heating"],
             answer: 1,
             explain: "Tete is a coking (metallurgical) coal region serving steelmakers, with the Moatize mine as its flagship operation."
           }
@@ -481,7 +481,7 @@ These physical risks affect logistics cost and contract terms.`,
           },
           {
             q: "Sulphur is typically priced in:",
-            options: ["USD per pound", "USD per metric tonne", "Cents per MMBtu", "USD per barrel"],
+            options: ["USD per short ton", "USD per metric tonne", "USD per long ton", "USD per cubic metre"],
             answer: 1,
             explain: "Sulphur trades in USD per metric tonne (USD/MT), commonly referencing Argus or S&P Global Platts assessments."
           },
@@ -493,7 +493,7 @@ These physical risks affect logistics cost and contract terms.`,
           },
           {
             q: "Why is sulphur supply relatively inelastic to its own price?",
-            options: ["It is government controlled", "It is a byproduct of refining and smelting, driven by those activities", "It cannot be stored", "Demand is fixed by treaty"],
+            options: ["Production is capped by government export quotas", "It is a byproduct of refining and smelting, driven by those activities", "It cannot be stored for long, so it must be sold at once", "Demand is fixed by long-term fertiliser supply treaties"],
             answer: 1,
             explain: "Because sulphur is recovered as a byproduct, its supply depends on refinery, gas plant and smelter activity rather than on sulphur prices."
           },
@@ -540,19 +540,19 @@ Coal trades increasingly require attention to **carbon disclosure** (CBAM for EU
           },
           {
             q: "Which is the global standard for risk-based supply-chain checks?",
-            options: ["IMO 2020", "OECD Due Diligence Guidance", "Basel III", "IFRS 9"],
+            options: ["IMO 2020 sulphur cap", "OECD Due Diligence Guidance", "Basel III framework", "FATF Recommendations"],
             answer: 1,
             explain: "The OECD Due Diligence Guidance for Responsible Supply Chains is the recognised global standard for risk-based checks."
           },
           {
             q: "Sanctions screening of counterparties should occur:",
-            options: ["Only at onboarding", "Only when a regulator asks", "At onboarding and at the transaction level", "Once per year"],
+            options: ["Only at onboarding, when the counterparty is first set up", "Only when a regulator or bank asks for evidence", "At onboarding and at the transaction level", "Once per year, as part of the annual KYC refresh"],
             answer: 2,
             explain: "Effective screening checks counterparties against OFAC/EU/UN lists both at onboarding and at each transaction."
           },
           {
             q: "Transnet and Eskom are examples of:",
-            options: ["Private coal trading houses", "South African state-owned entities in the coal value chain", "Inspection firms", "International sanctions bodies"],
+            options: ["Private coal trading houses based in Johannesburg", "South African state-owned entities in the coal value chain", "Independent cargo inspection and assay companies", "International bodies that set and enforce coal sanctions"],
             answer: 1,
             explain: "Transnet (rail and ports) and Eskom (power utility) are South African state-owned entities. Dealings with them require awareness of public-procurement and anti-corruption standards."
           }
@@ -593,7 +593,7 @@ Sulphur is typically priced on a **fixed or formula basis** off Argus/Platts ass
             q: "Under IFRS 15, provisional pricing creates:",
             options: ["A lease liability", "Variable consideration", "An onerous contract", "A right-of-use asset"],
             answer: 1,
-            explain: "Because the final price is uncertain at shipment, provisional pricing is variable consideration that must be estimated and possibly constrained."
+            explain: "The final price is unknown at shipment, so the consideration is variable. Once control transfers, the remaining price exposure sits in a receivable measured at fair value through profit or loss under IFRS 9."
           },
           {
             q: "A March coal shipment with QP = M+1 will be finally priced using:",
@@ -603,7 +603,7 @@ Sulphur is typically priced on a **fixed or formula basis** off Argus/Platts ass
           },
           {
             q: "Why can sulphur prices spike sharply despite stable demand?",
-            options: ["Because demand fluctuates wildly", "Because supply is inelastic (byproduct-driven) and concentrated in chokepoint regions", "Because it is government controlled", "Because it cannot be stored"],
+            options: ["Because fertiliser demand swings sharply from season to season", "Because supply is inelastic (byproduct-driven) and concentrated in chokepoint regions", "Because governments set sulphur prices through export licences", "Because sulphur cannot be stored, so any surplus must be sold at once"],
             answer: 1,
             explain: "Sulphur supply depends on refinery/gas activity and is concentrated in the Middle East. Disruption to chokepoints like the Strait of Hormuz can cause sharp price spikes."
           }
@@ -649,7 +649,10 @@ Both aim for faithful reporting, but differ in detail — e.g. inventory (US GAA
 4. **IFRS 16** — Leases (storage, vessels, tanks).
 5. **IAS 37** — Provisions and contingent liabilities (onerous contracts).
 
-These five recur throughout live trading scenarios and form the backbone of Modules 3 and 4.`,
+These five recur throughout live trading scenarios and form the backbone of Modules 3 and 4.
+
+### What's changing: IFRS 18 (from 2027)
+**IFRS 18 Presentation and Disclosure in Financial Statements** replaces IAS 1 for annual periods beginning on or after **1 January 2027**. The income statement gets three main categories — **operating, investing and financing** — with required subtotals such as **operating profit**, and companies must disclose and reconcile any **management-defined performance measures** (for example "adjusted EBITDA"). For traders, gains and losses on commodity derivatives used to manage operating risks generally sit in the **operating** category.`,
         quiz: [
           {
             q: "Which standard governs revenue recognition?",
@@ -690,15 +693,20 @@ These five recur throughout live trading scenarios and form the backbone of Modu
 5. **Recognise revenue** when (or as) each obligation is satisfied.
 
 ### In commodity trading
-There is usually a **single performance obligation**: deliver a quantity of goods. Revenue is recognised at the **point in time control transfers**.
+The main performance obligation is to **deliver a quantity of goods**. Revenue for the goods is recognised at the **point in time control transfers**.
 
 ### When does control transfer?
 Link to **Incoterms**:
-- **FOB** — control typically transfers at the **loading port** (revenue earlier). This is the standard for Richards Bay coal exports.
-- **CIF** — control arguably transfers at **destination** (judgement required; the seller still bears risk in transit).
+- **FOB** — control typically transfers when the cargo is **loaded on board** at the loading port. This is the standard for Richards Bay coal exports.
+- **CFR / CIF** — risk also passes to the buyer **on loading**, so control of the goods usually transfers at the **loading port** too. The difference is that the seller has also promised **freight (and, for CIF, insurance)** after that point. Under IFRS 15 that shipping service is normally a **separate performance obligation**: part of the price is allocated to it and recognised **as the voyage progresses**. (Unlike US GAAP, IFRS 15 has no option to treat shipping after control transfers as a fulfilment cost.)
 
-### Variable consideration
-**Provisional pricing** creates **variable consideration**. The seller must **estimate** the price (expected value or most likely amount) and apply the **constraint** — only include amounts highly probable not to reverse — then **remeasure** each period until the price finalises.
+### Variable consideration and provisional pricing
+**Provisional pricing** makes the price **variable**: the final price depends on a benchmark average over a later **quotational period (QP)**. In practice:
+- At **control transfer**, revenue is recognised at the **estimated final price** — usually the forward benchmark price for the QP.
+- From then on the seller holds a **receivable** whose amount still moves with the commodity price. Under **IFRS 9** it is measured at **fair value through profit or loss**.
+- Later price movements are therefore **fair-value gains or losses on the receivable**. They are often shown next to revenue but must be **disclosed separately** from revenue from contracts with customers.
+
+IFRS 15's **constraint** — include only amounts highly probable not to reverse — still applies to variability that remains under IFRS 15, such as **quantity or quality adjustments**.
 
 {{diagram:ifrs15_steps}}`,
         quiz: [
@@ -722,13 +730,13 @@ Link to **Incoterms**:
           },
           {
             q: "The IFRS 15 'constraint' on variable consideration means you:",
-            options: ["Recognise the maximum possible price", "Only include amounts highly probable not to reverse", "Defer all revenue until cash is received", "Ignore variable elements"],
+            options: ["Recognise the highest price the contract could reach", "Only include amounts highly probable not to reverse", "Defer all variable amounts until cash is received", "Ignore variable elements until the price is final"],
             answer: 1,
             explain: "The constraint limits revenue to amounts that are highly probable not to result in a significant reversal."
           },
           {
             q: "For an FOB Richards Bay coal sale, control typically transfers:",
-            options: ["At the destination port", "At the loading port when coal is on board", "When the LC is paid", "At contract signing"],
+            options: ["At the destination port, when the coal is discharged", "At the loading port when coal is on board", "When the letter of credit is paid by the bank", "When the sale contract is signed by both parties"],
             answer: 1,
             explain: "Under FOB, control generally transfers at the loading port when goods are on board, so revenue is recognised at that point."
           }
@@ -852,7 +860,7 @@ IFRS 16 brought most leases **onto the balance sheet** for lessees: recognise a 
         quiz: [
           {
             q: "Under IFRS 16, a lessee recognises:",
-            options: ["Only an expense", "A right-of-use asset and a lease liability", "Revenue and a receivable", "A provision"],
+            options: ["A straight-line lease expense only", "A right-of-use asset and a lease liability", "A lease receivable and revenue", "A provision for future payments"],
             answer: 1,
             explain: "IFRS 16 requires lessees to recognise a right-of-use asset and a lease liability for most leases."
           },
@@ -886,7 +894,9 @@ A **provision** is a liability of uncertain timing or amount, recognised when: (
 ### Onerous contracts
 A contract is **onerous** when the **unavoidable costs of meeting the obligations exceed the expected economic benefits**. The unavoidable cost is the **lower of** the cost of fulfilling and any compensation/penalty for failing to fulfil.
 
-**Example trigger:** a trader holds a **fixed-price supply (purchase) contract** for coal and the market price falls below the contracted price — fulfilling the contract now generates a loss, so a provision is recognised.
+**Example trigger:** a trader holds a **fixed-price supply (purchase) contract** for coal and the market price falls below the contracted price, so the coal can only be resold at a loss — a provision is recognised.
+
+**Two checks first.** (1) IAS 37 only covers contracts **outside IFRS 9**. A commodity contract that the trader net-settles, or buys to resell quickly for a trading margin, is usually a **derivative at fair value through profit or loss** under IFRS 9, not an IAS 37 contract. Only **own-use** contracts — bought for the entity's own expected purchase, sale or usage — fall under IAS 37. (2) The test is **unavoidable costs versus expected benefits**: a fall in market price makes a purchase contract onerous only if the coal will be sold or used at a loss.
 
 ### Environmental provisions
 For entities with mining exposure, provisions may be needed for **mine rehabilitation** and **site restoration**, recognised as the obligation arises. Coal mining operations in South Africa and Mozambique carry significant rehabilitation obligations.
@@ -896,13 +906,13 @@ Possible obligations (or present obligations not meeting recognition criteria) a
         quiz: [
           {
             q: "A contract is onerous when:",
-            options: ["It is denominated in USD", "Unavoidable costs exceed expected economic benefits", "It contains a hedge", "It is short-term"],
+            options: ["It is denominated in a foreign currency", "Unavoidable costs exceed expected economic benefits", "It is designated in a hedge relationship", "It runs for more than twelve months"],
             answer: 1,
             explain: "An onerous contract is one where the unavoidable costs of meeting the obligations exceed the benefits expected from it."
           },
           {
             q: "The unavoidable cost of an onerous contract is the lower of:",
-            options: ["Cost to fulfil and the penalty to exit", "Cost and NRV", "Fair value and amortised cost", "Spot and forward price"],
+            options: ["Cost to fulfil and the penalty to exit", "Cost and net realisable value", "Fair value and amortised cost", "Contract price and spot price"],
             answer: 0,
             explain: "IAS 37 measures the unavoidable cost as the lower of the cost of fulfilling the contract and the compensation/penalty for not fulfilling it."
           },
@@ -914,7 +924,7 @@ Possible obligations (or present obligations not meeting recognition criteria) a
           },
           {
             q: "A possible obligation that does not meet recognition criteria is:",
-            options: ["Recognised as a provision", "Disclosed as a contingent liability", "Recorded as revenue", "Capitalised"],
+            options: ["Recognised as a provision", "Disclosed as a contingent liability", "Recognised as an accrual", "Ignored until it is certain"],
             answer: 1,
             explain: "Contingent liabilities are disclosed in the notes rather than recognised on the balance sheet."
           }
@@ -999,25 +1009,25 @@ A South African coal trader sells a **Panamax cargo of 75,000 MT** of thermal co
 A South African coal trader sells **50,000 MT of thermal coal**, shipped in **March**, at a **provisional price of $90/MT**. Final price = **average API4 in April** (QP = M+1).
 
 ### Recognition in March
-Control transfers in March (assume on shipment). Recognise revenue using the **best estimate** of the transaction price — here the provisional $90/MT, subject to the **constraint**.
+Control transfers in March (assume on shipment). Recognise revenue at the **estimated price** — in practice the forward API4 price for April at the shipment date. Here we assume that forward price equals the provisional **$90/MT**.
 - Revenue (March) = 50,000 × $90 = **$4,500,000**, with a receivable that is, in substance, **measured at fair value** because it embeds an API4-linked feature (a provisionally priced receivable is remeasured through P&L under IFRS 9).
 
 ### Remeasurement in April
 Suppose the average April API4 settles at **$96/MT**.
 - Final value = 50,000 × $96 = **$4,800,000**.
-- Uplift = **$300,000** recognised (typically within revenue/other income) when the QP resolves.
+- Uplift = **$300,000** recognised in profit or loss as a **fair-value gain on the receivable** — often presented next to revenue, but disclosed separately from IFRS 15 revenue.
 
 **Illustrative entries**
 - March: Dr Receivable 4,500,000 / Cr Revenue 4,500,000.
-- April: Dr Receivable 300,000 / Cr Revenue (mark-to-market) 300,000; then Dr Cash 4,800,000 / Cr Receivable 4,800,000.
+- April: Dr Receivable 300,000 / Cr Fair value gain on provisionally priced receivables 300,000; then Dr Cash 4,800,000 / Cr Receivable 4,800,000.
 
-The **constraint** ensures you don't book amounts highly likely to reverse; the provisionally priced receivable is then remeasured each period until settlement.`,
+Because the price exposure sits in the IFRS 9 receivable after shipment, it is handled by **fair-value remeasurement** each period until settlement, not by the IFRS 15 constraint. The constraint still applies to anything that remains variable under IFRS 15, such as quantity or quality adjustments.`,
         quiz: [
           {
             q: "What revenue is initially recognised in March?",
             options: ["$4,800,000", "$4,500,000", "$90,000", "$300,000"],
             answer: 1,
-            explain: "50,000 MT × $90/MT provisional price = $4,500,000 recognised in March, using the best estimate subject to the constraint."
+            explain: "50,000 MT × $90/MT = $4,500,000 recognised in March at the estimated price (assumed equal to the April forward). Later API4 movements are remeasured through the IFRS 9 receivable."
           },
           {
             q: "If average April API4 is $96/MT, the remeasurement adjustment is:",
@@ -1027,13 +1037,13 @@ The **constraint** ensures you don't book amounts highly likely to reverse; the 
           },
           {
             q: "A provisionally priced receivable is subsequently:",
-            options: ["Held at original cost", "Remeasured to fair value through P&L until settlement", "Recognised in OCI only", "Written off"],
+            options: ["Held at its original invoice amount", "Remeasured to fair value through P&L until settlement", "Remeasured through OCI until settlement", "Held at amortised cost until settlement"],
             answer: 1,
             explain: "The API4-linked receivable is remeasured through profit or loss each period until the quotational period finalises the price."
           },
           {
             q: "The IFRS 15 constraint is applied to ensure:",
-            options: ["Maximum revenue is booked", "Only amounts highly probable not to reverse are recognised", "No revenue is recognised until cash", "Revenue equals the LC value"],
+            options: ["The highest possible revenue is booked", "Only amounts highly probable not to reverse are recognised", "No revenue is recognised until cash arrives", "Revenue always equals the LC value"],
             answer: 1,
             explain: "The constraint limits initially recognised variable consideration to amounts that are highly probable not to significantly reverse."
           }
@@ -1100,8 +1110,10 @@ A Mozambique coal exporter expects to sell **3 cargoes in Q3** and uses **API4 f
 4. **Apply cash flow hedge accounting** — the **effective portion** of the futures' fair-value change goes to **OCI** (cash flow hedge reserve); any **ineffective portion** goes straight to **P&L**.
 5. **Reclassify** the amount in OCI to **P&L** when the **forecast sale** is recognised (matching the hedge to the hedged revenue).
 
-### De-designation
-If the hedge is de-designated but the forecast sale is still expected, amounts already in OCI **remain there** until the sale affects P&L. If the forecast transaction is **no longer expected**, the accumulated OCI is **reclassified to P&L immediately**.
+### Discontinuing hedge accounting
+Under IFRS 9 you **cannot voluntarily de-designate** a hedge. Hedge accounting is discontinued only when the relationship stops meeting the criteria — for example the risk management objective changes, or the forecast sale is no longer highly probable.
+
+If hedge accounting is discontinued but the forecast sale is still expected, amounts already in OCI **remain there** until the sale affects P&L. If the forecast transaction is **no longer expected**, the accumulated OCI is **reclassified to P&L immediately**.
 
 {{diagram:cash_flow_hedge_flow}}`,
         quiz: [
@@ -1176,7 +1188,7 @@ IAS 2 permits a **reversal** of a previous write-down (up to the original cost) 
           },
           {
             q: "A reversal of a prior inventory write-down under IAS 2 is:",
-            options: ["Prohibited", "Permitted up to the original cost", "Recognised in OCI", "Unlimited"],
+            options: ["Prohibited once recognised", "Permitted up to the original cost", "Recognised directly in OCI", "Permitted above original cost"],
             answer: 1,
             explain: "IAS 2 permits reversing a write-down when NRV recovers, but the carrying amount cannot exceed the original cost."
           }
@@ -1191,7 +1203,7 @@ IAS 2 permits a **reversal** of a previous write-down (up to the original cost) 
 A coal trader signed a **fixed-price purchase contract** to buy **100,000 MT at $130/MT**. Market price has since fallen to **$105/MT**. The contract **cannot be cancelled** without a **$500,000 penalty**.
 
 ### Is it onerous?
-Yes — the unavoidable cost of fulfilling exceeds the benefit. Buying at $130 when the market is $105 implies a loss of **$25/MT**.
+Assume this is an **own-use** contract (outside IFRS 9) and the coal can only be resold at today's market price. Then yes — the unavoidable cost of fulfilling exceeds the benefit. Buying at $130 when the market is $105 implies a loss of **$25/MT**.
 
 ### Calculate the provision
 - **Cost of fulfilling** the loss = 100,000 × ($130 − $105) = **$2,500,000**.
@@ -1276,7 +1288,7 @@ A bank's undertaking to pay the seller once **conforming documents** are present
         quiz: [
           {
             q: "A sight LC is paid:",
-            options: ["At a later fixed date", "On presentation of conforming documents", "Only if the seller defaults", "When the goods are resold"],
+            options: ["At a later fixed date after shipment", "On presentation of conforming documents", "Only if the buyer defaults on payment", "When the buyer resells the goods"],
             answer: 1,
             explain: "A sight LC pays immediately upon presentation of compliant (conforming) documents."
           },
@@ -1342,7 +1354,7 @@ EU and UK sanctions prohibit or restrict the import, purchase, and transport of 
           },
           {
             q: "Sanctions screening should be performed:",
-            options: ["Once at onboarding only", "At onboarding and at each transaction", "Only for EU clients", "Only above $10m"],
+            options: ["Once at onboarding only", "At onboarding and at each transaction", "Only for counterparties in the EU", "Only for trades above $10m"],
             answer: 1,
             explain: "Robust programmes screen against OFAC/EU/UN lists at onboarding and at the transaction level."
           },
@@ -1439,7 +1451,7 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
           },
           {
             q: "The API4 futures hedge is accounted for as a:",
-            options: ["Fair value hedge", "Cash flow hedge with effective portion in OCI", "Embedded derivative", "Provision"],
+            options: ["Fair value hedge of a firm commitment", "Cash flow hedge with effective portion in OCI", "Embedded derivative bifurcated from the sale", "Trading derivative with all changes in P&L"],
             answer: 1,
             explain: "Hedging the price of a forecast/committed sale is a cash flow hedge; the effective portion sits in OCI until the sale hits P&L."
           },
@@ -1451,7 +1463,7 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
           },
           {
             q: "Is there an embedded derivative in this sale?",
-            options: ["Yes — linked to API4", "No — the sale price is fixed at $128/MT", "Yes — the LC is a derivative", "Yes — freight is a derivative"],
+            options: ["Yes — the price is linked to API4", "No — the sale price is fixed at $128/MT", "Yes — the LC is a derivative", "Yes — the freight is a derivative"],
             answer: 1,
             explain: "The sale is at a fixed $128/MT with no index link, so there is no separable embedded derivative."
           }
@@ -1462,25 +1474,25 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
 ];
 
 export const FINAL_ASSESSMENT = [
-  { q: "Fungibility means that a commodity unit is:", options: ["Unique and non-tradable", "Interchangeable with another of the same grade", "Always physically delivered", "Priced in local currency"], answer: 1, explain: "Fungibility means interchangeability of units of the same grade." },
+  { q: "Fungibility means that a commodity unit is:", options: ["Unique to the mine that produced it", "Interchangeable with another of the same grade", "Always physically delivered, never cash-settled", "Priced in the producer's local currency"], answer: 1, explain: "Fungibility means interchangeability of units of the same grade." },
   { q: "API4 references coal:", options: ["Delivered into ARA", "FOB Richards Bay", "FOB Beira", "CIF Karachi"], answer: 1, explain: "API4 is the FOB Richards Bay coal index, averaging Argus and McCloskey assessments." },
-  { q: "Under FOB, risk transfers:", options: ["At destination", "On loading at the load port", "At LC issuance", "On invoice"], answer: 1, explain: "FOB transfers risk when goods are on board at the load port." },
+  { q: "Under FOB, risk transfers:", options: ["On arrival at the destination port", "On loading at the load port", "When the LC is issued", "When the invoice is sent"], answer: 1, explain: "FOB transfers risk when goods are on board at the load port." },
   { q: "RBCT exported approximately how much coal in 2025?", options: ["40 million MT", "52 million MT", "58 million MT", "70 million MT"], answer: 2, explain: "RBCT exported 57.66 million metric tons in 2025 — the highest in four years." },
   { q: "Which country is the largest buyer of South African coal?", options: ["China", "India", "Pakistan", "Germany"], answer: 1, explain: "India imported 25.75 million tons (45% of RBCT shipments) in 2025." },
-  { q: "Provisional pricing creates, under IFRS 15:", options: ["A lease", "Variable consideration", "An onerous contract", "Goodwill"], answer: 1, explain: "Provisional pricing produces variable consideration to estimate and constrain." },
-  { q: "A QP of M+1 prices off:", options: ["Shipment-day spot", "The month after shipment's average", "The prior month", "LC date"], answer: 1, explain: "M+1 uses the average benchmark in the month after shipment." },
-  { q: "Commodity derivatives are generally measured at:", options: ["Amortised cost", "FVTPL unless hedged", "FVOCI", "Cost"], answer: 1, explain: "Derivatives are at FVTPL unless designated in a qualifying hedge." },
+  { q: "Provisional pricing creates, under IFRS 15:", options: ["A lease", "Variable consideration", "An onerous contract", "Goodwill"], answer: 1, explain: "Provisional pricing makes the price variable. After control transfers, later price movements are fair-value changes on the IFRS 9 receivable, disclosed separately from IFRS 15 revenue." },
+  { q: "A QP of M+1 prices off:", options: ["The spot price on the shipment day", "The month after shipment's average", "The month before shipment's average", "The average for the month of shipment"], answer: 1, explain: "M+1 uses the average benchmark in the month after shipment." },
+  { q: "Commodity derivatives are generally measured at:", options: ["Amortised cost", "FVTPL unless hedged", "FVOCI", "Lower of cost and NRV"], answer: 1, explain: "Derivatives are at FVTPL unless designated in a qualifying hedge." },
   { q: "The effective portion of a cash flow hedge goes to:", options: ["P&L", "OCI", "Inventory", "Goodwill"], answer: 1, explain: "It goes to OCI and is reclassified to P&L later." },
   { q: "IAS 2 measures inventory at:", options: ["Cost", "NRV", "Lower of cost and NRV", "Fair value always"], answer: 2, explain: "Lower of cost and net realisable value." },
-  { q: "NRV equals:", options: ["Cost + margin", "Selling price − costs to complete and sell", "Replacement cost", "Spot price"], answer: 1, explain: "NRV = selling price − costs to complete − costs to sell." },
-  { q: "IFRS 16 requires a lessee to recognise:", options: ["Only an expense", "ROU asset and lease liability", "Revenue", "A provision"], answer: 1, explain: "A right-of-use asset and lease liability." },
+  { q: "NRV equals:", options: ["Cost plus a normal profit margin", "Selling price − costs to complete and sell", "Current replacement cost", "Spot price on the reporting date"], answer: 1, explain: "NRV = selling price − costs to complete − costs to sell." },
+  { q: "IFRS 16 requires a lessee to recognise:", options: ["A straight-line lease expense", "ROU asset and lease liability", "A lease receivable and income", "A provision for future rent"], answer: 1, explain: "A right-of-use asset and lease liability." },
   { q: "Usage-based variable lease payments are:", options: ["In the lease liability", "Expensed as incurred", "Ignored", "Revenue"], answer: 1, explain: "They are excluded from the liability and expensed as incurred." },
-  { q: "An onerous contract provision is the lower of:", options: ["Cost to fulfil and exit penalty", "Cost and NRV", "Spot and forward", "FV and cost"], answer: 0, explain: "Lower of cost to fulfil and the penalty to exit." },
-  { q: "A sight LC pays:", options: ["At a future date", "On presentation of conforming documents", "Only on default", "On resale"], answer: 1, explain: "Sight LCs pay on presentation of compliant documents." },
+  { q: "An onerous contract provision is the lower of:", options: ["Cost to fulfil and exit penalty", "Cost and net realisable value", "Spot price and forward price", "Fair value and historical cost"], answer: 0, explain: "Lower of cost to fulfil and the penalty to exit." },
+  { q: "A sight LC pays:", options: ["At a fixed date after shipment", "On presentation of conforming documents", "Only if the buyer defaults", "When the goods are resold"], answer: 1, explain: "Sight LCs pay on presentation of compliant documents." },
   { q: "An SBLC is:", options: ["A primary payment tool", "A performance guarantee", "A hedge", "A lease"], answer: 1, explain: "A standby LC is a guarantee drawn only on default." },
-  { q: "For coal traders, dominant emissions are:", options: ["Scope 1", "Scope 2", "Scope 3 combustion", "Zero"], answer: 2, explain: "Scope 3 downstream combustion dominates." },
+  { q: "For coal traders, dominant emissions are:", options: ["Scope 1 (own operations)", "Scope 2 (purchased power)", "Scope 3 combustion", "Scope 1 shipping fuel"], answer: 2, explain: "Scope 3 downstream combustion dominates." },
   { q: "An embedded derivative is bifurcated when it is:", options: ["Closely related to host", "Not closely related to host", "In USD", "Short-term"], answer: 1, explain: "Bifurcation requires it to be not closely related (and meet other criteria)." },
-  { q: "A coal contract priced off API4 is typically:", options: ["Bifurcated", "Closely related, not bifurcated", "A lease", "Revenue"], answer: 1, explain: "Pricing the delivered commodity off its own index is closely related." },
+  { q: "A coal contract priced off API4 is typically:", options: ["Bifurcated and held at FVTPL", "Closely related, not bifurcated", "Accounted for as a lease", "Treated as a hedge"], answer: 1, explain: "Pricing the delivered commodity off its own index is closely related." },
   { q: "IMO 2020 capped marine fuel sulphur at:", options: ["3.5%", "1.0%", "0.5%", "0.1%"], answer: 2, explain: "The marine fuel sulphur cap was reduced to 0.5%." },
   { q: "The Middle East accounts for roughly what share of seaborne sulphur trade?", options: ["10%", "24%", "50%", "75%"], answer: 2, explain: "The Middle East accounts for about 50% of seaborne sulphur trade and 24% of total production." },
   { q: "Mozambique's Moatize mine is majority-owned by:", options: ["Vale", "Vulcan", "Glencore", "Anglo American"], answer: 1, explain: "Vulcan (Naveen Jindal's company) acquired Moatize from Vale and holds 95%." }
@@ -1553,88 +1565,81 @@ export const DAILY_XP_BONUS = 15;
 export const EXPERT_QUESTIONS = [
 // Expert-level questions: scenario-based, testing deep application of principles
   {
-    q: "A coal trader sells FOB Richards Bay with provisional pricing at QP M+1. The B/L is dated 28 March. Which month's average API4 sets the final price, and what IFRS 15 concept does this trigger?",
+    q: "A coal trader sells FOB Richards Bay with provisional pricing at QP M+1. The B/L is dated 28 March. Which month's average API4 sets the final price, and how is the price uncertainty handled?",
     options: [
-      "March average — fixed consideration",
-      "April average — variable consideration requiring estimation and constraint",
-      "May average — a lease liability",
-      "March spot price — an onerous contract",
+      "April average — revenue at the estimated price on shipment, then the receivable is remeasured at fair value",
+      "March average — the price is fixed at shipment, so there is no variable element to account for at all",
+      "April average — all revenue is deferred until the April average is published and the final invoice issued",
+      "May average — the receivable is held at amortised cost and adjusted only when the cash is finally received",
     ],
-    answer: 1,
-    explain:
-      "M+1 means the quotational period is the month after shipment (April). The final price is unknown at shipment, creating variable consideration under IFRS 15 that must be estimated, constrained, and remeasured.",
+    answer: 0,
+    explain: "M+1 means the QP is the month after shipment (April). Revenue is recognised on shipment at the estimated price; the receivable is then measured at fair value through profit or loss under IFRS 9 until the April average fixes the price.",
   },
   {
     q: "A coal offtake contract is priced 50% off API4 and 50% at a fixed USD amount. Under IFRS 9, does the API4-linked portion require bifurcation as an embedded derivative?",
     options: [
-      "Yes — any index link requires bifurcation",
+      "Yes — any index link in a supply contract requires bifurcation under IFRS 9",
       "No — it is closely related because the pricing references the same commodity being delivered",
-      "Yes — because 50% is a significant portion",
-      "No — because the contract is in USD",
+      "Yes — because the index-linked share is 50%, which is a significant portion of the price",
+      "No — because the contract is in USD, which removes the need to assess bifurcation",
     ],
     answer: 1,
-    explain:
-      "A pricing clause linked to the commodity actually being delivered (coal off API4) is generally considered closely related to the host supply contract and does not require bifurcation.",
+    explain: "A pricing clause linked to the commodity actually being delivered (coal off API4) is generally considered closely related to the host supply contract and does not require bifurcation.",
   },
   {
     q: "A registered commodity broker-trader holds sulphur inventory purchased at $180/MT. Argus drops to $155/MT with $8/MT selling costs. Under IAS 2.3(b), at what value is the inventory carried?",
     options: [
-      "$180/MT — original cost (lower of cost and NRV)",
+      "$180/MT — original cost, since lower of cost and NRV still applies",
       "$147/MT — fair value less costs to sell (broker-trader exception)",
-      "$155/MT — current Argus price",
-      "$172/MT — cost less a 5% provision",
+      "$155/MT — current Argus price, since fair value ignores selling costs",
+      "$172/MT — cost less a general 5% inventory provision",
     ],
     answer: 1,
-    explain:
-      "The IAS 2.3(b) broker-trader exception allows measurement at fair value less costs to sell: $155 − $8 = $147/MT, with changes through P&L. This overrides the normal lower-of-cost-and-NRV rule.",
+    explain: "The IAS 2.3(b) broker-trader exception allows measurement at fair value less costs to sell: $155 − $8 = $147/MT, with changes through P&L. This overrides the normal lower-of-cost-and-NRV rule.",
   },
   {
     q: "A time charter contains a fixed daily rate of $20,000/day plus $5,000/day when the vessel is actively used. Under IFRS 16, what amount is included in the lease liability?",
     options: [
-      "$25,000/day — the full combined rate",
+      "$25,000/day — the fixed and usage-based rates combined, since both are paid to the same owner",
       "$20,000/day — only the fixed in-substance fixed payments; usage-based variable payments are expensed as incurred",
-      "$5,000/day — only the variable portion",
-      "Zero — time charters are never leases",
+      "$5,000/day — only the usage-based portion, since the fixed charter hire is payment for crewing services",
+      "Zero — time charters are always service contracts under IFRS 16, so no lease liability is recognised",
     ],
     answer: 1,
-    explain:
-      "IFRS 16 includes only fixed payments (or in-substance fixed) in the lease liability. Variable payments based on usage are excluded and expensed as incurred.",
+    explain: "IFRS 16 includes only fixed payments (or in-substance fixed) in the lease liability. Variable payments based on usage are excluded and expensed as incurred.",
   },
   {
     q: "A trader has a fixed-price purchase contract: 100,000 MT coal at $130/MT. Market falls to $105/MT. The cancellation penalty is $500,000. What onerous contract provision is recognised under IAS 37?",
     options: [
-      "$2,500,000 — the full loss from fulfilling",
+      "$2,500,000 — the full loss from fulfilling, since the penalty is optional",
       "$500,000 — the lower of cost to fulfil ($2.5m) and exit penalty ($500k)",
-      "$13,000,000 — the contract value",
-      "Zero — the trader can simply walk away",
+      "$13,000,000 — the full contract value at the agreed purchase price",
+      "Zero — no provision, because the penalty has not yet been paid",
     ],
     answer: 1,
-    explain:
-      "IAS 37 measures the onerous provision as the lower of the cost of fulfilling (100,000 × $25 = $2,500,000) and the penalty to exit ($500,000). The rational trader pays the penalty, so $500,000 is recognised.",
+    explain: "IAS 37 measures the onerous provision as the lower of the cost of fulfilling (100,000 × $25 = $2,500,000) and the penalty to exit ($500,000). The rational trader pays the penalty, so $500,000 is recognised.",
   },
   {
     q: "A coal trader's cash flow hedge is de-designated, but the forecast sale is still highly probable. What happens to the accumulated amount in OCI?",
     options: [
-      "Reclassified to P&L immediately",
+      "Reclassified to P&L immediately when the hedge ends",
       "Remains in OCI until the forecast sale affects P&L",
-      "Transferred to inventory",
-      "Written off as an ineffective hedge",
+      "Transferred into the cost of the coal inventory",
+      "Written off to P&L as hedge ineffectiveness",
     ],
     answer: 1,
-    explain:
-      "If the hedge is de-designated but the forecast transaction is still expected, amounts remain in the cash flow hedge reserve (OCI) and are reclassified to P&L when the hedged sale is recognised.",
+    explain: "If hedge accounting is discontinued but the forecast transaction is still expected, amounts stay in the cash flow hedge reserve until the hedged sale affects P&L. Note that IFRS 9 does not allow voluntary de-designation: discontinuation happens when the criteria stop being met, for example when the risk management objective changes.",
   },
   {
     q: "Under a CIF Karachi sale, the seller arranges and pays freight and insurance to destination. For IFRS 15 revenue recognition, when does control typically transfer?",
     options: [
-      "At destination when the goods arrive in Karachi",
+      "At destination, when the goods arrive in Karachi and the buyer takes delivery",
       "At the loading port when goods are on board (risk passes at loading under CIF)",
-      "When the buyer pays the LC",
-      "When the insurance certificate is issued",
+      "When the buyer's letter of credit is honoured and paid by the issuing bank",
+      "When the insurance certificate for the voyage is issued in the buyer's name",
     ],
     answer: 1,
-    explain:
-      "Under CIF, although the seller pays freight and insurance to destination, risk typically passes at the loading port when goods are on board. This is strong evidence that control transfers at loading for IFRS 15.",
+    explain: "Under CIF, although the seller pays freight and insurance to destination, risk typically passes at the loading port when goods are on board. This is strong evidence that control transfers at loading for IFRS 15.",
   },
   {
     q: "A provisionally priced coal receivable (QP M+1) is outstanding at period-end. Under IFRS 9, how is this receivable subsequently measured?",
@@ -1651,146 +1656,134 @@ export const EXPERT_QUESTIONS = [
   {
     q: "A trader buys coal FOB Beira at $115/MT and sells CIF Karachi at $128/MT with $6/MT freight and insurance. Under IFRS 15, is the freight a separate performance obligation?",
     options: [
-      "Yes — freight is a distinct service",
-      "No — it is a fulfilment cost the seller bears to deliver the goods; the single obligation is delivering the coal",
-      "Yes — because the seller arranges it separately",
-      "Only if the freight exceeds 10% of the price",
+      "Yes — control passes on loading, so the freight still owed afterwards is a distinct service recognised over the voyage",
+      "No — freight is a fulfilment cost of delivering the coal, so all revenue is recognised when the cargo is loaded",
+      "No — freight is part of a single obligation, so all revenue is deferred until the cargo arrives in Karachi",
+      "Only if the freight cost exceeds 10% of the total contract price, which is the IFRS 15 materiality threshold",
     ],
-    answer: 1,
-    explain:
-      "The freight and insurance under CIF are costs to fulfil the single performance obligation (delivering the goods). They are not a separate obligation; they reduce the seller's gross margin.",
+    answer: 0,
+    explain: "Under CIF, risk and control of the coal pass on loading. The seller still owes the voyage, which is a distinct service: part of the price is allocated to it and recognised as the voyage progresses. IFRS 15 has no election to treat post-control shipping as a fulfilment cost (that option exists only under US GAAP).",
   },
   {
     q: "Sulphur inventory was written down from $180/MT cost to $147/MT NRV. The following quarter, NRV recovers to $175/MT. Under IAS 2, what is the reversal?",
     options: [
-      "No reversal is permitted under IAS 2",
+      "No reversal — IAS 2 prohibits reversing a write-down once made",
       "Reverse to $175/MT (capped at original cost $180); recognise $28/MT as income",
-      "Reverse to the original $180/MT cost",
-      "Reverse only 50% of the write-down",
+      "Reverse to the original $180/MT cost, since NRV has recovered",
+      "Reverse half the write-down now and the rest when sold",
     ],
     answer: 1,
-    explain:
-      "IAS 2 permits reversing a write-down when NRV recovers, but the carrying amount cannot exceed original cost. New carrying amount = lower of cost ($180) and new NRV ($175) = $175/MT, a $28/MT reversal recognised as income.",
+    explain: "IAS 2 permits reversing a write-down when NRV recovers, but the carrying amount cannot exceed original cost. New carrying amount = lower of cost ($180) and new NRV ($175) = $175/MT, a $28/MT reversal recognised as income.",
   },
   {
     q: "A coal trade involves Transnet as the rail operator. Which compliance consideration is most relevant?",
     options: [
-      "Quality assay verification",
+      "Quality assay verification of the coal carried in the rail wagons to the port",
       "Transnet is a state-owned entity — PEP and anti-corruption due diligence is required",
-      "FIFO calculation and NRV test",
-      "Incoterm selection",
+      "A FIFO calculation and NRV test for the coal while it is held on the rail network",
+      "Choosing the right Incoterm to cover the inland rail leg of the journey to port",
     ],
     answer: 1,
-    explain:
-      "Transnet is a South African state-owned entity. Dealings with state-owned entities require PEP screening, anti-corruption due diligence, and awareness of public-procurement rules.",
+    explain: "Transnet is a South African state-owned entity. Dealings with state-owned entities require PEP screening, anti-corruption due diligence, and awareness of public-procurement rules.",
   },
   {
     q: "A trader designates a hedge with a hedge ratio of 1.2:1 (120% of exposure). Under IFRS 9, what is the likely consequence?",
     options: [
-      "No issue — IFRS 9 allows any ratio",
+      "No issue — IFRS 9 lets the entity pick any hedge ratio it chooses, as long as it is documented at inception",
       "The excess 20% creates hedge ineffectiveness recognised in P&L; the ratio must reflect the economic relationship",
-      "The entire hedge is disqualified",
-      "Only the 100% portion qualifies; the rest is ignored",
+      "The entire hedge relationship is disqualified from hedge accounting, so all changes go straight to P&L",
+      "Only the 100% portion qualifies; the excess 20% is simply ignored until the hedged sale takes place",
     ],
     answer: 1,
-    explain:
-      "IFRS 9 requires the hedge ratio to reflect the actual economic relationship. An over-hedged ratio (1.2:1) means the excess portion causes ineffectiveness, recognised directly in P&L.",
+    explain: "IFRS 9 requires the hedge ratio to reflect the actual economic relationship. An over-hedged ratio (1.2:1) means the excess portion causes ineffectiveness, recognised directly in P&L.",
   },
   {
     q: "A March coal shipment (50,000 MT) is provisionally priced at $90/MT with QP M+1. April API4 averages $96/MT. What is the remeasurement adjustment?",
     options: [
-      "$300,000 increase — Dr Receivable 300,000 / Cr Revenue (MTM) 300,000",
-      "$300,000 decrease — a loss provision",
-      "$4,800,000 — the full final value",
-      "Zero — the price was fixed at $90",
+      "$300,000 gain — Dr Receivable / Cr fair value gain on the receivable, disclosed separately from IFRS 15 revenue",
+      "$300,000 gain — added to IFRS 15 revenue from contracts with customers, because the constraint has been released",
+      "$4,800,000 — the full final value is recognised as revenue in April, reversing the March revenue entry",
+      "Zero — the provisional $90/MT price is fixed for accounting purposes once the bill of lading is issued",
     ],
     answer: 0,
-    explain:
-      "Final value = 50,000 × $96 = $4,800,000 vs. $4,500,000 booked. The $300,000 uplift (50,000 × $6) is recognised: Dr Receivable 300,000 / Cr Revenue (mark-to-market) 300,000.",
+    explain: "Final value = 50,000 × $96 = $4,800,000 vs $4,500,000 booked. The $300,000 is a fair-value gain on the IFRS 9 receivable (Dr Receivable / Cr fair value gain), often presented next to revenue but disclosed separately from revenue from contracts with customers.",
   },
   {
     q: "A trader currently uses FIFO for coal stockpiles. Under IAS 2, can they switch to weighted average cost next year?",
     options: [
-      "No — once chosen, the cost formula is fixed",
+      "No — once a cost formula has been chosen, IAS 2 never allows it to be changed, even if better information becomes available",
       "Yes — IAS 2 permits both FIFO and weighted average; a change is allowed if it provides reliable and more relevant information (IAS 8 policy change)",
-      "Only with regulator approval",
-      "No — IAS 2 requires LIFO for coal",
+      "Only with prior approval from the securities regulator, and only prospectively from the start of the next reporting period",
+      "No — IAS 2 requires weighted average cost for all bulk commodities such as coal, so the switch would be mandatory, not optional",
     ],
     answer: 1,
-    explain:
-      "IAS 2 permits FIFO and weighted average (LIFO is banned). Switching between them is a change in accounting policy under IAS 8, permitted if the new policy provides reliable and more relevant information, applied retrospectively.",
+    explain: "IAS 2 permits FIFO and weighted average (LIFO is banned). Switching between them is a change in accounting policy under IAS 8, permitted if the new policy provides reliable and more relevant information, applied retrospectively.",
   },
   {
     q: "Before recognising an onerous contract provision under IAS 37, what must be done first?",
     options: [
-      "Recognise revenue from the contract",
+      "Recognise the revenue from the contract early, so the expected loss is offset against income in the same period",
       "Recognise any impairment loss on assets dedicated to the contract (e.g., related inventory written down to NRV under IAS 2)",
-      "Open a new hedge relationship",
-      "Obtain buyer approval",
+      "Designate a new hedge relationship with a derivative to offset the onerous contract's remaining market exposure",
+      "Obtain the counterparty's written confirmation of the loss before any provision is recorded in the accounts",
     ],
     answer: 1,
-    explain:
-      "IAS 37 requires recognising impairment on dedicated assets first (e.g., inventory write-down to NRV). The onerous provision then covers only the remaining unavoidable loss not already captured.",
+    explain: "IAS 37 requires recognising impairment on dedicated assets first (e.g., inventory write-down to NRV). The onerous provision then covers only the remaining unavoidable loss not already captured.",
   },
   {
     q: "A Mozambican coal exporter sells thermal coal to India. Does the EU CBAM (Carbon Border Adjustment Mechanism) apply to this trade?",
     options: [
-      "Yes — CBAM applies to all coal trades globally",
+      "Yes — CBAM applies to all coal trades, wherever the buyer is located",
       "No — CBAM applies to imports into the EU, not exports from Mozambique to India",
-      "Yes — because the seller is in a developing country",
-      "Only if the coal transits through an EU port",
+      "Yes — CBAM applies because the seller is in a developing country",
+      "Only if the coal is transhipped through an EU port on the way",
     ],
     answer: 1,
-    explain:
-      "CBAM prices carbon embedded in goods imported into the EU. A Mozambique-to-India coal trade is outside CBAM's scope because neither the import nor the destination is the EU.",
+    explain: "CBAM prices carbon embedded in goods imported into the EU. A Mozambique-to-India coal trade is outside CBAM's scope because neither the import nor the destination is the EU.",
   },
   {
     q: "A cash flow hedge has an effective portion of $200,000 and an ineffective portion of $50,000. Where is each portion recognised?",
     options: [
-      "Both in P&L immediately",
+      "Both portions in P&L immediately, as derivative gains",
       "Effective $200,000 in OCI; ineffective $50,000 in P&L immediately",
-      "Both in OCI",
-      "Effective in P&L; ineffective in OCI",
+      "Both portions in OCI until the hedged sale takes place",
+      "Effective in P&L now; ineffective deferred in OCI",
     ],
     answer: 1,
-    explain:
-      "Under IFRS 9 cash flow hedge accounting, the effective portion goes to OCI (cash flow hedge reserve) and is reclassified later. The ineffective portion is recognised in P&L immediately.",
+    explain: "Under IFRS 9 cash flow hedge accounting, the effective portion goes to OCI (cash flow hedge reserve) and is reclassified later. The ineffective portion is recognised in P&L immediately.",
   },
   {
     q: "A coal supply contract is priced off an unrelated metal index (not API4). Under IFRS 9, is this likely to require bifurcation?",
     options: [
-      "No — any commodity index is closely related",
+      "No — any commodity index is closely related to a commodity contract",
       "Yes — pricing off an unrelated commodity is not closely related to the host contract",
-      "No — because both are commodities",
-      "Only if the index price exceeds $10,000/MT",
+      "No — embedded derivatives are never separated from supply contracts",
+      "Only if the index has moved by more than 10% since signing",
     ],
     answer: 1,
-    explain:
-      "A pricing link to a commodity different from the one being delivered (a metal index for a coal contract) is generally not closely related to the host supply contract, potentially requiring bifurcation and FVTPL measurement.",
+    explain: "A pricing link to a commodity different from the one being delivered (a metal index for a coal contract) is generally not closely related to the host supply contract, potentially requiring bifurcation and FVTPL measurement.",
   },
   {
     q: "A trader signs a 10-month storage tank lease for sulphur with no purchase option. Under IFRS 16, can they use the short-term lease exemption?",
     options: [
-      "No — only leases under 6 months qualify",
+      "No — only leases of six months or less qualify, so a 10-month lease must go on the balance sheet",
       "Yes — the short-term exemption applies to leases of 12 months or less, so the 10-month lease qualifies and can be expensed straight-line",
-      "No — storage tanks are always on balance sheet",
-      "Only if the monthly rent is below a threshold",
+      "No — storage tanks are specialised assets, so they always go on the balance sheet whatever the lease term",
+      "Only if the monthly rent is also below the low-value asset threshold of about $5,000, since both tests must be met",
     ],
     answer: 1,
-    explain:
-      "IFRS 16's short-term lease exemption applies to leases of 12 months or less. A 10-month tank lease qualifies and can be expensed on a straight-line basis with no ROU asset or lease liability recognised.",
+    explain: "IFRS 16's short-term lease exemption applies to leases of 12 months or less. A 10-month tank lease qualifies and can be expensed on a straight-line basis with no ROU asset or lease liability recognised.",
   },
   {
     q: "A trader's hedged forecast coal sale is no longer highly probable. Under IFRS 9, what must happen to the cash flow hedge?",
     options: [
-      "Nothing — the hedge continues automatically",
-      "De-designate the hedge; if the forecast transaction is no longer expected, reclassify accumulated OCI to P&L immediately",
-      "Transfer the OCI amount to inventory",
-      "Keep the hedge but freeze the OCI balance permanently",
+      "Nothing — the hedge relationship continues as documented until the derivative itself matures",
+      "Discontinue hedge accounting; if the sale is no longer expected at all, reclassify the accumulated OCI to P&L",
+      "Transfer the cash flow hedge reserve into the cost of the coal inventory the trader still holds",
+      "Keep hedge accounting but freeze the OCI balance until the end of the current financial year",
     ],
     answer: 1,
-    explain:
-      "If the forecast transaction is no longer highly probable, the hedge relationship must be de-designated. If the transaction is no longer expected at all, the accumulated cash flow hedge reserve in OCI is reclassified to P&L immediately.",
+    explain: "A forecast sale that is no longer highly probable no longer qualifies, so hedge accounting is discontinued (IFRS 9 does not allow voluntary de-designation). If the sale is still expected, the OCI balance stays until it occurs; if it is no longer expected at all, the reserve is reclassified to P&L immediately.",
   },
 ];
 

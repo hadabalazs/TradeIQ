@@ -108,21 +108,22 @@ export const IFRS_SORTING_QUESTIONS = {
   ],
   "m2t2": [
     {
-      q: "Arrange these RBCT export volumes from earliest year to most recent:",
-      options: [
-        "2023 — 47.2 million metric tons",
-        "2024 — 52.1 million metric tons",
-        "2025 — 57.66 million metric tons",
-      ],
-      explain: "RBCT's export volumes grew year over year: 47.2 million MT in 2023, 52.1 million MT in 2024, and 57.66 million MT in 2025 — the highest in four years, driven by Transnet's recovery plan.",
+      q: "Arrange the steps that take South African thermal coal from the mine to an export buyer:",
       questionType: "sorting",
+      options: [
+        "Coal is mined in the Mpumalanga coalfields",
+        "Transnet Freight Rail carries it on the coal line to Richards Bay",
+        "RBCT stockpiles and blends it to the contracted specification",
+        "It is loaded on board a vessel, FOB Richards Bay, priced off API4",
+      ],
+      explain: "Mpumalanga mines feed the Transnet coal line to Richards Bay, where RBCT stockpiles and blends cargoes before loading. FOB Richards Bay is the delivery point that the API4 benchmark prices.",
     },
     {
       q: "Arrange these South African coal buyers from the largest destination by volume to a smaller, fast-growing destination:",
       options: [
-        "India — the single largest importer at 45% of RBCT shipments in 2025",
-        "Pakistan — the second-largest destination",
-        "Middle East — a smaller but nearly-doubled destination in 2025",
+        "India",
+        "Pakistan",
+        "Middle East",
       ],
       explain: "India is by far the largest buyer of South African coal, followed by Pakistan as the second-largest, while Middle East shipments — though smaller in absolute terms — nearly doubled in 2025.",
       questionType: "sorting",
@@ -143,22 +144,23 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange these events in the ownership and production history of the Moatize mine in chronological order:",
       options: [
-        "Vale (Brazil) originally develops the Moatize mine",
-        "Vulcan (Naveen Jindal's company) acquires the mine from Vale in 2021–2022",
-        "A Tete Provincial Administrative Court orders a partial suspension of extraction in December 2024",
+        "Vale develops the Moatize mine",
+        "Vulcan, a company of Naveen Jindal, buys the mine from Vale",
+        "A Tete provincial court orders a partial suspension of extraction",
       ],
       explain: "Moatize was originally developed by Vale, sold to Vulcan in 2021–2022, and later faced a court-ordered partial suspension in December 2024 — illustrating the mine's ownership and regulatory history in order.",
       questionType: "sorting",
     },
     {
-      q: "Arrange Mozambique's annual coal production figures from earliest to most recent:",
-      options: [
-        "2023 — 14.9 million tonnes",
-        "2024 — 16.3 million tonnes",
-        "2025 forecast — 19 million tonnes",
-      ],
-      explain: "Mozambique's coal production has grown steadily: 14.9 million tonnes in 2023, 16.3 million tonnes in 2024, with 19 million tonnes forecast for 2025.",
+      q: "Arrange the route Moatize coking coal takes to an overseas steel mill:",
       questionType: "sorting",
+      options: [
+        "Mined at Moatize in Tete province",
+        "Railed along the Nacala Corridor",
+        "Loaded at the port of Nacala-a-Velha",
+        "Shipped to steelmakers overseas",
+      ],
+      explain: "Moatize is far inland, so coal is railed along the Nacala Corridor to the deep-water port of Nacala-a-Velha and shipped to steel producers. The older Sena line to Beira has less capacity.",
     },
   ],
   "m2t4": [
@@ -244,11 +246,11 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange the treatment of provisionally priced revenue in the order it occurs across time, from initial recognition to final settlement:",
       options: [
-        "Revenue is initially recognised using the best estimate of the transaction price, subject to the constraint",
-        "The provisionally priced receivable is remeasured through profit or loss as new pricing information becomes available",
-        "The final price is fixed when the quotational period resolves, and revenue is trued up accordingly",
+        "Revenue is recognised when control transfers, at the estimated final price (usually the QP forward price)",
+        "The provisionally priced receivable is remeasured at fair value through profit or loss as prices move",
+        "The QP resolves, the final price is fixed and the receivable is settled in cash",
       ],
-      explain: "Provisionally priced revenue starts as a constrained best estimate, is remeasured through P&L as the quotational period progresses, and is finally trued up once the QP resolves and the price is fixed.",
+      explain: "Revenue is recognised at control transfer using the estimated price. The receivable then carries the price exposure and is remeasured at fair value through profit or loss until the QP fixes the price and it is settled.",
       questionType: "sorting",
     },
   ],
@@ -358,7 +360,7 @@ export const IFRS_SORTING_QUESTIONS = {
       q: "Arrange these illustrative journal entries from the lesson in the order they occur:",
       options: [
         "March: Dr Receivable / Cr Revenue for $4,500,000",
-        "April: Dr Receivable / Cr Revenue (mark-to-market) for the $300,000 remeasurement",
+        "April: Dr Receivable / Cr Fair value gain on the receivable for the $300,000 remeasurement",
         "April: Dr Cash / Cr Receivable for $4,800,000 on final settlement",
       ],
       explain: "The journal entries follow the timeline: initial provisional revenue booking in March, the remeasurement adjustment in April as the QP resolves, and finally the cash settlement entry once payment is received.",
@@ -372,7 +374,7 @@ export const IFRS_SORTING_QUESTIONS = {
         "Average API4 for April (the quotational period) is calculated",
         "Remeasurement adjustment recognised when the QP finalises",
       ],
-      explain: "The cargo ships in March with revenue recognised at the provisional price. The QP month (April) then determines the final average API4. When the QP resolves, the remeasurement adjustment is recognised in revenue.",
+      explain: "The cargo ships in March and revenue is recognised at the estimated price. The QP month (April) then sets the final average API4, and the difference is recognised as a fair-value change on the receivable.",
       questionType: "sorting",
     },
   ],
@@ -402,11 +404,11 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange these outcomes based on the lesson's de-designation guidance, from the forecast sale still being expected to no longer being expected:",
       options: [
-        "The hedge is de-designated but the forecast sale is still expected — amounts in OCI remain there",
+        "Hedge accounting is discontinued but the forecast sale is still expected — amounts in OCI stay there",
         "The forecast sale occurs and is recognised in profit — the OCI amount is reclassified to P&L to match it",
         "The forecast transaction is no longer expected to occur at all — the accumulated OCI is reclassified to P&L immediately",
       ],
-      explain: "The lesson's de-designation guidance covers three distinct outcomes: OCI amounts stay parked if the sale is still expected, get reclassified to match the sale when it happens, or get reclassified immediately if the sale is no longer expected at all.",
+      explain: "IFRS 9 does not allow voluntary de-designation, but when hedge accounting is discontinued the OCI balance stays parked while the sale is still expected, is reclassified when the sale hits profit, or is reclassified immediately if the sale is no longer expected.",
       questionType: "sorting",
     },
   ],
@@ -446,7 +448,7 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange these steps in the required IAS 37 sequence when both inventory and an onerous contract are involved, from asset impairment to the remaining provision:",
       options: [
-        "First recognise any impairment loss on assets dedicated to the contract, such as related inventory written down to NRV under IAS 2",
+        "Recognise any impairment loss on assets dedicated to the contract, such as related inventory written down to NRV under IAS 2",
         "Determine the remaining unavoidable loss not already captured by that inventory write-down",
         "Recognise an onerous contract provision for that remaining amount",
       ],
@@ -477,13 +479,15 @@ export const IFRS_SORTING_QUESTIONS = {
       questionType: "sorting",
     },
     {
-      q: "Arrange these financing instruments from the lesson from financing a single future shipment to financing a revolving pool of assets:",
-      options: [
-        "Pre-export finance (PXF) — lending against a confirmed offtake contract, repaid from sale proceeds",
-        "Borrowing Base facility — revolving credit secured against a fluctuating pool of inventory and receivables",
-      ],
-      explain: "Pre-export finance is tied to a specific confirmed offtake contract and repaid from those proceeds, while a borrowing base facility is broader — a revolving facility secured against a constantly changing pool of inventory and receivables.",
+      q: "Arrange these payment methods from the MOST secure for the seller to the LEAST secure:",
       questionType: "sorting",
+      options: [
+        "Sight letter of credit — a bank pays on presentation of conforming documents",
+        "Usance letter of credit — a bank undertakes to pay at a later fixed date",
+        "Documents against payment (D/P) — documents released only when the buyer pays, with no bank guarantee",
+        "Documents against acceptance (D/A) — documents released when the buyer accepts a draft to pay later",
+      ],
+      explain: "LCs carry a bank's undertaking, and sight is paid sooner than usance. Collections carry no bank guarantee: under D/P the buyer must pay to get the documents, while under D/A the buyer gets the goods against a promise to pay later.",
     },
     {
       q: "Arrange the documentary credit (LC) payment process in chronological order:",
@@ -594,21 +598,21 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m1t4": [
     {
-      q: "Arrange these Open Banking/Open Finance milestones from the lesson in chronological order:",
-      options: [
-        "EU — PSD2 introduced in 2018",
-        "UK — CMA Order also in 2018, ordering the nine largest banks (CMA9) to implement Open Banking",
-        "Australia — Consumer Data Right (CDR) introduced in 2019",
-        "UAE — Open Finance Regulation issued in 2024, updated in 2025",
-      ],
-      explain: "The lesson traces the global timeline from the EU's PSD2 and the UK's CMA Order in 2018, to Australia's CDR in 2019, through to the UAE's more recent and more ambitious Open Finance Regulation in 2024–2025.",
+      q: "Arrange Brazil's Open Banking rollout phases in order:",
       questionType: "sorting",
+      options: [
+        "Institutions publish data on their products and channels",
+        "Customers can share their own account and credit data",
+        "Payment initiation, including through Pix",
+        "Wider products such as investments, insurance, pensions and FX",
+      ],
+      explain: "Brazil started with public product data, then customer data sharing, then payment initiation, and finally wider financial products, before renaming the programme Open Finance in 2022.",
     },
     {
       q: "Arrange these jurisdictions from the lesson from the narrowest initial scope to the broadest scope from the outset:",
       options: [
         "EU (PSD2) — focused on payment accounts",
-        "Australia (CDR) — an economy-wide framework starting with banking, then energy, then telecoms",
+        "Australia (CDR) — an economy-wide right, rolled out to banking first and then energy",
         "UAE (Open Finance) — Open Finance plus insurance plus service initiation from the very start",
       ],
       explain: "PSD2 began narrowly with payment accounts. Australia's CDR was designed to expand economy-wide but started with banking. The UAE, by contrast, launched with the broadest scope of the three from day one — Open Finance, insurance, and service initiation together.",
@@ -617,27 +621,28 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m1t5": [
     {
-      q: "Arrange these economic impact points from the lesson from the general benefit to the specific quantified figure:",
-      options: [
-        "Open Finance drives competition and lowers barriers to entry",
-        "This fosters an innovation-friendly fintech ecosystem",
-        "McKinsey estimated this could add 1.5% to UAE GDP by 2030",
-      ],
-      explain: "The lesson builds from the general economic benefits of competition and innovation to a specific, quantified outcome: McKinsey's estimate that Open Finance could add 1.5% to UAE GDP by 2030.",
+      q: "Arrange how Open Finance can widen SME access to credit, from cause to effect:",
       questionType: "sorting",
+      options: [
+        "The SME consents to share its bank transaction data with a lender",
+        "The lender analyses real cash flows instead of static financial statements",
+        "The lender can judge creditworthiness faster and more accurately",
+        "More SMEs with thin credit files are approved for finance",
+      ],
+      explain: "Consent unlocks real transaction data; the lender uses actual cash flows rather than annual accounts, which improves and speeds up credit decisions and widens access for SMEs with little credit history.",
     },
   ],
   "of_m2t2": [
     {
-      q: "Arrange these Open Finance Regulation timeline events in chronological order:",
-      options: [
-        "2023 — CBUAE issues Circular 7 of 2023, mandating the Open Finance framework",
-        "April 2024 — published in the Official Gazette",
-        "27 June 2024 — officially issued",
-        "10 July 2025 — updated by Circular 3 of 2025, coming into force",
-      ],
-      explain: "The regulation's timeline runs from the initial 2023 mandating circular, through Official Gazette publication and official issuance in 2024, to the Circular 3 of 2025 update coming into force in July 2025.",
+      q: "Arrange these Open Finance Regulation events in chronological order:",
       questionType: "sorting",
+      options: [
+        "The CBUAE issues Circular 7 of 2023, the original Open Finance Regulation",
+        "The Regulation takes effect and the first phase of banks and insurers prepares to onboard",
+        "Circular 3 of 2025 repeals and replaces the original Regulation",
+        "The new Central Bank law brings open finance explicitly inside the CBUAE licensing perimeter",
+      ],
+      explain: "Circular 7 of 2023 (dated 31 December 2023) took effect on 15 April 2024. Circular 3 of 2025 replaced it on 10 July 2025, and Federal Decree-Law No. 6 of 2025 took effect on 16 September 2025.",
     },
     {
       q: "Arrange these licensing categories from the lesson from an entity automatically covered to one that must actively apply:",
@@ -687,14 +692,15 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m2t5": [
     {
-      q: "Arrange these approval requirements from the lesson in the order a deemed licensee must satisfy them before going live:",
-      options: [
-        "Hold an existing CBUAE licence, which confers deemed Open Finance Licence status",
-        "Obtain specific CBUAE approval to conduct Open Finance activities",
-        "Meet governance, control, capital, and insurance requirements as part of that approval",
-      ],
-      explain: "Being a deemed licensee is only the starting point — the entity must still obtain specific CBUAE approval before going live, and that approval itself depends on meeting governance, control, capital, and insurance requirements.",
+      q: "Arrange the steps a new fintech takes to start offering Open Finance services in onshore UAE:",
       questionType: "sorting",
+      options: [
+        "Apply to the CBUAE for an Open Finance Licence",
+        "Receive in-principle approval while meeting the remaining conditions",
+        "Receive the full Open Finance Licence",
+        "Onboard to the API Hub and trust framework, then go live",
+      ],
+      explain: "New entrants apply, usually receive in-principle approval first (as Tarabut and Fintech Galaxy did), meet the remaining conditions to get the full licence, and only then connect to the API Hub and launch.",
     },
   ],
   "of_m3t1": [
@@ -727,9 +733,9 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
       options: [
         "Before FDX, each institution built its own API with different field names and structures",
         "FDX provides a common specification so a TPP implements once and connects to all compliant institutions",
-        "As a result, over 32 million consumer accounts now use the FDX API",
+        "As a result, about 114 million customer connections run through FDX-aligned APIs",
       ],
-      explain: "The lesson explains FDX's value by first describing the fragmentation problem it solves, then the common-specification solution, and finally the resulting adoption scale of over 32 million consumer accounts.",
+      explain: "The lesson explains FDX's value by first describing the fragmentation problem it solves, then the common-specification solution, and finally the resulting scale: about 114 million customer connections by April 2025.",
       questionType: "sorting",
     },
   ],
@@ -747,14 +753,15 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m3t6": [
     {
-      q: "Arrange these outcomes from the lesson's 'before and after standardisation' comparison, from the fragmented state to the standardised solution:",
-      options: [
-        "Before: Bank A calls a field 'amount', Bank B calls it 'value', Bank C calls it 'amt'",
-        "Before: a TPP integrating with 10 banks needs 10 different parsers",
-        "After: every bank returns 'amount' consistently, and a TPP writes one parser that works with all of them",
-      ],
-      explain: "The lesson illustrates the standardisation problem first — inconsistent field names forcing many separate parsers — and then the standardised outcome, where consistent naming lets a single parser work across all compliant banks.",
+      q: "Arrange what happens when a TPP fetches a customer's balance through the API Hub:",
       questionType: "sorting",
+      options: [
+        "The TPP sends a request with its access token to the API Hub",
+        "The Hub routes the call to the customer's bank (LFI)",
+        "The bank returns the balance in the standard JSON schema",
+        "The TPP reads it with the same parser it uses for every bank",
+      ],
+      explain: "The token-bearing request goes to the Hub, which routes it to the LFI. Because every LFI answers in the same schema, the TPP needs only one parser for all banks.",
     },
   ],
   "of_m4t1": [
@@ -773,14 +780,15 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m4t2": [
     {
-      q: "Arrange these data protection regimes from the lesson from the federal baseline to the stricter free zone regimes:",
-      options: [
-        "The federal PDPL — Federal Decree-Law No. 45 of 2021",
-        "DIFC Data Protection Law — DIFC Law No. 5 of 2020, aligned with GDPR",
-        "ADGM Data Protection Regulations — 2021, also aligned with GDPR",
-      ],
-      explain: "The lesson describes the federal PDPL as the baseline, with the DIFC and ADGM free zones each maintaining their own, generally stricter, GDPR-aligned data protection regimes on top of it.",
+      q: "Arrange the lifecycle of customer data at a TPP under PDPL principles:",
       questionType: "sorting",
+      options: [
+        "Define the specific purpose the data is needed for",
+        "Collect only the data needed for that purpose",
+        "Use it only for that purpose and keep it secure",
+        "Delete or anonymise it once the purpose ends or consent is withdrawn",
+      ],
+      explain: "Purpose limitation comes first, then data minimisation at collection, then purpose-bound, secure use, and finally deletion or anonymisation when the purpose or consent ends.",
     },
   ],
   "of_m4t5": [
@@ -811,14 +819,16 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m5t2": [
     {
-      q: "Arrange these steps in how payment initiation works at checkout from the lesson, in the order they occur:",
-      options: [
-        "Checkout — the customer selects 'Pay by bank' at a merchant",
-        "Bank selection — the customer selects their bank",
-        "Redirect — the customer is redirected to their bank's authentication flow (SCA)",
-      ],
-      explain: "The lesson describes the payment initiation flow starting with the customer's checkout selection, then bank selection, and then redirection to the bank's own SCA flow — before consent, payment, and confirmation follow.",
+      q: "Arrange the steps of a pay-by-bank checkout using payment initiation:",
       questionType: "sorting",
+      options: [
+        "The customer chooses 'Pay by bank' at checkout",
+        "The customer selects their bank",
+        "The customer authenticates with the bank (SCA) and approves the exact amount and payee",
+        "The bank executes the payment from the customer's account",
+        "The merchant receives confirmation and releases the order",
+      ],
+      explain: "The PISP flow runs from checkout and bank selection, through SCA with dynamic linking at the bank, to execution by the bank and confirmation back to the merchant.",
     },
     {
       q: "Arrange the payment initiation flow at checkout in the correct order:",
@@ -835,17 +845,15 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
   ],
   "of_m5t5": [
     {
-      q: "Arrange these six capstone strategy steps from the lesson in the order they are presented:",
-      options: [
-        "Step 1: Define your value proposition",
-        "Step 2: Regulatory compliance",
-        "Step 3: Technical architecture",
-        "Step 4: Security measures",
-        "Step 5: Go-to-market",
-        "Step 6: Risk management",
-      ],
-      explain: "The capstone walks through building an Open Finance strategy in exactly this sequence: value proposition first, then regulatory compliance, technical architecture, security, go-to-market, and finally risk management.",
+      q: "Arrange FinSmart UAE's path from licence to scale:",
       questionType: "sorting",
+      options: [
+        "Obtain the Open Finance Licence from the CBUAE",
+        "Connect to the API Hub and pass conformance and FAPI security testing",
+        "Launch to a small pilot group of customers",
+        "Roll out widely while monitoring consents, security and complaints",
+      ],
+      explain: "Licensing comes first, then technical onboarding and certification, then a controlled pilot, and only then a wide launch with ongoing monitoring.",
     },
   ],
 };

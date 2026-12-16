@@ -682,7 +682,7 @@ const DIAGRAMS = {
       <text x="440" y="125" textAnchor="middle" fontSize="9" fill="rgb(var(--tiq-mint))" fontWeight="600">Final $96</text>
       {/* Arrow showing remeasurement */}
       <path d="M90 140 Q 270 165 430 140" fill="none" stroke="rgb(var(--tiq-mint) / 0.4)" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arrow7)" />
-      <text x="270" y="160" textAnchor="middle" fontSize="9" fill="rgb(var(--tiq-mint))" fontWeight="600">Remeasure: +$6/MT → +$300k revenue</text>
+      <text x="270" y="160" textAnchor="middle" fontSize="9" fill="rgb(var(--tiq-mint))" fontWeight="600">Remeasure: +$6/MT → +$300k fair-value gain</text>
       <defs>
         <marker id="arrow7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0,0 L6,3 L0,6 Z" fill="rgb(var(--tiq-mint) / 0.5)" />

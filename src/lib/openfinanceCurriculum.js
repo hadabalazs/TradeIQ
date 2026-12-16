@@ -128,7 +128,7 @@ This makes the UAE framework broader than most Open Banking regimes (UK, EU, Aus
           },
           {
             q: "What unique feature does the UAE's 'service initiation' add?",
-            options: ["It only allows data reading", "It allows non-bank players to trigger financial services like payments and investment orders directly", "It replaces all bank APIs", "It eliminates the need for consent"],
+            options: ["It lets third parties read account data more often than in other markets", "It allows non-bank players to trigger financial services like payments and investment orders directly", "It replaces each bank's own APIs with a single national API run by the CBUAE", "It removes the need for customer consent when a service is low risk"],
             answer: 1,
             explain: "UAE service initiation goes beyond traditional data access and payment initiation — it enables non-banking players to directly trigger financial services, paving the way for embedded finance."
           }
@@ -166,7 +166,7 @@ Financial services providers in **ADGM** (Abu Dhabi Global Market) and **DIFC** 
         quiz: [
           {
             q: "What does an AISP do?",
-            options: ["Initiates payments from the customer's account on their behalf", "Reads account information (balances, transactions) with the customer's consent", "Issues credit cards and manages card networks for banks", "Regulates the API Hub and supervises all participants"],
+            options: ["Initiates payments from the customer's account on their behalf", "Reads account information (balances, transactions) with the customer's consent", "Issues payment cards and manages card schemes on behalf of the banks", "Supervises the API Hub and licenses the other participants"],
             answer: 1,
             explain: "An Account Information Service Provider reads account data (balances, transactions) with the customer's consent. It cannot initiate payments."
           },
@@ -202,16 +202,19 @@ The **Revised Payment Services Directive (PSD2)** was the world's first major Op
 - Forced banks to provide third-party access to payment accounts via APIs.
 - Introduced the **AISP** and **PISP** regulatory roles.
 - Required **Strong Customer Authentication (SCA)** for electronic payments.
-- **PSD3** is now in development, further refining the framework.
+- In **November 2025** EU lawmakers reached a provisional agreement on **PSD3** and a directly applicable **Payment Services Regulation (PSR)**. They tighten rules on open banking interfaces and fraud protection; most rules will apply roughly 18 months or more after formal adoption.
 
 ### United Kingdom — CMA Order (2018)
-The UK's **Competition and Markets Authority** ordered the nine largest banks (CMA9) to implement Open Banking. The **Open Banking Implementation Entity (OBIE)** built the standards. The UK is often considered the most mature Open Banking market.
+The UK's **Competition and Markets Authority** ordered the nine largest banks (CMA9) to implement Open Banking. The **Open Banking Implementation Entity (OBIE)** built the standards. The UK is often considered the most mature Open Banking market. The **Data (Use and Access) Act 2025** gives the government powers to put open banking, and wider "smart data" schemes, on a long-term statutory footing.
 
 ### Australia — CDR (2019)
-The **Consumer Data Right (CDR)** goes beyond banking — it is an economy-wide framework (starting with banking, then energy, then telecoms). Consumers own their data and can direct businesses to share it.
+The **Consumer Data Right (CDR)** goes beyond banking — it is designed as an economy-wide right, rolled out sector by sector: **banking** first, then **energy**, with **non-bank lending** next. Expansion to telecoms, superannuation and insurance has been paused. Consumers can direct businesses to share their data with accredited providers.
 
 ### Brazil — Open Banking (2021–2022)
-Brazil implemented Open Banking in four phases, progressively expanding from institutions to products, then to data sharing, and finally to payment initiation. It has seen rapid adoption.
+Brazil implemented Open Banking in four phases: (1) institutions publish data on their **products and channels**; (2) customers can share their own **account and credit data**; (3) **payment initiation**, including through the Pix instant payment system; and (4) wider products such as **investments, insurance, pensions and FX**. It was renamed **Open Finance** in 2022 and has seen rapid adoption.
+
+### United States — industry-led, rule in limbo
+The US has no API mandate in force. The CFPB finalised its **Personal Financial Data Rights rule (Section 1033)** in October 2024. In 2025 it began reconsidering the rule, and a federal court has blocked enforcement in the meantime. In practice, US data sharing runs on industry standards such as **FDX** (see Module 3).
 
 ### The UAE — Open Finance (2024–2025)
 The UAE's approach is distinctive:
@@ -231,15 +234,15 @@ Each jurisdiction builds on the lessons of the previous ones. The UAE's centrali
           },
           {
             q: "What is distinctive about the UAE's approach compared to the EU and UK?",
-            options: ["It only covers payment accounts", "It uses a centralised API Hub and started with Open Finance from the outset", "It has no consent requirement", "It is voluntary for banks"],
+            options: ["It covers only payment accounts, as the EU and UK did at first", "It uses a centralised API Hub and started with Open Finance from the outset", "It lets banks decide for themselves whether to take part at all", "It relies on screen scraping instead of APIs for data sharing"],
             answer: 1,
             explain: "The UAE uses a centralised API Hub (via Nebras) rather than direct bank-to-TPP connections, and implemented Open Finance (not just Open Banking) from the start."
           },
           {
             q: "Australia's Consumer Data Right (CDR) is distinctive because:",
-            options: ["It only applies to banks — the framework is restricted to licensed deposit-taking institutions and payment service providers", "It is an economy-wide framework covering banking, energy, and telecoms under a single Consumer Data Right", "It has no security requirements — data is shared freely without authentication, encryption, or consent management", "It is operated by a single bank — one major institution manages the entire data-sharing infrastructure nationally"],
+            options: ["It only applies to banks — the framework is restricted to licensed deposit-taking institutions and payment providers", "It is designed as an economy-wide right, extended sector by sector — banking first, then energy and non-bank lending", "It has no security requirements — data is shared freely without authentication, encryption or consent management", "It is operated by a single bank — one major institution manages the entire data-sharing infrastructure nationally"],
             answer: 1,
-            explain: "Australia's CDR is an economy-wide data-sharing framework, not limited to financial services. Banking was first, followed by energy and telecoms."
+            explain: "The CDR is an economy-wide data right, not limited to financial services. Banking went first, then energy; non-bank lending is next, while telecoms, superannuation and insurance have been paused."
           },
           {
             q: "The UK's Open Banking was driven by which body?",
@@ -282,7 +285,7 @@ Why have regulators and institutions invested billions in Open Finance?
 - **Financial inclusion** — underserved populations get access to services based on alternative data.
 - **Competition** — lowers barriers to entry and drives better pricing.
 - **Innovation** — creates a fintech ecosystem that attracts talent and investment.
-- **GDP impact** — McKinsey estimated Open Finance could add **1.5% to UAE GDP** by 2030.
+- **GDP impact** — McKinsey's 2021 study *Financial data unbound* estimated that broad use of open financial data could add about **1–1.5% to GDP by 2030** in the EU, UK and US, and up to **4–5% in India**, where small businesses gain most from better access to credit.
 
 ### The UAE vision
 The CBUAE sees Open Finance as central to its **Financial Infrastructure Transformation Programme** and the UAE's broader ambition to become a **global fintech hub** as part of its digital economy strategy.`,
@@ -294,10 +297,10 @@ The CBUAE sees Open Finance as central to its **Financial Infrastructure Transfo
             explain: "Open Finance enables lenders to assess creditworthiness from real transaction data, providing access to credit for those without traditional credit histories."
           },
           {
-            q: "What is the estimated GDP impact of Open Finance for the UAE by 2030 (McKinsey)?",
-            options: ["0.1%", "0.5%", "1.5%", "5%"],
-            answer: 2,
-            explain: "McKinsey estimated Open Finance could add approximately 1.5% to UAE GDP by 2030, through innovation, efficiency, and financial inclusion."
+            q: "McKinsey's 2021 study 'Financial data unbound' estimated that open financial data could add roughly how much to GDP by 2030 in the EU, UK and US?",
+            options: ["About 0.1%", "About 1–1.5%", "About 8–10%", "About 20%"],
+            answer: 1,
+            explain: "McKinsey estimated about 1–1.5% of GDP by 2030 for the EU, UK and US, and up to 4–5% for India, where small businesses gain most from better access to credit."
           },
           {
             q: "What is 'embedded finance'?",
@@ -378,7 +381,7 @@ The CBUAE is also the **first regulator globally** to implement a consolidated t
           },
           {
             q: "The CBUAE is the first regulator globally to:",
-            options: ["Regulate cryptocurrencies", "Implement a consolidated trust framework and centralised API hub as part of its Open Finance framework", "Ban screen scraping", "Issue digital currency"],
+            options: ["Regulate cryptocurrency exchanges under a single federal licensing framework", "Implement a consolidated trust framework and centralised API hub as part of its Open Finance framework", "Ban screen scraping by law before any open banking APIs were in place", "Issue a retail central bank digital currency for everyday payments"],
             answer: 1,
             explain: "The CBUAE is the first regulator globally to implement a consolidated trust framework and centralised API hub as part of its Open Finance framework — ensuring standardisation from the start."
           },
@@ -398,10 +401,11 @@ The CBUAE is also the **first regulator globally** to implement a consolidated t
 The **Open Finance Regulation** is the primary legal instrument mandating and governing Open Finance in the UAE.
 
 ### Timeline
-- **2023**: The CBUAE issued **Circular 7 of 2023**, mandating the Open Finance framework.
-- **April 2024**: Published in the Official Gazette.
-- **June 2024**: Officially issued on **27 June 2024**.
-- **2025**: Updated by **Circular 3 of 2025**, which came into force on **10 July 2025**.
+- **31 December 2023**: The CBUAE issues **Circular 7 of 2023**, the original Open Finance Regulation.
+- **15 April 2024**: The Regulation takes effect.
+- **27 June 2024**: The CBUAE publicly announces the Regulation.
+- **10 July 2025**: **Circular 3 of 2025** repeals and replaces Circular 7 of 2023. This is the Open Finance Regulation in force today.
+- **16 September 2025**: The new Central Bank law (**Federal Decree-Law No. 6 of 2025**) takes effect, bringing open finance services explicitly inside the CBUAE's licensing perimeter.
 
 ### What the Regulation establishes
 A comprehensive framework for the **licensing, supervision, and operation** of Open Finance in the UAE, including:
@@ -435,26 +439,26 @@ Entities already licensed by the CBUAE (banks, finance companies, retail PSPs, S
 Persons or entities not currently licensed by the CBUAE must apply for an **Open Finance Licence** to conduct open financial services in the onshore UAE.`,
         quiz: [
           {
-            q: "When was the Open Finance Regulation officially issued?",
-            options: ["January 2023", "27 June 2024", "December 2025", "March 2026"],
+            q: "When did the original Open Finance Regulation (Circular 7 of 2023) take effect?",
+            options: ["31 December 2023", "15 April 2024", "27 June 2024", "10 July 2025"],
             answer: 1,
-            explain: "The CBUAE officially issued the Open Finance Regulation on 27 June 2024, after it was published in the Official Gazette in April 2024. It was updated by Circular 3 of 2025, in force from 10 July 2025."
+            explain: "Circular 7 of 2023 is dated 31 December 2023 and took effect on 15 April 2024. The CBUAE announced it publicly on 27 June 2024, and Circular 3 of 2025 replaced it on 10 July 2025."
           },
           {
             q: "Participation in the UAE Open Finance framework is:",
-            options: ["Voluntary for all banks", "Mandatory for all CBUAE-licensed LFIs, including all banks", "Only for fintechs", "Only for insurance companies"],
+            options: ["Voluntary for banks, mandatory for fintechs", "Mandatory for all CBUAE-licensed LFIs, including all banks", "Mandatory only for the largest domestic banks", "Voluntary until the final phase is announced"],
             answer: 1,
             explain: "Participation is mandatory for all CBUAE-licensed LFIs. Even those not actively providing Open Finance services must comply with data requirements and maintain a dedicated API interface."
           },
           {
             q: "What products does the Open Finance Regulation cover?",
-            options: ["Only bank accounts", "Banking products AND insurance products (life and general)", "Only insurance products", "Only investment products"],
+            options: ["Bank accounts only, as in other markets", "Banking products AND insurance products (life and general)", "Insurance products only, in the first phase", "Banking and investment products, but not insurance"],
             answer: 1,
             explain: "The Regulation covers Open Banking (deposits, accounts, cards, loans, mortgages) AND Open Insurance (life and general insurance), making it broader than pure Open Banking regimes."
           },
           {
             q: "A new fintech not currently licensed by the CBUAE must:",
-            options: ["Partner with a bank only", "Apply for an Open Finance Licence to conduct open financial services in onshore UAE", "Register with DIFC", "Nothing — it can operate freely"],
+            options: ["Partner with a licensed bank and operate under that bank's licence", "Apply for an Open Finance Licence to conduct open financial services in onshore UAE", "Register with the DIFC, which then passports it into the onshore market", "Nothing — fintechs below a size threshold can operate without a licence"],
             answer: 1,
             explain: "Entities not currently licensed by the CBUAE must apply for an Open Finance Licence to conduct open financial services in the onshore UAE jurisdiction."
           }
@@ -500,7 +504,7 @@ The Nebras-operated API Hub charges TPPs fees based on their **consumption of AP
         quiz: [
           {
             q: "What problem does the centralised API Hub solve?",
-            options: ["Too many banks", "The many-to-many integration problem where each TPP must connect to each LFI separately", "Lack of regulation", "High interest rates"],
+            options: ["Banks charging different fees for the same data, with no price cap", "The many-to-many integration problem where each TPP must connect to each LFI separately", "The lack of any legal basis for data sharing in the UAE before 2023", "Customers having to visit a branch to approve each data-sharing request"],
             answer: 1,
             explain: "Without a hub, every TPP must integrate with every LFI separately. The centralised Hub means a TPP integrates once, and the Hub routes to all connected LFIs."
           },
@@ -512,7 +516,7 @@ The Nebras-operated API Hub charges TPPs fees based on their **consumption of AP
           },
           {
             q: "What does the trust framework provide?",
-            options: ["Marketing services for banks", "Participant validation, identity verification, data security, and standardised authentication", "Legal advice", "Customer support"],
+            options: ["Marketing and customer acquisition services for participating banks", "Participant validation, identity verification, data security, and standardised authentication", "Legal advice and dispute representation for fintechs and their customers", "A customer helpdesk that handles complaints on behalf of all participants"],
             answer: 1,
             explain: "The trust framework provides participant validation, a directory of participants, digital certificates for identity, data security standards, and standardised authentication."
           },
@@ -627,7 +631,7 @@ Entities not currently licensed by the CBUAE must apply for an **Open Finance Li
 Entities in **ADGM** and **DIFC** are not automatically subject to the onshore Open Finance framework. If they wish to conduct open financial services in the **onshore UAE**, they must apply for an Open Finance Licence from the CBUAE.
 
 ### Compliance timeline
-The Regulation came into force on **10 July 2025** (Circular 3 of 2025). The CBUAE notifies participants of specific compliance deadlines through phased implementation notices. All LFIs must maintain a dedicated interface for API access regardless of their active participation status.`,
+The current Regulation (**Circular 3 of 2025**, which replaced Circular 7 of 2023) came into force on **10 July 2025**. Banks and insurers form the first onboarding phase. The CBUAE notifies participants of specific compliance deadlines through phased implementation notices. All LFIs must maintain a dedicated interface for API access regardless of their active participation status.`,
         quiz: [
           {
             q: "Why is the UAE Open Finance framework implemented in phases?",
@@ -651,7 +655,7 @@ The Regulation came into force on **10 July 2025** (Circular 3 of 2025). The CBU
             q: "When did the updated Open Finance Regulation (Circular 3 of 2025) come into force?",
             options: ["1 January 2025 — the start of the calendar year when the CBUAE began preparing the updated regulation", "10 July 2025 — the date Circular 3 of 2025 updating the Open Finance Regulation came into force", "31 December 2025 — the end-of-year deadline for all LFIs to achieve full compliance with the regulation", "1 January 2026 — the start of the new fiscal year when the regulation's enforcement provisions became active"],
             answer: 1,
-            explain: "Circular 3 of 2025, which updated the original Open Finance Regulation, came into force on 10 July 2025."
+            explain: "Circular 3 of 2025 repealed and replaced the original Open Finance Regulation (Circular 7 of 2023) and came into force on 10 July 2025."
           }
         ]
       }
@@ -756,7 +760,7 @@ The FDX API is a **standardised specification** for financial data sharing. It d
 ### Why FDX matters
 Before FDX, each financial institution built its own API with different field names, structures, and security models. This meant a TPP integrating with 50 banks faced 50 different implementations.
 
-FDX provides a **common language** — implement once, connect to all FDX-compliant institutions. As of recent reports, over **32 million consumer accounts** use the FDX API.
+FDX provides a **common language** — implement once, connect to all FDX-compliant institutions. FDX's April 2025 survey counted about **114 million customer connections** running through FDX-aligned APIs, up from 76 million a year earlier. In January 2025 the US **CFPB recognised FDX as a standard-setting body** under its open banking (Section 1033) rule.
 
 ### FDX and the UAE
 The UAE's Open Finance Standards incorporate FDX principles, adapted for the UAE's centralised hub model. The CBUAE publishes Open Finance Standards that define the API specifications, security profiles, and data models used in the UAE ecosystem.
@@ -782,10 +786,10 @@ FDX defines data elements across categories including:
             explain: "The FDX API is a standardised specification for financial data sharing, defining over 660 unique data elements and standardised endpoints for secure, permissioned access."
           },
           {
-            q: "How many consumer accounts use the FDX API (as of recent reports)?",
-            options: ["1 million", "5 million", "32 million", "100 million"],
+            q: "FDX's April 2025 survey counted roughly how many customer connections running through FDX-aligned APIs?",
+            options: ["About 14 million", "About 38 million", "About 114 million", "About 410 million"],
             answer: 2,
-            explain: "Over 32 million consumer accounts use the FDX API, demonstrating significant adoption as a common standard for financial data sharing."
+            explain: "FDX reported about 114 million customer connections through FDX-aligned APIs in April 2025, up about 50% from 76 million a year earlier."
           },
           {
             q: "Why does FDX matter for TPPs?",
@@ -898,8 +902,8 @@ OAuth 2.0 is a general-purpose framework. For financial-grade applications, wher
 - **Par (Pushed Authorisation Requests)** — authorisation parameters are sent directly to the authorisation server rather than through the browser, reducing exposure.
 
 ### FAPI 1.0 vs FAPI 2.0
-- **FAPI 1.0** — the current baseline, used in UK Open Banking and other jurisdictions.
-- **FAPI 2.0** — the next generation, currently being finalised. It simplifies the profiles, improves security, and adds better support for emerging use cases. FAPI 2.0 is becoming the mandated security profile in many Open Finance jurisdictions.
+- **FAPI 1.0** — the earlier profile, still widely deployed (for example in UK Open Banking).
+- **FAPI 2.0** — the current generation. The OpenID Foundation approved the **FAPI 2.0 Security Profile** and its **Attacker Model** as final specifications in **February 2025**, and **FAPI 2.0 Message Signing** in **September 2025**. It simplifies the profiles, is backed by a formal security analysis, and is increasingly the profile new Open Finance ecosystems require. Conformance tests and certification are available for both versions.
 
 ### FAPI in the UAE
 The UAE's Open Finance Standards incorporate FAPI security profiles. The trust framework enforces mTLS for all API Hub connections, and token security follows FAPI best practices. This ensures that even if an attacker intercepts a token, they cannot use it without the corresponding client certificate.
@@ -929,7 +933,7 @@ FAPI compliance is now a **legal requirement** in many Open Banking/Open Finance
             q: "What does FAPI 2.0 represent?",
             options: ["A downgrade from FAPI 1.0 — a simplified version with fewer security requirements for non-financial applications", "The next generation that simplifies profiles, improves security, and adds support for emerging use cases", "A completely different standard — unrelated to OAuth 2.0 and built on an entirely different protocol stack", "A payment initiation protocol — a specification for triggering financial transactions between banks and TPPs"],
             answer: 1,
-            explain: "FAPI 2.0 is the next generation of the FAPI security profile, currently being finalised. It simplifies the profiles, improves security, and is becoming the mandated standard in many Open Finance jurisdictions."
+            explain: "FAPI 2.0 is the current generation of the FAPI security profile: its Security Profile became a final OpenID Foundation specification in February 2025. It simplifies the profiles, improves security, and is increasingly required in Open Finance ecosystems."
           }
         ]
       },
@@ -941,7 +945,7 @@ FAPI compliance is now a **legal requirement** in many Open Banking/Open Finance
 **Aani** is the UAE's instant payment platform, operated by **Al Etihad Payments** — a subsidiary of the CBUAE. While Aani is separate from the Open Finance API Hub, it is a critical part of the UAE's digital financial infrastructure and closely linked to the Open Finance vision.
 
 ### What is Aani?
-Aani enables **real-time, 24/7** fund transfers between participating banks and financial institutions in the UAE. It reached **1.5 million users** and is integrated into major UAE banking apps (ADCB, FAB, Emirates NBD, and others).
+Aani enables **real-time, 24/7** fund transfers between participating banks and financial institutions in the UAE. It grew from about 1.5 million users in early 2025 to more than **12.5 million users** by April 2026, and is integrated into major UAE banking apps (ADCB, FAB, Emirates NBD, and others).
 
 ### Key features
 - **Instant transfers** — funds are available in seconds, 24/7/365.
@@ -974,7 +978,7 @@ A key innovation is **proxy payments** — instead of sharing an IBAN (which rev
             q: "What is Aani?",
             options: ["A type of bank account — a specialised current account designed for instant digital payments at UAE banks", "The UAE's instant payment platform operated by Al Etihad Payments, enabling 24/7 real-time transfers via proxies", "An international payment network — a global cross-border settlement system connecting central banks worldwide", "A cryptocurrency — a blockchain-based digital asset issued by the CBUAE for peer-to-peer value transfer"],
             answer: 1,
-            explain: "Aani is the UAE's instant payment platform, operated by Al Etihad Payments (a CBUAE subsidiary). It enables 24/7 real-time transfers and has reached 1.5 million users."
+            explain: "Aani is the UAE's instant payment platform, operated by Al Etihad Payments (a CBUAE subsidiary). It enables 24/7 real-time transfers and passed 12.5 million users in April 2026."
           },
           {
             q: "What is a 'proxy payment' in Aani?",
@@ -1057,7 +1061,7 @@ When a data model changes (e.g., a new field is added), the schema is **versione
           },
           {
             q: "Why do standardised schemas matter for TPPs?",
-            options: ["They make the API look nicer", "A TPP writes one parser that works with all compliant banks, instead of a different parser for each", "They increase API costs", "They are legally optional"],
+            options: ["They make API responses smaller, which cuts the Hub's call fees", "A TPP writes one parser that works with all compliant banks, instead of a different parser for each", "They let each bank choose its own field names while still passing certification", "They are required by the PDPL to protect customers' personal data"],
             answer: 1,
             explain: "Without standardisation, each bank might use different field names and formats. Standardised schemas mean a TPP writes one integration that works with all compliant banks."
           },
@@ -1134,10 +1138,10 @@ Every consent grant, usage, and revocation must be **logged** for audit and regu
             explain: "Consent is specific — it defines the TPP, the data, the purpose, and the duration. It is explicit, informed, specific, time-limited, and revocable."
           },
           {
-            q: "Can a customer revoke consent after granting it?",
-            options: ["No, it is permanent — once a customer grants consent, it cannot be withdrawn for the agreed duration of the access period", "Yes, at any time, through their bank's consent dashboard or authentication flow without requiring TPP or regulator approval", "Only within 30 days — consent revocation is permitted only within the first 30 days after the initial grant", "Only with regulator approval — the CBUAE must review and approve all customer consent revocation requests"],
-            answer: 1,
-            explain: "Consent is revocable at any time. Customers should have a consent dashboard showing all active consents, and can revoke any of them through their bank."
+            q: "A customer grants a budgeting app 12 months of access, but the app only needs the last 3 months of transactions. Which consent principle does this breach?",
+            options: ["Specific consent — access should cover only the data and period the service actually needs", "Revocability — the customer cannot withdraw this kind of consent later", "Authentication — the bank must re-authenticate the customer before every API call", "Recording — consents longer than six months cannot be logged by the API Hub"],
+            answer: 0,
+            explain: "Consent must be specific: limited to the data, purpose and duration the service needs. Asking for more than the feature uses also breaches data minimisation."
           },
           {
             q: "What does the UAE regulation say about 'sensitive data'?",
@@ -1820,30 +1824,30 @@ FinSmart will offer:
 ];
 
 export const FINAL_ASSESSMENT = [
-  { q: "What technology enables Open Finance data sharing?", options: ["Screen scraping", "Standardised APIs with consent", "Email", "FTP"], answer: 1, explain: "Open Finance uses standardised APIs with explicit customer consent, replacing insecure screen scraping." },
-  { q: "The UAE implemented which framework?", options: ["Open Banking only", "Open Finance from the start", "Open Data only", "No framework"], answer: 1, explain: "The CBUAE implemented Open Finance (banking + insurance + service initiation) from the outset, not just Open Banking." },
-  { q: "What does an AISP do?", options: ["Initiates payments", "Reads account information with consent", "Issues cards", "Operates the API Hub"], answer: 1, explain: "An AISP (Account Information Service Provider) reads account data with consent. It cannot initiate payments." },
-  { q: "What does a PISP do?", options: ["Only reads data", "Initiates payments from the customer's account on their behalf", "Issues insurance", "Regulates banks"], answer: 1, explain: "A PISP (Payment Initiation Service Provider) triggers payments from the customer's bank account with their consent." },
-  { q: "Who operates the UAE's centralised API Hub?", options: ["A consortium of banks", "Nebras, a CBUAE spin-off entity", "DIFC", "A private company"], answer: 1, explain: "Nebras, a CBUAE spin-off, operates the centralised API Hub — the single connection point for all Open Finance participants." },
-  { q: "The Open Finance Regulation was officially issued on:", options: ["1 January 2023", "27 June 2024", "31 December 2025", "1 March 2026"], answer: 1, explain: "The CBUAE officially issued the Open Finance Regulation on 27 June 2024, updated by Circular 3 of 2025 (in force 10 July 2025)." },
-  { q: "Participation in the UAE Open Finance framework is:", options: ["Voluntary", "Mandatory for all CBUAE-licensed LFIs", "Only for fintechs", "Only for insurers"], answer: 1, explain: "Participation is mandatory for all CBUAE-licensed LFIs, including all banks." },
-  { q: "What is the UAE's 'service initiation'?", options: ["Same as payment initiation", "Triggering financial services beyond payments — investments, insurance, loans", "Only data reading", "A type of consent"], answer: 1, explain: "UAE service initiation goes beyond payment initiation — it allows triggering investment orders, insurance applications, loan applications, and savings automation." },
+  { q: "What technology enables Open Finance data sharing?", options: ["Screen scraping of online banking", "Standardised APIs with consent", "Daily file transfers over FTP", "Shared customer passwords"], answer: 1, explain: "Open Finance uses standardised APIs with explicit customer consent, replacing insecure screen scraping." },
+  { q: "The UAE implemented which framework?", options: ["Open Banking only", "Open Finance from the start", "Open Data across all sectors", "No framework yet"], answer: 1, explain: "The CBUAE implemented Open Finance (banking + insurance + service initiation) from the outset, not just Open Banking." },
+  { q: "What does an AISP do?", options: ["Initiates payments on the customer's behalf", "Reads account information with consent", "Issues cards for partner banks", "Operates the central API Hub"], answer: 1, explain: "An AISP (Account Information Service Provider) reads account data with consent. It cannot initiate payments." },
+  { q: "What does a PISP do?", options: ["Reads account balances and transactions with the customer's consent", "Initiates payments from the customer's account on their behalf", "Issues insurance policies to customers through their bank's app", "Supervises banks' open finance APIs on behalf of the CBUAE"], answer: 1, explain: "A PISP (Payment Initiation Service Provider) triggers payments from the customer's bank account with their consent." },
+  { q: "Who operates the UAE's centralised API Hub?", options: ["A consortium of the largest banks", "Nebras, a CBUAE spin-off entity", "The DIFC Authority", "Al Etihad Payments"], answer: 1, explain: "Nebras, a CBUAE spin-off, operates the centralised API Hub — the single connection point for all Open Finance participants." },
+  { q: "When did the original Open Finance Regulation (Circular 7 of 2023) take effect?", options: ["31 December 2023", "15 April 2024", "27 June 2024", "10 July 2025"], answer: 1, explain: "Dated 31 December 2023, effective 15 April 2024, announced 27 June 2024, and replaced by Circular 3 of 2025 on 10 July 2025." },
+  { q: "Participation in the UAE Open Finance framework is:", options: ["Voluntary for all", "Mandatory for all CBUAE-licensed LFIs", "Mandatory for fintechs only", "Mandatory for insurers only"], answer: 1, explain: "Participation is mandatory for all CBUAE-licensed LFIs, including all banks." },
+  { q: "What is the UAE's 'service initiation'?", options: ["Another name for payment initiation, as used under PSD2 in the EU", "Triggering financial services beyond payments — investments, insurance, loans", "Reading the customer's account data on their behalf, with consent", "A type of long-lived standing consent that never needs renewing"], answer: 1, explain: "UAE service initiation goes beyond payment initiation — it allows triggering investment orders, insurance applications, loan applications, and savings automation." },
   { q: "What does FDX stand for?", options: ["Financial Data Exchange", "Fast Data Transfer", "Finance Direct XML", "Federal Data Executive"], answer: 0, explain: "FDX = Financial Data Exchange, an industry body providing a common API standard with 660+ data elements." },
-  { q: "What security framework does Open Finance build on for authorisation?", options: ["SAML", "OAuth 2.0 and OpenID Connect", "Kerberos", "Basic Auth"], answer: 1, explain: "Open Finance uses OAuth 2.0 for authorisation and OpenID Connect for identity, with FAPI security profiles on top." },
-  { q: "What does FAPI add beyond standard OAuth 2.0?", options: ["Lower security", "Stricter security profiles: mTLS, sender-constrained tokens, signed requests", "Faster APIs", "Cheaper APIs"], answer: 1, explain: "FAPI adds financial-grade security: mutual TLS, sender-constrained tokens, signed authorisation requests, and pushed authorisation." },
-  { q: "What does SCA require?", options: ["One password", "Two or more factors from different categories (knowledge, possession, inherence)", "A fingerprint only", "A PIN only"], answer: 1, explain: "SCA requires two or more independent factors from different categories — knowledge, possession, and inherence." },
-  { q: "In Open Finance, who authenticates the customer for SCA?", options: ["The TPP", "The customer's bank (LFI)", "The regulator", "The API Hub"], answer: 1, explain: "The customer authenticates with their own bank (LFI), never with the TPP — the TPP never sees banking credentials." },
-  { q: "What is 'dynamic linking' in payment SCA?", options: ["Linking to a website", "Authentication tied to the specific payee and amount", "Linking two accounts", "An email link"], answer: 1, explain: "Dynamic linking ties the authentication to the specific transaction (payee and amount), preventing man-in-the-middle attacks." },
-  { q: "What is the UAE's primary data protection law?", options: ["GDPR", "PDPL (Federal Decree-Law No. 45 of 2021)", "HIPAA", "CCPA"], answer: 1, explain: "The UAE's primary data protection law is the PDPL (Federal Decree-Law No. 45 of 2021)." },
-  { q: "What does 'data minimisation' mean?", options: ["Storing less data", "Only collecting data necessary for the stated purpose", "Deleting data daily", "Small databases"], answer: 1, explain: "Data minimisation means collecting only the data necessary for the stated purpose — a PDPL and Open Finance principle." },
-  { q: "Can the UAE share 'sensitive data' for Open Finance data sharing?", options: ["Yes, with extra consent", "No — sensitive data must not be processed for data sharing, even with consent", "Yes, freely", "Only for banks"], answer: 1, explain: "The UAE Open Finance Regulation prohibits processing sensitive data for data sharing provision, even with explicit consent." },
-  { q: "What is Aani?", options: ["A bank", "The UAE's instant payment platform by Al Etihad Payments", "A cryptocurrency", "An insurance product"], answer: 1, explain: "Aani is the UAE's instant payment platform operated by Al Etihad Payments, reaching 1.5 million users." },
-  { q: "What is a 'proxy payment' in Aani?", options: ["A payment through a proxy server", "Using a mobile number or email instead of an IBAN", "A delayed payment", "A payment in USD"], answer: 1, explain: "Proxy payments use a registered mobile number or email instead of an IBAN, protecting privacy and reducing errors." },
+  { q: "What security framework does Open Finance build on for authorisation?", options: ["SAML 2.0 assertions", "OAuth 2.0 and OpenID Connect", "Kerberos with LDAP", "HTTP Basic Auth over TLS"], answer: 1, explain: "Open Finance uses OAuth 2.0 for authorisation and OpenID Connect for identity, with FAPI security profiles on top." },
+  { q: "What does FAPI add beyond standard OAuth 2.0?", options: ["Longer-lived tokens so customers re-authenticate less often", "Stricter security profiles: mTLS, sender-constrained tokens, signed requests", "Faster responses through caching at the API Hub", "Lower fees for TPPs that pass certification"], answer: 1, explain: "FAPI adds financial-grade security: mutual TLS, sender-constrained tokens, signed authorisation requests, and pushed authorisation." },
+  { q: "What does SCA require?", options: ["One strong password that the customer changes regularly", "Two or more factors from different categories (knowledge, possession, inherence)", "A fingerprint scan on every login, with no other factor needed", "A one-time PIN sent by email to the customer for each payment"], answer: 1, explain: "SCA requires two or more independent factors from different categories — knowledge, possession, and inherence." },
+  { q: "In Open Finance, who authenticates the customer for SCA?", options: ["The TPP's own app", "The customer's bank (LFI)", "The CBUAE directly", "The central API Hub"], answer: 1, explain: "The customer authenticates with their own bank (LFI), never with the TPP — the TPP never sees banking credentials." },
+  { q: "What is 'dynamic linking' in payment SCA?", options: ["Linking the customer to the merchant's website", "Authentication tied to the specific payee and amount", "Linking two of the customer's accounts", "A login link sent by email"], answer: 1, explain: "Dynamic linking ties the authentication to the specific transaction (payee and amount), preventing man-in-the-middle attacks." },
+  { q: "What is the UAE's primary data protection law?", options: ["GDPR (EU)", "PDPL (Federal Decree-Law No. 45 of 2021)", "DIFC Data Protection Law", "ADGM Data Protection Regulations"], answer: 1, explain: "The UAE's primary data protection law is the PDPL (Federal Decree-Law No. 45 of 2021)." },
+  { q: "What does 'data minimisation' mean?", options: ["Storing data for the shortest time possible", "Only collecting data necessary for the stated purpose", "Encrypting all data at rest", "Keeping databases as small as possible"], answer: 1, explain: "Data minimisation means collecting only the data necessary for the stated purpose — a PDPL and Open Finance principle." },
+  { q: "Can the UAE share 'sensitive data' for Open Finance data sharing?", options: ["Yes — provided the customer gives extra explicit consent for it", "No — sensitive data must not be processed for data sharing, even with consent", "Yes — as long as the sensitive data never leaves the UAE", "Only licensed banks may share it, and only with other banks"], answer: 1, explain: "The UAE Open Finance Regulation prohibits processing sensitive data for data sharing provision, even with explicit consent." },
+  { q: "What is Aani?", options: ["A digital bank licensed by the CBUAE", "The UAE's instant payment platform by Al Etihad Payments", "The CBUAE's central bank digital currency", "The Open Finance API Hub's payment module"], answer: 1, explain: "Aani is the UAE's instant payment platform operated by Al Etihad Payments; it passed 12.5 million users in April 2026." },
+  { q: "What is a 'proxy payment' in Aani?", options: ["A payment routed through a proxy server", "Using a mobile number or email instead of an IBAN", "A payment made by someone else on your behalf", "A payment scheduled for a later date"], answer: 1, explain: "Proxy payments use a registered mobile number or email instead of an IBAN, protecting privacy and reducing errors." },
   { q: "What is the maximum Aani transaction amount?", options: ["AED 1,000", "AED 10,000", "AED 50,000", "AED 100,000"], answer: 2, explain: "Aani allows transfers up to AED 50,000 per transaction, 24/7/365." },
-  { q: "What is 'embedded finance'?", options: ["Banks in stores", "Financial services integrated into non-financial contexts", "Hidden finance", "Hardware finance"], answer: 1, explain: "Embedded finance integrates financial services (loans, insurance, payments) into non-financial platforms at the point of need." },
-  { q: "What problem does the centralised API Hub solve?", options: ["Too many banks", "The many-to-many integration problem", "High interest rates", "Lack of regulation"], answer: 1, explain: "The centralised Hub means TPPs integrate once instead of connecting separately to each LFI." },
-  { q: "Are ADGM/DIFC entities automatically subject to onshore Open Finance?", options: ["Yes", "No — they must apply for an Open Finance Licence for onshore operations", "Only banks", "Only insurers"], answer: 1, explain: "Free zone entities must apply for an Open Finance Licence to conduct open financial services in onshore UAE." },
-  { q: "What must a TPP do upon discovering a data breach?", options: ["Keep it confidential", "Notify the CBUAE and affected LFI(s), preserve evidence", "Only tell customers", "Nothing"], answer: 1, explain: "TPPs must notify the CBUAE and affected LFI(s) immediately upon discovering a breach, and preserve evidence for investigation." },
+  { q: "What is 'embedded finance'?", options: ["Bank branches located inside retail shops", "Financial services integrated into non-financial contexts", "Finance costs hidden inside a product's price", "Banking software pre-installed on devices"], answer: 1, explain: "Embedded finance integrates financial services (loans, insurance, payments) into non-financial platforms at the point of need." },
+  { q: "What problem does the centralised API Hub solve?", options: ["Too many banks in the UAE", "The many-to-many integration problem", "High API call fees", "No legal basis for sharing"], answer: 1, explain: "The centralised Hub means TPPs integrate once instead of connecting separately to each LFI." },
+  { q: "Are ADGM/DIFC entities automatically subject to onshore Open Finance?", options: ["Yes — free zone licences already cover onshore activity", "No — they must apply for an Open Finance Licence for onshore operations", "Only DIFC banks, through the DFSA's passport", "Only ADGM insurers, under a CBUAE agreement"], answer: 1, explain: "Free zone entities must apply for an Open Finance Licence to conduct open financial services in onshore UAE." },
+  { q: "What must a TPP do upon discovering a data breach?", options: ["Fix it quietly and keep the incident confidential", "Notify the CBUAE and affected LFI(s), preserve evidence", "Tell affected customers only, not the regulator", "Wait for the bank to report it to the CBUAE"], answer: 1, explain: "TPPs must notify the CBUAE and affected LFI(s) immediately upon discovering a breach, and preserve evidence for investigation." },
   { q: "What is the first step in the incident response lifecycle?", options: ["Notification", "Detection", "Remediation", "Review"], answer: 1, explain: "Detection is the first step — identifying that an incident has occurred." }
 ];
 
@@ -1875,7 +1879,7 @@ export const GLOSSARY = [
   { term: "Open Data", def: "The broadest scope of permissioned data sharing, extending beyond financial services to telecoms, energy, utilities, and government data." },
   { term: "Open Finance", def: "A framework extending data sharing and service initiation beyond payment accounts to investments, mortgages, loans, insurance, and pensions. The UAE implemented this scope from the outset." },
   { term: "Open Finance Licence", def: "The licence required by entities not currently licensed by the CBUAE to conduct open financial services in onshore UAE. Subject to governance, control, capital, and insurance requirements." },
-  { term: "Open Finance Regulation", def: "The primary UAE legal instrument (Circular 7 of 2023, updated by Circular 3 of 2025) mandating and governing Open Finance. Came into force 10 July 2025." },
+  { term: "Open Finance Regulation", def: "The primary UAE legal instrument mandating and governing Open Finance. First issued as Circular 7 of 2023 (effective 15 April 2024), then repealed and replaced by Circular 3 of 2025 from 10 July 2025." },
   { term: "Open Insurance", def: "The application of Open Finance principles to insurance products (life and general insurance). A component of the UAE's Open Finance framework." },
   { term: "PDPL", def: "UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021). The primary data protection legislation, with principles of consent, minimisation, purpose limitation, and security." },
   { term: "PISP", def: "Payment Initiation Service Provider — a TPP role that initiates payments from the customer's bank account on their behalf, with consent." },
@@ -1888,4 +1892,98 @@ export const GLOSSARY = [
   { term: "Service Initiation", def: "A UAE-specific concept allowing authorised third parties to trigger financial services beyond payments — including investment orders, insurance applications, and savings automation. Enables embedded finance." },
   { term: "TPP (Third Party Provider)", def: "An authorised fintech or service provider that consumes Open Finance APIs to build services for customers. Licensed and regulated by the CBUAE. Includes AISPs and PISPs." },
   { term: "Trust Framework", def: "A component of the UAE's Open Finance framework providing participant validation, identity verification, data security, and standardised authentication through digital certificates and a compliance registry." }
+];
+
+// Expert-level questions: scenario-based, combining several lessons (added in the December 2026 content review).
+export const EXPERT_QUESTIONS = [
+  {
+    q: "A budgeting app asks for 12 months of transaction history, but its spending chart only uses the last 3 months. Which principle is most at risk?",
+    options: ["Data minimisation and specific consent — it should ask only for what the feature needs", "Revocability — the customer will not be able to withdraw the consent later", "Strong Customer Authentication — the bank must re-authenticate the customer every month", "Service initiation — reading history counts as initiating a financial service"],
+    answer: 0,
+    explain: "Consent must be specific to the data, purpose and duration the service needs, and the PDPL requires data minimisation. Twelve months of data for a three-month feature breaches both.",
+  },
+  {
+    q: "An attacker steals a TPP's access token from a log file. Under FAPI, why is the token hard to use?",
+    options: ["It is encrypted, so the attacker cannot read the account details inside it", "It is sender-constrained, so it only works with the TPP's own certificate or key", "It expires after every API call, so the stolen copy is already invalid", "The API Hub blocks every request that comes from outside the UAE"],
+    answer: 1,
+    explain: "FAPI binds access tokens to the client that requested them (via its mTLS certificate or a proof-of-possession key). Without that key, a stolen token is useless.",
+  },
+  {
+    q: "During a pay-by-bank checkout, the bank's authentication screen shows 'AED 1,250 to Merchant X'. What is this an example of?",
+    options: ["Proxy payment — paying with a mobile number instead of an IBAN", "Pushed authorisation — sending the parameters straight to the server", "Dynamic linking — the authentication is tied to the exact amount and payee", "A consent dashboard — listing the customer's active consents"],
+    answer: 2,
+    explain: "Dynamic linking ties SCA to the specific amount and payee, so an authentication code cannot be reused for a different payment.",
+  },
+  {
+    q: "A UAE insurance company already licensed by the CBUAE wants to offer Open Finance services. What does it need?",
+    options: ["Nothing more — deemed status lets it go live as soon as it connects to the Hub", "A full new Open Finance Licence application, like any new entrant", "CBUAE approval, subject to governance, control, capital and insurance requirements", "A DIFC data protection registration, since insurers fall outside the CBUAE"],
+    answer: 2,
+    explain: "Existing CBUAE licensees, including insurers, are deemed Open Finance licensees but still need CBUAE approval, which depends on governance, control, capital and insurance requirements.",
+  },
+  {
+    q: "A DIFC-licensed fintech wants to serve customers in onshore UAE through Open Finance. What applies?",
+    options: ["Its DIFC licence passports it automatically into the onshore framework", "It needs a CBUAE Open Finance Licence for onshore activity", "Free zone firms are exempt and can use the API Hub without a licence", "It must close its DIFC entity before it can apply onshore"],
+    answer: 1,
+    explain: "Free zone licences do not cover onshore Open Finance. A DIFC or ADGM firm needs a CBUAE Open Finance Licence to serve onshore customers.",
+  },
+  {
+    q: "A lender wants to use a customer's health insurance claims, shared with explicit consent, to make credit decisions. Is this allowed under the UAE Open Finance Regulation?",
+    options: ["Yes — explicit consent makes any category of data lawful to share", "Yes — as long as the lender stores the data inside the UAE", "No — sensitive data must not be processed for data sharing, even with consent", "Only if the customer re-authenticates with SCA each month"],
+    answer: 2,
+    explain: "Data sharing providers must not process sensitive data (such as health data) for data sharing, even with the customer's explicit consent.",
+  },
+  {
+    q: "A TPP finds that attackers accessed customer data through its systems. According to the lesson, what must it do?",
+    options: ["Fix the weakness quietly, then decide later whether the incident is worth reporting", "Notify the CBUAE and the affected LFIs immediately and preserve the evidence", "Tell the affected customers only, since the banks will inform the regulator", "Delete the logs straight away to stop the data being exposed any further"],
+    answer: 1,
+    explain: "TPPs must notify the CBUAE and affected LFIs immediately on discovering a breach and preserve evidence. The trust framework can then revoke tokens and disconnect the TPP if needed.",
+  },
+  {
+    q: "A TPP wants to connect to 20 UAE banks. How does the centralised API Hub change the work involved?",
+    options: ["It connects once to the Hub instead of building 20 separate bank integrations", "It still connects to each bank directly; the Hub is used only for billing", "It connects to each bank's portal, then registers each link with the Hub", "It needs a separate licence for each bank it reaches through the Hub"],
+    answer: 0,
+    explain: "The Hub solves the many-to-many problem: a TPP integrates once with the Hub, which routes calls to every LFI using the same standards.",
+  },
+  {
+    q: "A fintech's app makes heavy use of account-information calls. Under the Hub's charging model described in the course, who pays the API call fees?",
+    options: ["The customer's bank, for every call it answers", "The TPP, based on how many API calls it makes", "The customer, through a monthly fee set by the CBUAE", "No one — the CBUAE funds the Hub in full"],
+    answer: 1,
+    explain: "The Nebras-operated Hub charges TPPs based on their consumption of API calls. LFIs typically do not pay for providing data through the Hub.",
+  },
+  {
+    q: "A travel booking app wants to start an insurance policy for a traveller from inside the app. Which UAE Open Finance capability makes this possible?",
+    options: ["Payment initiation — PISPs can trigger any financial product", "Account information — AISPs can set up products from data they read", "Service initiation — third parties can trigger services beyond payments", "Proxy payments — Aani links insurance cover to a mobile number"],
+    answer: 2,
+    explain: "Service initiation lets authorised third parties trigger financial services beyond payments, such as insurance applications, enabling embedded finance.",
+  },
+  {
+    q: "Which statement about FAPI 2.0 is accurate as of 2026?",
+    options: ["It is still an early draft that no ecosystem has adopted", "Its Security Profile became a final OpenID Foundation specification in 2025", "It replaces OAuth 2.0 with a new protocol built from scratch", "It drops sender-constrained tokens to make integration simpler"],
+    answer: 1,
+    explain: "The FAPI 2.0 Security Profile and Attacker Model were approved as final in February 2025, and Message Signing in September 2025. FAPI 2.0 still builds on OAuth 2.0 and requires sender-constrained tokens.",
+  },
+  {
+    q: "Why does FAPI use Pushed Authorisation Requests (PAR)?",
+    options: ["The request goes straight to the authorisation server, not through the browser", "It lets the TPP push a payment without the customer authenticating", "It sends consent reminders to the customer's phone before expiry", "It moves token signing from the bank to the central API Hub"],
+    answer: 0,
+    explain: "With PAR, authorisation parameters are sent directly to the authorisation server, so they cannot be read or tampered with in the browser.",
+  },
+  {
+    q: "In the consent lifecycle, when does the customer authenticate with their bank?",
+    options: ["Before the TPP asks for anything, when the app is installed", "After the bank shows what is requested, before the customer approves", "After the token is issued, each time the TPP calls an API", "Only when the consent expires and needs to be renewed"],
+    answer: 1,
+    explain: "The order is request, presentation by the LFI, authentication (SCA), grant, token issuance, usage, and expiry or revocation.",
+  },
+  {
+    q: "A US fintech asks whether US banks are currently required to provide open banking APIs. What is the accurate answer?",
+    options: ["Yes — PSD2 applies to any US bank with EU customers", "Yes — the CFPB rule has applied to all US banks since 2018", "Not in practice — the CFPB's 2024 rule is under reconsideration and blocked", "No — US law bans API data sharing in favour of screen scraping"],
+    answer: 2,
+    explain: "The CFPB finalised its Section 1033 rule in October 2024, but began reconsidering it in 2025 and a court has blocked enforcement. US data sharing runs mainly on industry standards such as FDX.",
+  },
+  {
+    q: "How do Aani and the Open Finance API Hub relate to each other?",
+    options: ["Aani is the Hub's payment module and is run by Nebras", "Aani replaces the Hub for all payment initiation in the UAE", "They are separate: Aani moves money, the Hub carries consented data and requests", "The Hub is a part of Aani and is run by Al Etihad Payments"],
+    answer: 2,
+    explain: "Aani is the instant payment platform run by Al Etihad Payments; the API Hub, run by Nebras, carries consented data and service requests. Both are part of the CBUAE's FIT programme.",
+  },
 ];

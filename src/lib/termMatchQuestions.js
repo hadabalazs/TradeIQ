@@ -770,7 +770,7 @@ export const OPENFINANCE_TERM_MATCH_QUESTIONS = {
         },
         {
           "term": "GDP Impact Estimate",
-          "definition": "McKinsey's estimate that Open Finance could add 1.5% to UAE GDP by 2030"
+          "definition": "McKinsey's 2021 estimate that open financial data could lift GDP by about 1–5% by 2030, depending on the economy"
         }
       ],
       "questionType": "term-match"
@@ -810,7 +810,7 @@ export const OPENFINANCE_TERM_MATCH_QUESTIONS = {
         },
         {
           "term": "Circular 3 of 2025",
-          "definition": "The circular that updated the Open Finance Regulation, coming into force in July 2025"
+          "definition": "The circular that repealed and replaced the original Open Finance Regulation from 10 July 2025"
         },
         {
           "term": "Deemed Licensee",

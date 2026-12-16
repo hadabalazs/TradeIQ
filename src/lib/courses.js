@@ -22,7 +22,7 @@
 // ============================================================================
 
 import { MODULES as IFRS_MODULES, FINAL_ASSESSMENT as IFRS_FINAL, GLOSSARY as IFRS_GLOSSARY, EXPERT_QUESTIONS as IFRS_EXPERT, DIFFICULTY_LEVELS as IFRS_DIFF } from "@/lib/curriculum";
-import { MODULES as OF_MODULES, FINAL_ASSESSMENT as OF_FINAL, GLOSSARY as OF_GLOSSARY } from "@/lib/openfinanceCurriculum";
+import { MODULES as OF_MODULES, FINAL_ASSESSMENT as OF_FINAL, GLOSSARY as OF_GLOSSARY, EXPERT_QUESTIONS as OF_EXPERT } from "@/lib/openfinanceCurriculum";
 import { IFRS_SORTING_QUESTIONS, OPENFINANCE_SORTING_QUESTIONS } from "@/lib/sortingQuestions";
 import { IFRS_TERM_MATCH_QUESTIONS, OPENFINANCE_TERM_MATCH_QUESTIONS } from "@/lib/termMatchQuestions";
 import { applyOverridesToCourses, indexOverrides, setOverrideIndex } from "@/lib/questionOverrides";
@@ -85,7 +85,7 @@ const COURSE_DEFS = [
     modules: OF_MODULES,
     finalAssessment: OF_FINAL,
     glossary: OF_GLOSSARY,
-    expertQuestions: OF_MODULES.flatMap((m) => m.topics).flatMap((t) => t.quiz).slice(0, 20),
+    expertQuestions: OF_EXPERT,
     difficultyLevels: IFRS_DIFF,
     sortingQuestions: OPENFINANCE_SORTING_QUESTIONS,
     termMatchQuestions: OPENFINANCE_TERM_MATCH_QUESTIONS,
