@@ -97,12 +97,12 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange these trade documents in the typical order they are generated in a documentary credit transaction:",
       options: [
-        "Commercial Invoice — the seller's demand for payment stating price and terms",
         "Bill of Lading — issued by the carrier when goods are loaded on board",
         "Quality Certificate — independent assay confirming grade after loading",
+        "Commercial Invoice — the seller's demand for payment, based on the B/L quantity and certified quality",
         "Letter of Credit payment — bank pays the seller against conforming documents",
       ],
-      explain: "The invoice is issued as the demand for payment. The B/L is issued when goods are loaded. The quality certificate (assay) confirms grade after loading. Finally, the bank pays under the LC when all conforming documents are presented.",
+      explain: "The B/L is issued when loading is complete. The inspector's quality certificate follows once the samples are analysed. The seller then invoices on the B/L quantity and certified quality, and the bank pays under the LC once all conforming documents are presented.",
       questionType: "sorting",
     },
   ],
@@ -396,9 +396,9 @@ export const IFRS_SORTING_QUESTIONS = {
       options: [
         "Designate the hedging relationship between the forecast sales and the API4 futures",
         "Document the risk management objective and how effectiveness will be assessed at inception",
-        "Assess effectiveness on an ongoing qualitative basis under IFRS 9",
+        "Assess effectiveness on an ongoing basis (qualitatively or quantitatively) under IFRS 9",
       ],
-      explain: "Hedge accounting requires designation of the relationship first, formal documentation at inception, and then ongoing qualitative effectiveness assessment — in that order, not retroactively.",
+      explain: "Hedge accounting requires designation of the relationship first, formal documentation at inception, and then ongoing effectiveness assessment (qualitative or quantitative) — in that order, not retroactively.",
       questionType: "sorting",
     },
     {
@@ -448,11 +448,11 @@ export const IFRS_SORTING_QUESTIONS = {
     {
       q: "Arrange these steps in the required IAS 37 sequence when both inventory and an onerous contract are involved, from asset impairment to the remaining provision:",
       options: [
-        "Recognise any impairment loss on assets dedicated to the contract, such as related inventory written down to NRV under IAS 2",
+        "Recognise any impairment loss on assets used in fulfilling the contract, such as related inventory written down to NRV under IAS 2",
         "Determine the remaining unavoidable loss not already captured by that inventory write-down",
         "Recognise an onerous contract provision for that remaining amount",
       ],
-      explain: "IAS 37 requires dedicated-asset impairment (like an IAS 2 inventory write-down) to be recognised first; only the remaining unavoidable loss not already captured by that write-down is then covered by a separate onerous contract provision.",
+      explain: "IAS 37 requires any impairment loss on assets used in fulfilling the contract (like an IAS 2 inventory write-down) to be recognised first; only the remaining unavoidable loss not already captured by that write-down is then covered by a separate onerous contract provision.",
       questionType: "sorting",
     },
     {
@@ -469,13 +469,13 @@ export const IFRS_SORTING_QUESTIONS = {
   ],
   "m5t1": [
     {
-      q: "Arrange these trade finance instruments from the lesson from the one offering the strongest payment guarantee to the one offering the least:",
+      q: "Arrange these instruments from the one where the bank's payment is the normal way the seller gets paid, to the one where the bank gives no payment undertaking at all:",
       options: [
-        "Letter of Credit (LC) — a bank's conditional undertaking to pay against conforming documents",
-        "Standby Letter of Credit (SBLC) — a performance guarantee only drawn on default",
-        "Documentary Collection — the bank handles documents but does not guarantee payment",
+        "Letter of Credit (LC) — the bank pays as the normal route, against conforming documents",
+        "Standby Letter of Credit (SBLC) — the bank pays only if the applicant defaults",
+        "Documentary Collection — the bank handles documents but gives no payment undertaking",
       ],
-      explain: "An LC provides a direct payment undertaking against documents. An SBLC only pays out if something goes wrong (a guarantee, not a primary payment method). A documentary collection offers the least protection, since the bank merely handles documents without guaranteeing payment.",
+      explain: "With a commercial LC the bank's payment is the normal settlement route. With an SBLC the bank pays only as a back-up if the applicant fails to pay or perform. With a documentary collection the bank only handles documents and promises nothing.",
       questionType: "sorting",
     },
     {
@@ -525,13 +525,13 @@ export const IFRS_SORTING_QUESTIONS = {
       questionType: "sorting",
     },
     {
-      q: "Arrange these effects of CBAM on African coal exports in the causal order described in the lesson:",
+      q: "Arrange these steps showing how EU climate policy reduces European demand for African thermal coal:",
       options: [
-        "CBAM prices the carbon embedded in certain imports into the EU",
-        "This raises the landed cost of carbon-intensive goods like coal in Europe",
-        "European demand for South African and Mozambican coal declines, shifting trade toward India, Pakistan and the Middle East",
+        "The EU Emissions Trading System puts a carbon price on emissions from EU power stations",
+        "Burning coal for power becomes more expensive than gas and renewables",
+        "European coal imports fall, and South African exports shift toward India, Pakistan and the Middle East",
       ],
-      explain: "CBAM's carbon pricing raises the effective cost of importing coal into Europe, which in turn reduces European demand and shifts export volumes toward alternative markets like India, Pakistan, and the Middle East.",
+      explain: "The EU ETS makes coal-fired power more expensive, so EU utilities burn less coal and import less, pushing African coal toward Asian and Middle Eastern buyers. Coal itself is not a CBAM good; CBAM covers cement, steel, aluminium, fertilisers, electricity and hydrogen.",
       questionType: "sorting",
     },
   ],
@@ -725,7 +725,7 @@ export const OPENFINANCE_SORTING_QUESTIONS = {
         "Berlin Group NextGenPSD2 — the EU standard for PSD2 compliance",
         "UAE Open Finance Standards — a regulator-mandated standard using a centralised hub model",
       ],
-      explain: "The lesson contrasts FDX as an industry-led standard with the EU's Berlin Group standard and the UAE's own regulator-mandated Open Finance Standards, which incorporate FDX principles but adapt them for a centralised hub.",
+      explain: "The lesson contrasts FDX, an industry-led standard, with the EU's Berlin Group standard and the UAE's regulator-mandated Open Finance Standards, which build on the UK Open Banking Standard and FAPI and are delivered through a centralised hub.",
       questionType: "sorting",
     },
     {

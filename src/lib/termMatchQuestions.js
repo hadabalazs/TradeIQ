@@ -499,7 +499,7 @@ export const IFRS_TERM_MATCH_QUESTIONS = {
         },
         {
           "term": "Effectiveness Assessment",
-          "definition": "The ongoing qualitative test confirming a hedge continues to offset the hedged risk"
+          "definition": "The ongoing assessment (qualitative or quantitative) confirming a hedge continues to offset the hedged risk"
         },
         {
           "term": "De-designation",
@@ -550,8 +550,8 @@ export const IFRS_TERM_MATCH_QUESTIONS = {
           "definition": "The costs a contract cannot escape, whether by fulfilling it or exiting it"
         },
         {
-          "term": "Dedicated Asset Impairment",
-          "definition": "An impairment on assets tied to a contract, recognised before any onerous contract provision"
+          "term": "Prior Asset Impairment",
+          "definition": "An impairment on assets used in fulfilling a contract, recognised before any onerous contract provision"
         }
       ],
       "questionType": "term-match"
@@ -563,7 +563,7 @@ export const IFRS_TERM_MATCH_QUESTIONS = {
       "pairs": [
         {
           "term": "SBLC",
-          "definition": "Standby Letter of Credit — a performance guarantee only drawn upon default"
+          "definition": "Standby Letter of Credit — a guarantee-type undertaking (for payment or performance) drawn only upon default"
         },
         {
           "term": "Documentary Collection",
@@ -1194,7 +1194,7 @@ export const OPENFINANCE_TERM_MATCH_QUESTIONS = {
         },
         {
           "term": "Interchange Fee",
-          "definition": "A cost typically charged by card networks, avoided when using payment initiation instead"
+          "definition": "A per-transaction card fee paid to the card issuer, avoided when using payment initiation instead"
         },
         {
           "term": "SCA Redirect",

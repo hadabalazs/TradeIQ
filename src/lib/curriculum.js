@@ -173,13 +173,13 @@ Each party reduces a specific friction — price risk, logistics, quality verifi
         title: "Incoterms in Commodity Trade",
         lesson: `## Incoterms in Commodity Trade
 
-**Incoterms** (International Commercial Terms) define where risk, cost and responsibility pass from seller to buyer. They directly affect **when revenue is recognised** under IFRS 15, because they signal when *control* transfers.
+**Incoterms** (International Commercial Terms, published by the ICC; the current edition is **Incoterms 2020**) define where risk, cost and responsibility pass from seller to buyer. They directly affect **when revenue is recognised** under IFRS 15, because they signal when *control* transfers.
 
 ### The key terms
 - **FOB (Free on Board)** — seller delivers and loads the goods onto the vessel at the named port. **Risk transfers once goods are on board.** Buyer arranges and pays freight and insurance. This is the standard Incoterm for Richards Bay coal exports (FOB RBCT).
 - **CFR (Cost and Freight)** — seller pays freight to destination, but risk still passes at the loading port (on board).
-- **CIF (Cost, Insurance and Freight)** — like CFR, but seller also pays **insurance** to destination. Risk still passes at loading; cost passes at destination.
-- **DAP (Delivered at Place)** — seller bears risk and cost all the way to the named destination.
+- **CIF (Cost, Insurance and Freight)** — like CFR, but seller also pays **insurance** to destination. Risk still passes at loading; cost passes at destination. Unless agreed otherwise, the seller only has to buy **minimum cover** (Institute Cargo Clauses (C)).
+- **DAP (Delivered at Place)** — seller bears risk and cost all the way to the named destination, where the goods are handed over ready for unloading. The buyer unloads them and handles import clearance and duties.
 
 ### Why it matters for IFRS
 Under IFRS 15, revenue is recognised when **control** passes. For FOB, control typically passes at the load port (revenue earlier). For DAP, control passes at destination (revenue later). The Incoterm is strong evidence — though not the sole determinant — of the transfer-of-control point.
@@ -258,10 +258,10 @@ Under a **documentary credit**, the bank pays against documents, not against the
             explain: "A documentary credit pays against conforming documents, not the goods themselves — so document accuracy is critical."
           },
           {
-            q: "Which document specifically supports customs treatment and tariff determination?",
+            q: "Which document establishes the country of origin of the goods, for preferential-tariff and sanctions purposes?",
             options: ["Packing List", "Certificate of Origin", "Commercial Invoice", "Bill of Lading"],
             answer: 1,
-            explain: "The Certificate of Origin states where goods were produced, which is essential for customs, tariffs and trade-agreement compliance."
+            explain: "The Certificate of Origin states where the goods were produced, which decides preferential tariff rates under trade agreements and sanctions screening. The commercial invoice, by contrast, is the main basis for the customs value."
           }
         ]
       }
@@ -298,10 +298,10 @@ Africa is a significant player in both coal exports and the sulphur-fertiliser v
 
 ### Coal
 - **South Africa** — the world's **7th-largest coal producer** (approximately 2.6% of global production in 2024). The **Richards Bay Coal Terminal (RBCT)** is one of the largest coal export terminals in the world, exporting **52.1 million metric tons in 2024** (up from 47.2 million in 2023) and **57.66 million metric tons in 2025** — the highest in four years, driven by Transnet rail improvements.
-- **Mozambique** — the **Tete province** produces **coking (metallurgical) coal** for steelmaking. Mozambique produced **16.3 million tonnes in 2024**, with **19 million tonnes forecast for 2025**.
+- **Mozambique** — the **Tete province** is best known for **coking (metallurgical) coal** for steelmaking, and it also produces large volumes of thermal coal (by tonnage, more thermal than coking coal). Mozambique produced **16.3 million tonnes in 2024**, with **19 million tonnes forecast for 2025** and a record of more than **22 million tonnes** forecast by the government for 2026.
 
 ### Sulphur and the fertiliser link
-- **Morocco** — home to **OCP Group**, the world's largest phosphate producer, holding approximately **70% of the world's phosphate rock reserves**. OCP produces roughly **16 million tonnes of fertiliser annually**. Sulphur is essential: it is converted to **sulphuric acid**, which is used to dissolve phosphate rock.
+- **Morocco** — home to **OCP Group**, the world's largest phosphate company and a leading phosphate fertiliser exporter. Morocco holds approximately **70% of the world's phosphate rock reserves**, and OCP produces well over 10 million tonnes of fertiliser a year. Sulphur is essential: it is converted to **sulphuric acid**, which is used to dissolve phosphate rock.
 - **Egypt, Algeria and Tunisia** — also have major phosphate industries, all linked to sulphur demand.
 
 ### Why these countries matter
@@ -323,7 +323,7 @@ A mix of **geology** (rich, accessible deposits), historical **mining investment
             q: "Why is sulphur demand strongly linked to Morocco?",
             options: ["Morocco refines large volumes of imported crude oil", "Morocco's OCP Group produces phosphate fertiliser requiring sulphuric acid", "Morocco smelts copper and needs sulphur for leaching", "Morocco's power stations use sulphur to clean flue gas"],
             answer: 1,
-            explain: "OCP Group is the world's largest phosphate producer. Sulphur is converted to sulphuric acid, which is used to process phosphate rock into fertiliser."
+            explain: "OCP Group is the world's largest phosphate company and a leading fertiliser exporter. Sulphur is converted to sulphuric acid, which is used to process phosphate rock into fertiliser."
           },
           {
             q: "South Africa was ranked approximately what in global coal production in 2024?",
@@ -346,16 +346,16 @@ RBCT is South Africa's main coal export hub, located at the Port of Richards Bay
 - **2025**: 57.66 million metric tons — the highest in four years, an 11% increase driven by Transnet's recovery plan
 
 ### Who buys South African coal?
-Demand has shifted east. **India is the single largest importer**, accounting for **25.75 million tons (45% of total RBCT shipments)** in 2025. **Pakistan** is the second-largest destination, though it has announced plans to phase out coal imports. Shipments to the **Middle East nearly doubled** to 3.54 million tons. **European demand is declining** due to decarbonisation and the EU's Carbon Border Adjustment Mechanism (CBAM).
+Demand has shifted east. **India is the single largest importer**, accounting for **25.75 million tons (45% of total RBCT shipments)** in 2025. **Pakistan** is the second-largest destination, though it plans to convert its imported-coal power plants to domestic **Thar lignite**, which puts that demand at risk. Shipments to the **Middle East nearly doubled** to 3.54 million tons. **Europe** took only about **7%** of RBCT volumes in 2025, and its demand is in long-term decline because of decarbonisation and the carbon price that the **EU Emissions Trading System** puts on coal-fired power. (Coal itself is not one of the goods covered by the EU's CBAM.)
 
 ### Major producers
 - **Thungela Resources** — a leading pure-play producer and exporter of thermal coal, spun off from Anglo American in 2021.
 - **Exxaro Resources** — a diversified coal producer supplying both export and domestic (Eskom) markets.
 - **Seriti Resources** — a major coal mining company supplying Eskom and export markets.
-- **ARM Coal** — a diversified mining investment company with coal interests.
+- **ARM Coal** — the coal joint venture of African Rainbow Minerals (ARM) and Glencore.
 
 ### Pricing
-South African thermal coal exports are priced off the **API4** benchmark (FOB Richards Bay). South African high-CV coal was trading near **$96/mt** in early 2026.`,
+South African thermal coal exports are priced off the **API4** benchmark (FOB Richards Bay). The API4 index stood at about **$87/t** at the start of 2026 (Argus/McCloskey's, 2 January 2026). Like all coal prices it moves daily, so always check the current index before pricing a deal.`,
         quiz: [
           {
             q: "RBCT (Richards Bay Coal Terminal) is associated with which benchmark?",
@@ -365,7 +365,7 @@ South African thermal coal exports are priced off the **API4** benchmark (FOB Ri
           },
           {
             q: "Which country is the single largest importer of South African coal?",
-            options: ["China — importing primarily from Indonesia and Australia, not RBCT", "India — importing 25.75 million tons (45% of RBCT shipments) in 2025", "Pakistan — the second-largest destination but phasing out coal imports", "South Korea — a smaller buyer focused on premium-grade thermal coal"],
+            options: ["China — importing primarily from Indonesia and Australia, not RBCT", "India — importing 25.75 million tons (45% of RBCT shipments) in 2025", "Pakistan — the next-largest destination after India, well behind it in volume", "South Korea — a smaller buyer focused on premium-grade thermal coal"],
             answer: 1,
             explain: "India imported 25.75 million tons from RBCT in 2025 — 45% of total shipments — making it the single largest buyer of South African coal."
           },
@@ -389,19 +389,19 @@ South African thermal coal exports are priced off the **API4** benchmark (FOB Ri
         lesson: `## Mozambique Coking Coal
 
 ### The Tete province
-The **Tete province** in central Mozambique contains one of the world's largest untapped coking coal reserves. The **Moatize basin** is the flagship coal region, producing **hard coking coal** for steelmaking.
+The **Tete province** in central Mozambique contains one of the world's largest untapped coking coal reserves. The **Moatize basin** is the flagship coal region, best known for **hard coking coal** for steelmaking. Tete mines also ship thermal coal, which by tonnage is now the larger share of Mozambique's output.
 
 ### The Moatize mine
 - Originally developed by **Vale** (Brazil), the Moatize mine was **sold to Vulcan** (a company of Indian businessman Naveen Jindal) in 2021–2022.
 - Vulcan now holds **95% ownership**, with 5% held by Mozambique.
 - Vulcan has produced **over 35 million tonnes of coal** in the three years since acquisition.
-- In **December 2024**, the Tete Provincial Administrative Court ordered Vulcan to suspend extraction in part of the Moatize mine, highlighting ongoing regulatory and operational challenges.
+- In **December 2024**, the Tete Provincial Administrative Court ordered Vulcan to suspend extraction in two sections of the Moatize mine after local pollution complaints, highlighting ongoing regulatory, environmental and operational challenges.
 
 ### Production trajectory
 - **2023**: 14.9 million tonnes
 - **2024**: 16.3 million tonnes
 - **2025 forecast**: 19 million tonnes
-- **2026**: production set to soar ~15%
+- **2026 forecast**: a record of more than 22 million tonnes (about 15% growth), according to the government's plan
 
 ### Export corridors
 Moatize lies far inland in Tete province, so coal must travel by rail to Mozambique's coast:
@@ -409,7 +409,7 @@ Moatize lies far inland in Tete province, so coal must travel by rail to Mozambi
 - The **Beira Corridor** — the older Sena railway line to the port of Beira, limited in capacity.
 
 ### Other projects
-**JSW Steel's Minas de Revuboe** project in Tete is a developing coal mine, reflecting continued interest in the region's coking coal potential.`,
+**JSW Steel** completed its purchase of a **92% stake in Minas de Revuboè** in Tete in March 2026, after a dispute over the mining concession. The coking coal project is still being developed, which shows continued interest in the region's coal.`,
         quiz: [
           {
             q: "Who currently owns the majority (95%) of the Moatize coal mine?",
@@ -430,10 +430,10 @@ Moatize lies far inland in Tete province, so coal must travel by rail to Mozambi
             explain: "The Nacala Logistics Corridor is a rail line to the deep-water port of Nacala-a-Velha, built to export Moatize coking coal."
           },
           {
-            q: "Mozambique's Tete province mainly produces:",
+            q: "Mozambique's Tete province is best known internationally for producing:",
             options: ["Thermal coal for power generation", "Coking (metallurgical) coal for steelmaking", "Sulphur for fertiliser production", "Anthracite for domestic heating"],
             answer: 1,
-            explain: "Tete is a coking (metallurgical) coal region serving steelmakers, with the Moatize mine as its flagship operation."
+            explain: "Tete is best known for hard coking (metallurgical) coal for steelmakers, with the Moatize mine as its flagship. It also produces large volumes of thermal coal, which by tonnage is now the larger share."
           }
         ]
       },
@@ -443,18 +443,19 @@ Moatize lies far inland in Tete province, so coal must travel by rail to Mozambi
         lesson: `## Sulphur Trading
 
 ### A byproduct market
-Sulphur supply comes mainly from **oil refineries** (desulphurisation), **natural gas processing** (removing H₂S from sour gas), and **non-ferrous metal smelters**. Global sulphur production exceeds **70 million metric tons annually**, with approximately **60% recovered from fossil fuel refining**.
+Sulphur supply comes mainly from **oil refineries** (desulphurisation), **natural gas processing** (removing H₂S from sour gas), and **non-ferrous metal smelters**. World sulphur production in all forms was about **84 million tonnes in 2025** (USGS), and most of it is recovered while processing oil and natural gas.
 
 ### Key supply regions
-- **The Middle East** — accounts for approximately **24% of global sulphur production** (around 83.87 million metric tons including all forms) and roughly **50% of seaborne sulphur trade**. Major sources include Saudi Arabia, the UAE, and Qatar.
-- **Kazakhstan** and other oil/gas-producing regions.
-- The **Strait of Hormuz** is a critical chokepoint for sulphur shipping — disruption there can trigger global supply crises.
+- **The Middle East** — about **24% of world sulphur production** (roughly 20 of 84 million tonnes in 2025: Saudi Arabia, the UAE, Qatar, Iran and Kuwait) and roughly **50% of seaborne sulphur trade**.
+- Other large producers: **China** (the largest producer, but also a big importer), **Russia**, **Canada** and **Kazakhstan**.
+- The **Strait of Hormuz** is a critical chokepoint for sulphur shipping. In 2026 the Middle East conflict disrupted traffic through the strait from March, and by mid-2026 Middle East FOB sulphur prices had passed **$1,000/t** (S&P Global).
 
 ### Demand: phosphate fertiliser
 The dominant demand is **phosphate fertiliser** production:
-- **Morocco's OCP Group** — the world's largest phosphate player, holding ~70% of global phosphate rock reserves. Two new **sulphur burners** started at OCP's **Jorf Lasfar** hub in 2024.
+- **Morocco's OCP Group** — the world's largest phosphate company; Morocco holds ~70% of global phosphate rock reserves. Two new **sulphur burners** started at OCP's **Jorf Lasfar** hub in 2024.
 - Morocco's sulphuric acid imports reached **2.01 million tonnes in 2024** (a three-year high).
 - **Egypt, Algeria and Tunisia** also have major phosphate industries with plans to expand.
+- A fast-growing second source of demand is **metal leaching**, especially high-pressure acid leach (HPAL) nickel projects that supply battery materials (USGS).
 
 ### Pricing and forms
 - Priced in **USD per metric tonne (USD/MT)**, assessed by **Argus** and **S&P Global Platts**.
@@ -513,7 +514,7 @@ These physical risks affect logistics cost and contract terms.`,
 Commodity trading — particularly cross-border coal and sulphur trades — carries heightened compliance obligations.
 
 ### Key frameworks
-- **OECD Due Diligence Guidance** for Responsible Supply Chains — the global standard for risk-based supply-chain checks, including environmental and human-rights due diligence.
+- **OECD Due Diligence Guidance for Responsible Business Conduct** (plus the OECD's minerals-specific supply-chain guidance) — the main international standard for risk-based supply-chain checks, including environmental and human-rights due diligence.
 - **EU and UK sanctions** — restrictions on dealings with certain countries, entities or persons; coal trades involving Russia are subject to specific prohibitions.
 - **US OFAC sanctions** — screening counterparties against the Specially Designated Nationals (SDN) list.
 
@@ -530,7 +531,7 @@ Commodity trading — particularly cross-border coal and sulphur trades — carr
 - A compliance-grade **KYC file** includes corporate registration, UBO chart, sanctions-screening evidence, source-of-funds, licences and certificates of origin.
 
 ### Environmental compliance
-Coal trades increasingly require attention to **carbon disclosure** (CBAM for EU-bound goods) and **responsible sourcing** standards. Sulphur trades must address **handling safety** and environmental incident preparedness.`,
+Coal trades increasingly require attention to **carbon disclosure** (Scope 3 emissions reporting; CBAM applies to EU-bound steel, aluminium, cement and fertilisers, not to coal itself) and **responsible sourcing** standards. Sulphur trades must address **handling safety** and environmental incident preparedness.`,
         quiz: [
           {
             q: "A 'PEP' in compliance terms is a:",
@@ -542,7 +543,7 @@ Coal trades increasingly require attention to **carbon disclosure** (CBAM for EU
             q: "Which is the global standard for risk-based supply-chain checks?",
             options: ["IMO 2020 sulphur cap", "OECD Due Diligence Guidance", "Basel III framework", "FATF Recommendations"],
             answer: 1,
-            explain: "The OECD Due Diligence Guidance for Responsible Supply Chains is the recognised global standard for risk-based checks."
+            explain: "The OECD Due Diligence Guidance (for Responsible Business Conduct, plus its minerals-specific supply-chain guidance) is the recognised international standard for risk-based supply-chain checks."
           },
           {
             q: "Sanctions screening of counterparties should occur:",
@@ -564,7 +565,7 @@ Coal trades increasingly require attention to **carbon disclosure** (CBAM for EU
         lesson: `## Pricing Mechanisms in African Coal Trades
 
 ### Fixed pricing
-Many thermal coal trades use a simple **fixed price** — e.g. $96/MT FOB Richards Bay. The transaction price is known at shipment, so there is no variable consideration under IFRS 15.
+Many thermal coal trades use a simple **fixed price** — e.g. an illustrative $96/MT FOB Richards Bay. The transaction price is known at shipment, so there is no variable consideration under IFRS 15.
 
 ### Provisional pricing
 Some coal and sulphur trades use **provisional pricing**. The cargo ships now, but the **final price is fixed later** — typically the average benchmark over a defined future period.
@@ -579,7 +580,7 @@ Some contracts include **price participation clauses**, sharing upside (or downs
 Provisional pricing means the final transaction price is **unknown at shipment** — this is **variable consideration** under IFRS 15. The seller must **estimate** the price and, where required, **constrain** the estimate, then **remeasure** as the QP resolves. The embedded pricing link may also be an **embedded derivative** under IFRS 9 (covered later).
 
 ### Sulphur pricing
-Sulphur is typically priced on a **fixed or formula basis** off Argus/Platts assessments. Because sulphur supply is inelastic (byproduct-driven), prices can spike sharply — as seen in 2026 when Strait of Hormuz disruption threatened global supply.
+Sulphur is typically priced on a **fixed or formula basis** off Argus/Platts assessments. Because sulphur supply is inelastic (byproduct-driven), prices can spike sharply — as seen in 2026, when the Middle East conflict disrupted shipping through the Strait of Hormuz and sulphur and sulphuric acid prices rose to record levels.
 
 {{diagram:provisional_pricing_timeline}}`,
         quiz: [
@@ -652,7 +653,12 @@ Both aim for faithful reporting, but differ in detail — e.g. inventory (US GAA
 These five recur throughout live trading scenarios and form the backbone of Modules 3 and 4.
 
 ### What's changing: IFRS 18 (from 2027)
-**IFRS 18 Presentation and Disclosure in Financial Statements** replaces IAS 1 for annual periods beginning on or after **1 January 2027**. The income statement gets three main categories — **operating, investing and financing** — with required subtotals such as **operating profit**, and companies must disclose and reconcile any **management-defined performance measures** (for example "adjusted EBITDA"). For traders, gains and losses on commodity derivatives used to manage operating risks generally sit in the **operating** category.`,
+**IFRS 18 Presentation and Disclosure in Financial Statements** replaces IAS 1 for annual periods beginning on or after **1 January 2027**. The income statement gets three main categories — **operating, investing and financing** — with required subtotals such as **operating profit**, and companies must disclose and reconcile any **management-defined performance measures** (for example "adjusted EBITDA"). For traders, gains and losses on commodity derivatives used to manage operating risks generally sit in the **operating** category. IFRS 18 applies **retrospectively**, so the comparative year is restated.
+
+### Recent amendments already in force
+- **IAS 21 — Lack of Exchangeability** (from 1 January 2025): how to estimate a spot rate when a currency cannot be exchanged, relevant for trades with countries that have currency controls.
+- **IFRS 9 / IFRS 7 — Classification and Measurement** amendments (from 1 January 2026): include settling liabilities by electronic payment and assessing ESG-linked loan features.
+- **IFRS 9 / IFRS 7 — Contracts Referencing Nature-dependent Electricity** (from 1 January 2026): eases the **own-use** assessment and hedge accounting for renewable power purchase agreements.`,
         quiz: [
           {
             q: "Which standard governs revenue recognition?",
@@ -726,7 +732,7 @@ IFRS 15's **constraint** — include only amounts highly probable not to reverse
             q: "In a typical commodity sale, the performance obligation is:",
             options: ["Providing financing — extending trade credit or pre-export finance to the buyer for the purchase", "Delivery of the goods — the single performance obligation is transferring the commodity to the customer", "Insuring the cargo — arranging and maintaining marine insurance coverage during the sea voyage", "Hedging the price — managing commodity price risk through futures or swaps on behalf of the counterparty"],
             answer: 1,
-            explain: "The single performance obligation is usually the delivery of the commodity; revenue is recognised when control of the goods transfers."
+            explain: "In a typical FOB commodity sale the only performance obligation is delivering the goods, recognised when control transfers. Under CFR/CIF the freight still owed after loading is an extra, separate obligation."
           },
           {
             q: "The IFRS 15 'constraint' on variable consideration means you:",
@@ -759,7 +765,7 @@ Two main types relevant here:
 - **Fair value hedge** — hedging changes in the fair value of a recognised asset/firm commitment.
 - **Cash flow hedge** — hedging variability in future cash flows (e.g. a forecast sale of coal). Effective portion goes to **OCI**, then reclassified to P&L when the hedged item hits profit.
 
-IFRS 9 replaced the rigid **80–125% effectiveness test** with a more **qualitative, economic-relationship** assessment, plus documentation at inception.
+IFRS 9 replaced the rigid **80–125% effectiveness test** with a principles-based **economic-relationship** assessment, which can be **qualitative or quantitative**, plus documentation at inception and an appropriate **hedge ratio**.
 
 ### Embedded derivatives
 If a coal offtake contract contains a pricing clause linked to an index (e.g. **API4**), that clause may be a **separable embedded derivative** requiring bifurcation — assessed under IFRS 9.
@@ -780,9 +786,9 @@ If a coal offtake contract contains a pricing clause linked to an index (e.g. **
           },
           {
             q: "IFRS 9 replaced the old 80–125% effectiveness test with:",
-            options: ["A stricter quantitative bright-line test of 90–110% effectiveness", "A qualitative economic-relationship assessment with documentation at inception", "No effectiveness assessment requirement at all under IFRS 9", "A purely cash-based test focused on settlement timing only"],
+            options: ["A stricter quantitative bright-line test of 90–110% effectiveness", "An economic-relationship assessment (qualitative or quantitative) documented at inception", "No effectiveness assessment requirement at all under IFRS 9", "A purely cash-based test focused on settlement timing only"],
             answer: 1,
-            explain: "IFRS 9 uses a more principles-based, qualitative assessment of the economic relationship rather than the bright-line 80–125% test."
+            explain: "IFRS 9 dropped the 80–125% bright line. It requires an economic relationship, no dominant credit-risk effect and an appropriate hedge ratio, assessed qualitatively or quantitatively depending on the hedge, and documented at inception."
           },
           {
             q: "A pricing clause in a coal supply contract linked to API4 may be:",
@@ -892,7 +898,7 @@ IFRS 16 brought most leases **onto the balance sheet** for lessees: recognise a 
 A **provision** is a liability of uncertain timing or amount, recognised when: (1) there is a **present obligation** from a past event, (2) an **outflow** of resources is **probable**, and (3) the amount can be **reliably estimated**.
 
 ### Onerous contracts
-A contract is **onerous** when the **unavoidable costs of meeting the obligations exceed the expected economic benefits**. The unavoidable cost is the **lower of** the cost of fulfilling and any compensation/penalty for failing to fulfil.
+A contract is **onerous** when the **unavoidable costs of meeting the obligations exceed the expected economic benefits**. The unavoidable cost is the **lower of** the cost of fulfilling and any compensation/penalty for failing to fulfil. Since 2022 the **cost of fulfilling** includes both the **incremental costs** (e.g. the purchase price and freight) and an **allocation of other costs that relate directly** to fulfilling contracts (e.g. depreciation of equipment used).
 
 **Example trigger:** a trader holds a **fixed-price supply (purchase) contract** for coal and the market price falls below the contracted price, so the coal can only be resold at a loss — a provision is recognised.
 
@@ -959,7 +965,7 @@ month-end work.`,
         lesson: `## Revenue Recognition on a Coal Shipment
 
 ### Scenario
-A South African coal trader sells a **Panamax cargo of 75,000 MT** of thermal coal to an Indian buyer, **FOB Richards Bay**, at **$96/MT**. The **Bill of Lading is dated 15 March**.
+A South African coal trader sells a **Panamax cargo of 75,000 MT** of thermal coal to an Indian buyer, **FOB Richards Bay**, at **$96/MT** (an illustrative price). The **Bill of Lading is dated 15 March**.
 
 ### Analysis
 - **Transaction price** = 75,000 MT × $96 = **$7,200,000** (fixed price, so no variable consideration here).
@@ -1106,7 +1112,7 @@ A Mozambique coal exporter expects to sell **3 cargoes in Q3** and uses **API4 f
 ### Steps
 1. **Designate** the hedging relationship (hedged item = forecast sales; hedging instrument = API4 futures).
 2. **Document** at inception: risk management objective, the economic relationship, and how effectiveness will be assessed.
-3. **Assess effectiveness** — qualitative under IFRS 9 (economic relationship, no dominant credit-risk effect, appropriate hedge ratio).
+3. **Assess effectiveness** — no 80–125% bright line under IFRS 9. The assessment (qualitative or quantitative) checks the economic relationship, that credit risk does not dominate, and that the hedge ratio is appropriate.
 4. **Apply cash flow hedge accounting** — the **effective portion** of the futures' fair-value change goes to **OCI** (cash flow hedge reserve); any **ineffective portion** goes straight to **P&L**.
 5. **Reclassify** the amount in OCI to **P&L** when the **forecast sale** is recognised (matching the hedge to the hedged revenue).
 
@@ -1166,7 +1172,7 @@ Total = 20,000 × $33 = **$660,000**.
 Carrying amount becomes 20,000 × $147 = **$2,940,000**.
 
 ### Following quarter — price recovers
-IAS 2 permits a **reversal** of a previous write-down (up to the original cost) if NRV increases. If next quarter NRV rises to, say, $175/MT, you reverse the write-down so inventory is carried at the **lower of original cost ($180) and new NRV ($175)** = **$175/MT** — recognising income for the reversal, capped so you never exceed original cost.`,
+IAS 2 permits a **reversal** of a previous write-down (up to the original cost) if NRV increases. If next quarter NRV rises to, say, $175/MT, you reverse the write-down so inventory is carried at the **lower of original cost ($180) and new NRV ($175)** = **$175/MT** — the reversal is recognised as a **reduction in the inventory expense (cost of sales)** of that period (IAS 2.34), capped so you never exceed original cost.`,
         quiz: [
           {
             q: "What is the NRV per MT?",
@@ -1213,7 +1219,7 @@ Assume this is an **own-use** contract (outside IFRS 9) and the coal can only be
 **Entry:** Dr Onerous contract expense $500,000 / Cr Provision $500,000.
 
 ### Interaction with inventory
-IAS 37 requires that, before recognising a separate onerous-contract provision, you first **recognise any impairment loss on assets dedicated to the contract** (e.g. related inventory on hand written down to NRV under IAS 2). The onerous provision then covers the **remaining** unavoidable loss not already captured by the inventory write-down.
+IAS 37 requires that, before recognising a separate onerous-contract provision, you first **recognise any impairment loss on assets used in fulfilling the contract** (e.g. related inventory on hand written down to NRV under IAS 2). The onerous provision then covers the **remaining** unavoidable loss not already captured by the inventory write-down.
 
 {{diagram:onerous_contract}}`,
         quiz: [
@@ -1231,9 +1237,9 @@ IAS 37 requires that, before recognising a separate onerous-contract provision, 
           },
           {
             q: "Before booking an onerous-contract provision, IAS 37 requires you to first:",
-            options: ["Recognise revenue from the contract — accelerate revenue recognition to offset the onerous position", "Recognise impairment on assets dedicated to the contract, such as related inventory written down to NRV under IAS 2", "Open a new hedge relationship — designate a derivative to offset the onerous contract's market exposure", "Reverse the inventory — unwind the existing inventory carrying amount to original purchase cost"],
+            options: ["Recognise revenue from the contract — accelerate revenue recognition to offset the onerous position", "Recognise impairment on assets used in fulfilling the contract, such as related inventory written down to NRV under IAS 2", "Open a new hedge relationship — designate a derivative to offset the onerous contract's market exposure", "Reverse the inventory — unwind the existing inventory carrying amount to original purchase cost"],
             answer: 1,
-            explain: "Any impairment on dedicated assets (e.g. related inventory written down to NRV) is recognised first; the provision covers the remaining loss."
+            explain: "IAS 37.69 requires any impairment on assets used in fulfilling the contract (e.g. related inventory written down to NRV under IAS 2, or equipment under IAS 36) to be recognised first. The provision then covers the remaining loss."
           },
           {
             q: "The contract is onerous because:",
@@ -1276,13 +1282,13 @@ Trade finance bridges the gap between shipping goods and getting paid.
 
 ### Letter of Credit (LC)
 A bank's undertaking to pay the seller once **conforming documents** are presented.
-- **Sight LC** — payment on presentation of compliant documents.
+- **Sight LC** — payment as soon as the bank has checked the documents and found them compliant (UCP 600 gives banks up to **five banking days** after presentation).
 - **Usance (deferred) LC** — payment at a later fixed date, giving the buyer credit.
 
 ### Other instruments
-- **Standby LC (SBLC)** — a **performance guarantee**; only drawn if the other party defaults.
+- **Standby LC (SBLC)** — a bank **guarantee-type undertaking** (for payment or performance), drawn only if the applicant defaults. It is usually issued under ISP98 or UCP 600.
 - **Documentary Collection** — bank handles documents but does **not** guarantee payment: **D/P** (documents against payment) and **D/A** (documents against acceptance).
-- **Bank Payment Obligation (BPO)** — an irrevocable inter-bank payment undertaking based on electronic data matching.
+- **Bank Payment Obligation (BPO)** — an irrevocable inter-bank payment undertaking based on electronic data matching. It is now rarely used: SWIFT shut down its matching utility (TSU) after 2020 because of low uptake.
 - **Pre-export finance (PXF)** — lending against **confirmed offtake contracts** (repaid from sale proceeds).
 - **Borrowing Base facilities** — revolving credit secured against a fluctuating pool of **inventory and receivables**, common for trading houses.`,
         quiz: [
@@ -1290,13 +1296,13 @@ A bank's undertaking to pay the seller once **conforming documents** are present
             q: "A sight LC is paid:",
             options: ["At a later fixed date after shipment", "On presentation of conforming documents", "Only if the buyer defaults on payment", "When the buyer resells the goods"],
             answer: 1,
-            explain: "A sight LC pays immediately upon presentation of compliant (conforming) documents."
+            explain: "A sight LC pays once the bank has examined the presented documents and found them compliant. Under UCP 600 the bank has up to five banking days after presentation to do this."
           },
           {
             q: "An SBLC primarily functions as a:",
-            options: ["Primary payment method — pays the seller on presentation of documents", "Performance guarantee drawn only on default of the counterparty", "Lease — a right-of-use arrangement for equipment or storage", "Hedge — a derivative instrument to manage price risk"],
+            options: ["Primary payment method — pays the seller on presentation of documents", "Back-up guarantee for payment or performance, drawn only on default", "Lease — a right-of-use arrangement for equipment or storage", "Hedge — a derivative instrument to manage price risk"],
             answer: 1,
-            explain: "A standby LC is a guarantee that is only drawn if the counterparty fails to perform."
+            explain: "A standby LC works like a guarantee: it is drawn only if the counterparty defaults. It can back a payment obligation (a financial standby) or a performance obligation, so it is a back-up, not the normal way of paying."
           },
           {
             q: "A borrowing base facility is secured against:",
@@ -1306,7 +1312,7 @@ A bank's undertaking to pay the seller once **conforming documents** are present
           },
           {
             q: "In a documentary collection, the bank:",
-            options: ["Guarantees payment upon presentation of conforming documents", "Handles documents but does not guarantee payment to the seller", "Issues a standby letter of credit as a performance guarantee", "Provides pre-export finance against confirmed offtake contracts"],
+            options: ["Guarantees payment upon presentation of conforming documents", "Handles documents but does not guarantee payment to the seller", "Issues a standby letter of credit as a back-up guarantee", "Provides pre-export finance against confirmed offtake contracts"],
             answer: 1,
             explain: "A documentary collection (D/P or D/A) means the bank handles the documents but does not guarantee payment, unlike an LC."
           }
@@ -1375,9 +1381,9 @@ EU and UK sanctions prohibit or restrict the import, purchase, and transport of 
 The big issue for coal traders is **Scope 3 emissions** — the downstream **combustion** of the coal they sell, which dwarfs their own operational footprint.
 
 ### Disclosure frameworks
-- **TCFD** — climate-related financial disclosures (governance, strategy, risk, metrics).
+- **TCFD** — climate-related financial disclosures (governance, strategy, risk, metrics). The TCFD disbanded in October 2023; its recommendations are now built into the ISSB standards.
 - **ISSB IFRS S2** — climate-related disclosures standard (building on TCFD), effective **2024**, increasingly mandated.
-- **CBAM** — the EU **Carbon Border Adjustment Mechanism** prices the carbon embedded in certain imports, raising the landed cost of carbon-intensive goods in Europe. This is reducing European demand for South African and Mozambican coal.
+- **CBAM** — the EU **Carbon Border Adjustment Mechanism** prices the carbon embedded in certain imports, raising the landed cost of carbon-intensive goods in Europe. It covers **cement, iron and steel, aluminium, fertilisers, electricity and hydrogen — not coal itself** — and its definitive phase began on **1 January 2026**. For South Africa it matters most for steel and aluminium exports. European coal demand is falling mainly because the **EU ETS** puts a carbon price on coal-fired power.
 
 ### Impacts on African coal
 - Pressure on **coal offtake pricing** and the **residual value of coal assets** (stranded-asset risk).
@@ -1403,7 +1409,7 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
             q: "CBAM is best described as:",
             options: ["A coal benchmark — a price index for thermal coal delivered into European ARA ports similar to API2", "An EU carbon border adjustment on imports — pricing carbon embedded in goods entering the EU market", "A shipping route — a maritime passage for bulk commodity transport between Europe and Africa", "A sanctions list — an OFAC-style registry restricting trade with carbon-intensive commodity producers"],
             answer: 1,
-            explain: "CBAM prices the carbon embedded in certain imports into the EU, raising the cost of carbon-intensive goods and reducing European coal demand."
+            explain: "CBAM prices the carbon embedded in certain goods imported into the EU (cement, iron and steel, aluminium, fertilisers, electricity, hydrogen). Its definitive phase began on 1 January 2026. Coal itself is not covered."
           },
           {
             q: "IMO 2020 capped marine fuel sulphur content at:",
@@ -1421,19 +1427,19 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
 ### The deal: AfriCoal Trading Ltd
 - **Buys** 50,000 MT thermal coal from a Mozambican producer — **FOB Beira, $115/MT**, B/L **10 April**.
 - **Sells** to a Pakistani power utility — **CIF Karachi, $128/MT**, estimated freight + insurance **$6/MT**.
-- **Hedged** price risk with **API4 futures**.
+- **Hedged** the price of the **highly probable forecast sale** with **API4 futures** until the sale price was agreed.
 - Payment secured by a **confirmed LC** from the buyer's bank.
 
 ### Work it through
-**(a) Incoterm implications** — On the **buy**, AfriCoal takes control FOB Beira (on loading, 10 April). On the **sell** (CIF Karachi), AfriCoal arranges and pays freight + insurance; control/revenue judgement points to recognition at **loading** for the sale leg in most CIF cases (seller bears risk in transit but the obligation is the goods).
+**(a) Incoterm implications** — On the **buy**, AfriCoal takes control FOB Beira (on loading, 10 April). On the **sell** (CIF Karachi), AfriCoal arranges and pays freight + insurance; risk in the coal passes to the buyer when it is **on board at Beira** (CIF risk passes at the port of shipment), so control of the coal normally transfers at **loading** too. AfriCoal still owes the **voyage** to Karachi.
 
 **(b) Gross margin** — Revenue $128 − cost $115 − freight/insurance $6 = **$7/MT**. × 50,000 = **$350,000** gross margin.
 
-**(c) Revenue timing (IFRS 15)** — Recognise sale revenue when **control transfers** (loading for CIF, per the contract analysis); the freight/insurance is a fulfilment cost the seller bears to destination.
+**(c) Revenue timing (IFRS 15)** — Recognise revenue for the **coal** when control transfers on loading. The **freight service** still owed after loading is a separate performance obligation: part of the $128 is allocated to it and recognised **as the voyage progresses**. (IFRS 15, unlike US GAAP, has no option to treat it as a fulfilment cost.) The $6/MT freight and insurance is still a cost in the margin calculation.
 
 **(d) Embedded derivative** — Coal priced at a fixed $128 (not index-linked) → **no embedded derivative**. (If it were API4-linked, assess closely-related.)
 
-**(e) Hedge accounting** — API4 futures hedging the price of a forecast/committed sale → **cash flow hedge**; effective portion to **OCI**, reclassified to P&L when the sale is recognised.
+**(e) Hedge accounting** — API4 futures hedging a **highly probable forecast sale** whose price is not yet fixed → **cash flow hedge**: the effective portion goes to **OCI** and is reclassified to P&L when the sale is recognised. (Hedging the price risk of a sale that is already a **fixed-price firm commitment** would be a **fair value hedge**. IFRS 9 allows cash flow hedge treatment of a firm commitment only for foreign currency risk.)
 
 **(f) Documents to trigger LC payment** — Bill of Lading, Commercial Invoice, Certificate of Origin, Quality Certificate (assay), Packing List, and **insurance certificate** (because CIF).`,
         quiz: [
@@ -1453,7 +1459,7 @@ The big issue for coal traders is **Scope 3 emissions** — the downstream **com
             q: "The API4 futures hedge is accounted for as a:",
             options: ["Fair value hedge of a firm commitment", "Cash flow hedge with effective portion in OCI", "Embedded derivative bifurcated from the sale", "Trading derivative with all changes in P&L"],
             answer: 1,
-            explain: "Hedging the price of a forecast/committed sale is a cash flow hedge; the effective portion sits in OCI until the sale hits P&L."
+            explain: "The futures hedge a highly probable forecast sale whose price was not yet fixed, so this is a cash flow hedge: the effective portion sits in OCI until the sale hits P&L. If the sale were already a fixed-price firm commitment, a price hedge would be a fair value hedge."
           },
           {
             q: "Because the sale is CIF, the LC document set notably must include:",
@@ -1489,7 +1495,7 @@ export const FINAL_ASSESSMENT = [
   { q: "Usage-based variable lease payments are:", options: ["In the lease liability", "Expensed as incurred", "Ignored", "Revenue"], answer: 1, explain: "They are excluded from the liability and expensed as incurred." },
   { q: "An onerous contract provision is the lower of:", options: ["Cost to fulfil and exit penalty", "Cost and net realisable value", "Spot price and forward price", "Fair value and historical cost"], answer: 0, explain: "Lower of cost to fulfil and the penalty to exit." },
   { q: "A sight LC pays:", options: ["At a fixed date after shipment", "On presentation of conforming documents", "Only if the buyer defaults", "When the goods are resold"], answer: 1, explain: "Sight LCs pay on presentation of compliant documents." },
-  { q: "An SBLC is:", options: ["A primary payment tool", "A performance guarantee", "A hedge", "A lease"], answer: 1, explain: "A standby LC is a guarantee drawn only on default." },
+  { q: "An SBLC is:", options: ["A primary payment tool", "A back-up guarantee", "A hedge", "A lease"], answer: 1, explain: "A standby LC is a guarantee-type undertaking drawn only on default. It can secure performance or payment obligations; it is not the primary payment route." },
   { q: "For coal traders, dominant emissions are:", options: ["Scope 1 (own operations)", "Scope 2 (purchased power)", "Scope 3 combustion", "Scope 1 shipping fuel"], answer: 2, explain: "Scope 3 downstream combustion dominates." },
   { q: "An embedded derivative is bifurcated when it is:", options: ["Closely related to host", "Not closely related to host", "In USD", "Short-term"], answer: 1, explain: "Bifurcation requires it to be not closely related (and meet other criteria)." },
   { q: "A coal contract priced off API4 is typically:", options: ["Bifurcated and held at FVTPL", "Closely related, not bifurcated", "Accounted for as a lease", "Treated as a hedge"], answer: 1, explain: "Pricing the delivered commodity off its own index is closely related." },
@@ -1504,7 +1510,7 @@ export const GLOSSARY = [
   { term: "Argus", def: "A leading provider of price assessments across energy, metals and chemicals including coal and sulphur. Co-publishes the API4 index with McCloskey." },
   { term: "Bill of Lading", def: "A carrier-issued document of title, receipt for goods and evidence of the carriage contract. Whoever holds the original controls the cargo." },
   { term: "Cash Flow Hedge", def: "A hedge of variability in future cash flows (e.g. a forecast sale). The effective portion is recorded in OCI and reclassified to P&L when the hedged item affects profit." },
-  { term: "CBAM", def: "The EU Carbon Border Adjustment Mechanism — prices the carbon embedded in certain imports into the EU, raising the cost of carbon-intensive goods and reducing European demand for coal." },
+  { term: "CBAM", def: "The EU Carbon Border Adjustment Mechanism — prices the carbon embedded in imports of cement, iron and steel, aluminium, fertilisers, electricity and hydrogen into the EU. Its definitive (paying) phase began on 1 January 2026. Coal itself is not covered." },
   { term: "CIF", def: "Cost, Insurance and Freight. The seller pays freight and insurance to destination, though risk typically passes at the loading port." },
   { term: "Coking Coal", def: "Metallurgical coal used to make coke for steelmaking. Mozambique's Tete province is a notable African source, with the Moatize mine as its flagship." },
   { term: "Commodity", def: "A fungible raw material or primary product (energy, metals, chemicals) that is interchangeable by grade and traded against standard benchmarks." },
@@ -1530,7 +1536,7 @@ export const GLOSSARY = [
   { term: "Moatize", def: "Mozambique's flagship coking coal mine in Tete province, now 95% owned by Vulcan (Naveen Jindal's company) after Vale's 2021–2022 divestment." },
   { term: "Nacala Corridor", def: "A rail line and logistics corridor from Moatize to the deep-water port of Nacala-a-Velha, built to export Mozambican coking coal." },
   { term: "NRV", def: "Net Realisable Value — estimated selling price less costs to complete and sell. Used to test inventory carrying value under IAS 2." },
-  { term: "OCP Group", def: "Morocco's state-owned phosphate company, the world's largest phosphate producer holding ~70% of global phosphate rock reserves. A major sulphur consumer." },
+  { term: "OCP Group", def: "Morocco's state-owned phosphate company and the world's largest phosphate company and fertiliser exporter. Morocco holds about 70% of global phosphate rock reserves, which OCP mines. A major sulphur consumer." },
   { term: "Offtake Agreement", def: "A contract to buy/sell future production, often used to underpin financing such as pre-export finance." },
   { term: "OFAC", def: "The US Office of Foreign Assets Control, which administers and enforces US sanctions programmes." },
   { term: "OCI", def: "Other Comprehensive Income — equity section where certain items (e.g. effective cash flow hedge gains/losses) are recorded before reclassification to P&L." },
@@ -1553,7 +1559,7 @@ export const GLOSSARY = [
   { term: "Transnet", def: "South Africa's state-owned rail and port operator. Transnet Freight Rail moves coal from Mpumalanga to Richards Bay; its efficiency directly determines export volumes." },
   { term: "UBO", def: "Ultimate Beneficial Owner — the natural person(s) who ultimately own or control a counterparty; a core KYC/AML check." },
   { term: "Variable Consideration", def: "Consideration that varies in amount (e.g. from provisional pricing), estimated and constrained under IFRS 15." },
-  { term: "Vulcan", def: "An Indian company (Naveen Jindal) that acquired the Moatize coal mine from Vale in 2021–2022, holding 95% ownership." }
+  { term: "Vulcan", def: "A Jindal Group company (Indian businessman Naveen Jindal) that acquired the Moatize coal mine and the Nacala logistics corridor stake from Vale in 2021–2022 and now holds 95% of the mine." }
 ];
 
 export const PASS_THRESHOLD = 70;
@@ -1606,7 +1612,7 @@ export const EXPERT_QUESTIONS = [
       "Zero — time charters are always service contracts under IFRS 16, so no lease liability is recognised",
     ],
     answer: 1,
-    explain: "IFRS 16 includes only fixed payments (or in-substance fixed) in the lease liability. Variable payments based on usage are excluded and expensed as incurred.",
+    explain: "IFRS 16 includes only fixed (or in-substance fixed) payments in the lease liability; usage-based variable payments are excluded and expensed as incurred. Note that a time charter also contains a crewing service: unless the lessee elects not to separate non-lease components, the service element of the fixed hire is excluded too.",
   },
   {
     q: "A trader has a fixed-price purchase contract: 100,000 MT coal at $130/MT. Market falls to $105/MT. The cancellation penalty is $500,000. What onerous contract provision is recognised under IAS 37?",
@@ -1668,12 +1674,12 @@ export const EXPERT_QUESTIONS = [
     q: "Sulphur inventory was written down from $180/MT cost to $147/MT NRV. The following quarter, NRV recovers to $175/MT. Under IAS 2, what is the reversal?",
     options: [
       "No reversal — IAS 2 prohibits reversing a write-down once made",
-      "Reverse to $175/MT (capped at original cost $180); recognise $28/MT as income",
+      "Reverse to $175/MT (capped at original cost $180); the $28/MT reversal reduces cost of sales",
       "Reverse to the original $180/MT cost, since NRV has recovered",
       "Reverse half the write-down now and the rest when sold",
     ],
     answer: 1,
-    explain: "IAS 2 permits reversing a write-down when NRV recovers, but the carrying amount cannot exceed original cost. New carrying amount = lower of cost ($180) and new NRV ($175) = $175/MT, a $28/MT reversal recognised as income.",
+    explain: "IAS 2 permits reversing a write-down when NRV recovers, but the carrying amount cannot exceed original cost. New carrying amount = lower of cost ($180) and new NRV ($175) = $175/MT. The $28/MT reversal is recognised as a reduction in the inventory expense of the period (IAS 2.34).",
   },
   {
     q: "A coal trade involves Transnet as the rail operator. Which compliance consideration is most relevant?",
@@ -1723,12 +1729,12 @@ export const EXPERT_QUESTIONS = [
     q: "Before recognising an onerous contract provision under IAS 37, what must be done first?",
     options: [
       "Recognise the revenue from the contract early, so the expected loss is offset against income in the same period",
-      "Recognise any impairment loss on assets dedicated to the contract (e.g., related inventory written down to NRV under IAS 2)",
+      "Recognise any impairment loss on assets used in fulfilling the contract (e.g., related inventory written down to NRV under IAS 2)",
       "Designate a new hedge relationship with a derivative to offset the onerous contract's remaining market exposure",
       "Obtain the counterparty's written confirmation of the loss before any provision is recorded in the accounts",
     ],
     answer: 1,
-    explain: "IAS 37 requires recognising impairment on dedicated assets first (e.g., inventory write-down to NRV). The onerous provision then covers only the remaining unavoidable loss not already captured.",
+    explain: "IAS 37.69 requires recognising impairment on assets used in fulfilling the contract first (e.g. inventory written down to NRV under IAS 2). The onerous provision then covers only the remaining unavoidable loss not already captured.",
   },
   {
     q: "A Mozambican coal exporter sells thermal coal to India. Does the EU CBAM (Carbon Border Adjustment Mechanism) apply to this trade?",
@@ -1739,7 +1745,7 @@ export const EXPERT_QUESTIONS = [
       "Only if the coal is transhipped through an EU port on the way",
     ],
     answer: 1,
-    explain: "CBAM prices carbon embedded in goods imported into the EU. A Mozambique-to-India coal trade is outside CBAM's scope because neither the import nor the destination is the EU.",
+    explain: "CBAM prices carbon embedded in certain goods imported into the EU. A Mozambique-to-India coal trade involves no EU import, so it is outside CBAM. In any case coal itself is not a CBAM good (CBAM covers cement, steel, aluminium, fertilisers, electricity and hydrogen).",
   },
   {
     q: "A cash flow hedge has an effective portion of $200,000 and an ineffective portion of $50,000. Where is each portion recognised?",
