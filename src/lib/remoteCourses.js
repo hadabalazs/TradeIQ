@@ -14,7 +14,7 @@ const CATALOG_CACHE_KEY = 'tradeiq_remote_catalog';
 export async function fetchCatalog() {
   const { data, error } = await supabase
     .from('courses')
-    .select('course_id, title, subtitle, description, category, level, icon, gradient, modules_count, topics_count')
+    .select('course_id, title, subtitle, description, category, level, icon, gradient, modules_count, topics_count, created_at')
     .eq('is_published', true)
     .order('created_at', { ascending: true });
   if (error) throw error;
@@ -58,8 +58,22 @@ export async function downloadCourse(courseId) {
     course_data: data.course_data,
     is_published: true,
     remote: true,
+    // Identifies which upload this copy came from. Re-uploading a course gives
+    // it a new created_at, which is how a device notices its copy is stale.
+    remote_created_at: data.created_at || null,
   });
   return data.course_id;
+}
+
+// Downloaded courses whose published version has since been replaced. A
+// download is a snapshot, so without this a learner would keep studying (and
+// sitting the final assessment of) the old edition indefinitely.
+export function staleDownloads(catalogItems) {
+  const published = new Map((catalogItems || []).map((c) => [c.course_id, c.created_at]));
+  return listCustomCourses({ remote: true })
+    .filter((rec) => published.has(rec.course_id))
+    .filter((rec) => published.get(rec.course_id) && rec.remote_created_at !== published.get(rec.course_id))
+    .map((rec) => rec.course_id);
 }
 
 // Read one published course without downloading it.

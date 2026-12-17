@@ -22,7 +22,7 @@
 // ============================================================================
 
 import { MODULES as IFRS_MODULES, FINAL_ASSESSMENT as IFRS_FINAL, GLOSSARY as IFRS_GLOSSARY, EXPERT_QUESTIONS as IFRS_EXPERT, DIFFICULTY_LEVELS as IFRS_DIFF } from "@/lib/curriculum";
-import { MODULES as OF_MODULES, FINAL_ASSESSMENT as OF_FINAL, GLOSSARY as OF_GLOSSARY } from "@/lib/openfinanceCurriculum";
+import { MODULES as OF_MODULES, FINAL_ASSESSMENT as OF_FINAL, GLOSSARY as OF_GLOSSARY, EXPERT_QUESTIONS as OF_EXPERT } from "@/lib/openfinanceCurriculum";
 import { IFRS_SORTING_QUESTIONS, OPENFINANCE_SORTING_QUESTIONS } from "@/lib/sortingQuestions";
 import { IFRS_TERM_MATCH_QUESTIONS, OPENFINANCE_TERM_MATCH_QUESTIONS } from "@/lib/termMatchQuestions";
 import { applyOverridesToCourses, indexOverrides, setOverrideIndex } from "@/lib/questionOverrides";
@@ -60,6 +60,9 @@ const COURSE_DEFS = [
     intro: "Commodity trading and IFRS reporting are usually taught separately, which is how a contract gets negotiated on commercial instinct and then produces an accounting treatment nobody saw coming. This course covers both sides at once: how physical trades are structured, priced and financed, and how IFRS 15, IFRS 9, IAS 2, IFRS 16 and IAS 37 apply to them. The worked examples come from real African coal and sulphur trades.",
     category: "Finance & Accounting",
     level: "Intermediate",
+    // Bump on a substantial revision. Learners keep certificates for earlier
+    // editions and can earn one for the new edition — see lib/editions.js.
+    edition: "2026-12",
     certificateText: "IFRS Accounting Standards & Physical Commodity Trading — with specialization in African coal and sulphur markets",
     icon: "TrendingUp",
     gradient: "from-emerald-500/10 to-teal-500/5",
@@ -79,13 +82,14 @@ const COURSE_DEFS = [
     intro: "Open Finance hands control of banking data to the customer, who can let a third party into their accounts. Banks have to build for that rather than around it. The course starts with why the model exists, then works through the UAE's CBUAE framework and the Nebras API Hub, the API and security standards behind them, and what consent and data protection demand day to day. It closes on the commercial side: which use cases and business models the framework opens up.",
     category: "Fintech & Regulation",
     level: "Intermediate",
+    edition: "2026-12",
     certificateText: "Open Finance & Open Banking — with specialization in the UAE CBUAE Open Finance framework",
     icon: "Building2",
     gradient: "from-blue-500/10 to-indigo-500/5",
     modules: OF_MODULES,
     finalAssessment: OF_FINAL,
     glossary: OF_GLOSSARY,
-    expertQuestions: OF_MODULES.flatMap((m) => m.topics).flatMap((t) => t.quiz).slice(0, 20),
+    expertQuestions: OF_EXPERT,
     difficultyLevels: IFRS_DIFF,
     sortingQuestions: OPENFINANCE_SORTING_QUESTIONS,
     termMatchQuestions: OPENFINANCE_TERM_MATCH_QUESTIONS,

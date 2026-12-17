@@ -224,7 +224,13 @@ export async function publishCustomCourse(courseData, source) {
   // Keep the catalog expandable: ids that already belong to another course are
   // prefixed with this course's own namespace before anything is written.
   const taken = new Set();
-  for (const existing of COURSES) for (const id of collectCourseIds(existing)) taken.add(id);
+  // A course being re-uploaded under its own title replaces itself: its old
+  // copy, still loaded on the admin's device, is not a clash. Counting it would
+  // prefix every topic id and disconnect learners' completed topics.
+  for (const existing of COURSES) {
+    if (existing.id === slug) continue;
+    for (const id of collectCourseIds(existing)) taken.add(id);
+  }
   const { courseData: namespaced, renamed } = namespaceCourseIds(courseData, slug, taken);
   courseData = namespaced;
 

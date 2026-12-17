@@ -14,11 +14,13 @@
 //
 // ON IDs: questionId() hashes question text + answer, so editing a question
 // changes its id. An override therefore stores the ORIGINAL id as the key and
-// the replacement's id separately, letting SRS carry review history across the
-// edit (see remapQuestionId).
+// the replacement's id separately. SRS cards stay keyed by the original id, and
+// remapQuestionId resolves a replacement (or a reworded built-in question) back
+// to it, so review history carries across the edit.
 
 import { supabase } from '@/lib/supabaseClient';
-import { questionId } from '@/lib/srs';
+import { questionId } from '@/lib/questionId';
+import { QUESTION_ID_ALIASES } from '@/lib/questionIdAliases';
 
 // Set once the overrides table has been read successfully. While false — the
 // migration has not been run, or the fetch failed — the app behaves exactly as
@@ -35,8 +37,10 @@ export function indexOverrides(rows = []) {
       suppress.add(key);
     } else if (row.action === 'replace' && row.replacement) {
       replace.set(key, row.replacement);
+      // Keyed by the replacement's id: the question on screen is the replacement,
+      // and it must resolve back to the id its SRS card was written under.
       const newId = row.replacement_id || questionId(row.replacement);
-      if (newId && newId !== row.question_id) idRemap.set(row.question_id, newId);
+      if (newId && newId !== row.question_id) idRemap.set(newId, row.question_id);
     }
   }
   return { suppress, replace, idRemap };
@@ -50,11 +54,23 @@ export function getOverrideIndex() {
   return _index;
 }
 
-// Map a pre-edit question id onto its replacement's id, so an SRS card written
-// before a correction still matches the corrected question. Identity when the
-// question was never replaced.
+// Resolve a question's id to the id its SRS card is stored under: the id of its
+// ORIGINAL wording. Two sources record "this id is a reworded version of that
+// one": admin replace overrides (replacement id -> overridden id) and the static
+// aliases from content reviews (questionIdAliases.js). Chains are followed, so a
+// question edited twice still reaches its first wording; the hop limit only
+// guards against a cycle in bad data. Identity when the question was never edited.
+const MAX_ALIAS_HOPS = 8;
+
 export function remapQuestionId(id) {
-  return _index.idRemap.get(id) || id;
+  let current = id;
+  for (let hop = 0; hop < MAX_ALIAS_HOPS; hop++) {
+    const next = _index.idRemap.get(current)
+      ?? (Object.prototype.hasOwnProperty.call(QUESTION_ID_ALIASES, current) ? QUESTION_ID_ALIASES[current] : undefined);
+    if (!next || next === current) break;
+    current = next;
+  }
+  return current;
 }
 
 // Apply overrides to one quiz array: drop suppressed questions, swap replaced
