@@ -7,6 +7,7 @@ import {
   hasNewerEditionToTake,
   recordEditionResult,
   editionLabel,
+  certificateDate,
 } from './editions';
 import { mergeCourse } from './mergeProgress';
 
@@ -59,5 +60,26 @@ describe('course editions', () => {
   it('labels editions', () => {
     expect(editionLabel('2026-12')).toBe('December 2026 edition');
     expect(editionLabel(ORIGINAL_EDITION)).toBe('Original edition');
+  });
+});
+
+describe('certificateDate', () => {
+  const prog = { editions: { '2026-12': { passed: true, score: 90, passed_at: '2026-12-01T10:00:00.000Z' } } };
+  const today = new Date('2026-12-18T09:00:00.000Z');
+
+  it('prints the server issue date over anything else', () => {
+    const d = certificateDate({ issuedAt: '2026-08-18T12:00:00.000Z', courseProg: prog, edition: '2026-12', fallback: today });
+    expect(d.toISOString()).toBe('2026-08-18T12:00:00.000Z');
+  });
+
+  it('falls back to the local pass time before the record is loaded', () => {
+    const d = certificateDate({ courseProg: prog, edition: '2026-12', fallback: today });
+    expect(d.toISOString()).toBe('2026-12-01T10:00:00.000Z');
+  });
+
+  it('uses the fallback only when no date is known, and ignores bad values', () => {
+    expect(certificateDate({ issuedAt: 'not a date', courseProg: legacy, edition: ORIGINAL_EDITION, fallback: today }).toISOString())
+      .toBe(today.toISOString());
+    expect(certificateDate({ courseProg: legacy, edition: ORIGINAL_EDITION })).toBeNull();
   });
 });
