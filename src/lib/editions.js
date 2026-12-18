@@ -62,6 +62,21 @@ export function editionScore(courseProg, edition) {
   return courseEditions(courseProg)[edition]?.score || 0;
 }
 
+// The date a certificate for this edition was earned, for printing on it.
+// The server's issue date wins, since it is what the verification page shows;
+// then the local pass time; then `fallback` (a preview, or a pass recorded
+// before pass times were kept). Returns a Date, or null when there is nothing
+// to go on and no fallback.
+export function certificateDate({ issuedAt, courseProg, edition, fallback = null } = {}) {
+  const passedAt = edition ? courseEditions(courseProg)[edition]?.passed_at : undefined;
+  for (const value of [issuedAt, passedAt]) {
+    if (!value) continue;
+    const d = new Date(value);
+    if (!Number.isNaN(d.getTime())) return d;
+  }
+  return fallback ? new Date(fallback) : null;
+}
+
 // Which certificate to show by default: the current edition's if passed,
 // otherwise the most recent earlier one. null when nothing has been passed.
 export function defaultCertificateEdition(course, courseProg) {

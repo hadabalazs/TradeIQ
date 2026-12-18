@@ -9,7 +9,7 @@ import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import CertificateArtwork, { VARIANT_SIZE } from "@/components/tradeiq/CertificateArtwork";
 import { qrDataUri } from "@/lib/qrcode";
-import { ORIGINAL_EDITION, currentEdition, defaultCertificateEdition, editionLabel, editionScore, hasPassedEdition } from "@/lib/editions";
+import { ORIGINAL_EDITION, certificateDate, currentEdition, defaultCertificateEdition, editionLabel, editionScore, hasPassedEdition } from "@/lib/editions";
 
 export default function Certificate({ course, name, score: scoreProp, date, preview = false, edition: editionProp }) {
   const { isAuthenticated, user } = useAuth();
@@ -38,10 +38,6 @@ export default function Certificate({ course, name, score: scoreProp, date, prev
   // title when not set, so renaming a course carries through by default.
   const courseName = course?.certificateTitle || course?.title || "TradeIQ Course";
   const certText = course?.certificateText || "has successfully completed the TradeIQ curriculum";
-
-  const formattedDate = date
-    ? new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-    : new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
   // SECURITY: the id used to be a 32-bit hash of name + score + date — derivable
   // from a learner's details and prone to collisions. A real certificate id is
@@ -78,12 +74,24 @@ export default function Certificate({ course, name, score: scoreProp, date, prev
         learnerName: name || user.email?.split("@")[0] || "Learner",
         edition,
       });
-      if (alive && certId) setIssued({ cert_id: certId });
+      if (!alive || !certId) return;
+      // Re-read the record so the printed date is the server's issue date.
+      const created = await getCertificateForCourse(user.id, course.id, edition);
+      if (alive) setIssued(created || { cert_id: certId, issued_at: new Date().toISOString() });
     })().catch(() => { /* offline or table absent — falls back below */ });
     return () => { alive = false; };
   }, [isAuthenticated, user?.id, course?.id, preview, isCertified, name, score, edition]);
 
   const certId = issued?.cert_id || null;
+
+  // Printed date. Callers pass today's date, which is right for a preview or a
+  // pass that has just happened, but an earned certificate must carry the date
+  // it was issued — the same date the verification page shows — not the date
+  // it happens to be viewed.
+  const printedDate = preview || !isCertified
+    ? (date ? new Date(date) : new Date())
+    : certificateDate({ issuedAt: issued?.issued_at, courseProg, edition, fallback: date || new Date() });
+  const formattedDate = printedDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
   // Issuing academy. TradeIQ by default; a course in a recognisable subject area
   // also offers a specialist imprint, which the learner can pick once the course
