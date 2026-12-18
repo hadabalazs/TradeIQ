@@ -138,7 +138,7 @@ export default function QuizView({ topic, onComplete, onBackToLesson, onContinue
           You scored <span className="text-tiq-mint font-mono-tiq font-bold text-lg">{result.score}%</span>
         </p>
         <p className="text-sm text-slate-500 mb-6">
-          {correctCount} of {shuffledQuiz.length} correct · Pass mark {PASS_THRESHOLD}%
+          {correctCount} of {scoredLength} correct · Pass mark {PASS_THRESHOLD}%
         </p>
 
         {result.xpGain > 0 && (

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, XCircle, RotateCcw, Trophy, Sparkles, Lock, Eye } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Trophy, Sparkles, Lock, Eye } from "lucide-react";
 import { getCourse, FINAL_PASS_THRESHOLD, shuffleQuestionOptions, diversifyQuizArray, buildFinalExamPool } from "@/lib/courses";
 import { useProgress } from "@/lib/ProgressContext";
 import { useAuth } from "@/lib/AuthContext";
@@ -20,7 +20,6 @@ export default function FinalAssessmentView() {
   const [started, setStarted] = useState(false);
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState(null);
-  const [answered, setAnswered] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
   const [score, setScore] = useState(0);
@@ -60,58 +59,60 @@ export default function FinalAssessmentView() {
 
   const questionType = question?.questionType || "multiple-choice";
 
-  // Non-MCQ types report their own correctness against a definitive answer.
-  const chooseTyped = (isCorrect) => {
-    if (answered) return;
-    setAnswered(true);
-    if (isCorrect) setCorrectCount((c) => c + 1);
-  };
-
-  const choose = (idx) => {
-    if (answered) return;
-    setSelected(idx);
-    setAnswered(true);
-    if (idx === question.answer) setCorrectCount((c) => c + 1);
-  };
-
-  const next = async () => {
-    if (isLast) {
-      const pct = Math.round((correctCount / shuffledAssessment.length) * 100);
-      setScore(pct);
-      const passed = pct >= FINAL_PASS_THRESHOLD;
-      save({
-        courses: {
-          ...(progress.courses || {}),
-          [course.id]: {
-            ...courseProg,
-            final_assessment_score: Math.max(pct, courseProg.final_assessment_score || 0),
-            certified: passed || courseProg.certified || false,
-            editions: recordEditionResult(courseProg, edition, pct, passed),
-          },
+  // Exam mode: an answer is recorded without showing whether it was right.
+  // Revealing the correct option after every question turned a failed attempt
+  // into an answer key for the retake. Typed questions record as soon as they
+  // are submitted and the exam moves on, so their own right/wrong view never
+  // shows; a multiple-choice pick can be changed until it is confirmed.
+  const finish = (finalCorrect) => {
+    const pct = Math.round((finalCorrect / shuffledAssessment.length) * 100);
+    setCorrectCount(finalCorrect);
+    setScore(pct);
+    const passed = pct >= FINAL_PASS_THRESHOLD;
+    save({
+      courses: {
+        ...(progress.courses || {}),
+        [course.id]: {
+          ...courseProg,
+          final_assessment_score: Math.max(pct, courseProg.final_assessment_score || 0),
+          certified: passed || courseProg.certified || false,
+          editions: recordEditionResult(courseProg, edition, pct, passed),
         },
-        total_xp: (progress?.total_xp || 0) + correctCount * 10 + (passed && !passedCurrent ? 100 : 0),
-      });
+      },
+      total_xp: (progress?.total_xp || 0) + finalCorrect * 10 + (passed && !passedCurrent ? 100 : 0),
+    });
 
-      // Record the certificate so it can actually be verified. Certificates are
-      // only issuable for a signed-in learner — there is no way to attest to a
-      // credential for an anonymous device, and printing an id that would fail
-      // verification is worse than printing none.
-      if (passed && user?.id) {
-        issueCertificate({
-          userId: user.id,
-          courseId: course.id,
-          courseTitle: course.certificateTitle || course.title,
-          learnerName: progress?.user_name || user.email?.split("@")[0] || "Learner",
-          edition,
-        }).catch(() => { /* offline or not yet migrated — cert stays unissued */ });
-      }
-
-      setFinished(true);
-    } else {
-      setCurrent((c) => c + 1);
-      setSelected(null);
-      setAnswered(false);
+    // Record the certificate so it can actually be verified. Certificates are
+    // only issuable for a signed-in learner — there is no way to attest to a
+    // credential for an anonymous device, and printing an id that would fail
+    // verification is worse than printing none.
+    if (passed && user?.id) {
+      issueCertificate({
+        userId: user.id,
+        courseId: course.id,
+        courseTitle: course.certificateTitle || course.title,
+        learnerName: progress?.user_name || user.email?.split("@")[0] || "Learner",
+        edition,
+      }).catch(() => { /* offline or not yet migrated — cert stays unissued */ });
     }
+
+    setFinished(true);
+  };
+
+  const record = (isCorrect) => {
+    const nextCorrect = correctCount + (isCorrect ? 1 : 0);
+    if (isLast) {
+      finish(nextCorrect);
+      return;
+    }
+    setCorrectCount(nextCorrect);
+    setCurrent((c) => c + 1);
+    setSelected(null);
+  };
+
+  const confirmChoice = () => {
+    if (selected == null) return;
+    record(selected === question.answer);
   };
 
   const retake = () => {
@@ -119,7 +120,6 @@ export default function FinalAssessmentView() {
     setStarted(false);
     setCurrent(0);
     setSelected(null);
-    setAnswered(false);
     setCorrectCount(0);
     setFinished(false);
     setScore(0);
@@ -152,6 +152,9 @@ export default function FinalAssessmentView() {
         <h1 className="font-slab text-3xl text-tiq-ink font-bold mb-2">Final Assessment</h1>
         <p className="text-slate-600 mb-6">
           {shuffledAssessment.length} questions covering all modules. Score {FINAL_PASS_THRESHOLD}% or higher to earn your TradeIQ Certificate.
+        </p>
+        <p className="text-sm text-slate-500 mb-6 -mt-4">
+          Answers are not marked as you go. You get your score at the end, and each attempt draws a fresh set of questions.
         </p>
 
         {!allCompleted ? (
@@ -283,13 +286,13 @@ export default function FinalAssessmentView() {
       {questionType !== "multiple-choice" ? (
         <div className="mb-5">
           {questionType === "fill-in-the-blank" && (
-            <FillInBlankQuestion key={`fb-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation />
+            <FillInBlankQuestion key={`fb-${current}`} question={question} answered={false} onAnswered={record} showExplanation={false} />
           )}
           {questionType === "sorting" && (
-            <SortingQuestion key={`so-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation />
+            <SortingQuestion key={`so-${current}`} question={question} answered={false} onAnswered={record} showExplanation={false} />
           )}
           {questionType === "term-match" && (
-            <TermMatchQuestion key={`tm-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation />
+            <TermMatchQuestion key={`tm-${current}`} question={question} answered={false} onAnswered={record} showExplanation={false} />
           )}
         </div>
       ) : (
@@ -298,54 +301,37 @@ export default function FinalAssessmentView() {
 
       <div className="space-y-2.5 mb-5">
         {question.options.map((opt, idx) => {
-          const isCorrect = idx === question.answer;
           const isSelected = idx === selected;
-          let style = "border-tiq-border bg-white hover:border-tiq-mint/30 text-slate-700";
-          if (answered) {
-            if (isCorrect) style = "border-emerald-500/50 bg-emerald-500/10 text-tiq-ink";
-            else if (isSelected) style = "border-red-500/50 bg-red-500/10 text-tiq-ink";
-            else style = "border-tiq-border bg-tiq-mintLight/50 text-slate-500";
-          }
+          const style = isSelected
+            ? "border-tiq-mint bg-tiq-mint/10 text-tiq-ink"
+            : "border-tiq-border bg-white hover:border-tiq-mint/30 text-slate-700";
           return (
             <button
               key={idx}
-              onClick={() => choose(idx)}
-              disabled={answered}
+              onClick={() => setSelected(idx)}
+              aria-pressed={isSelected}
               className={`w-full text-left px-4 py-3 rounded-lg border transition flex items-center gap-3 ${style}`}
             >
               <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-mono-tiq shrink-0">
                 {String.fromCharCode(65 + idx)}
               </span>
               <span className="text-sm flex-1">{opt}</span>
-              {answered && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
-              {answered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-red-500 shrink-0" />}
             </button>
           );
         })}
       </div>
 
-      {answered && (
-        <div className="mb-5 p-3.5 rounded-lg bg-tiq-mintLight border border-tiq-border">
-          <p className="text-sm text-slate-700">
-            <span className={`font-semibold ${selected === question.answer ? "text-emerald-600" : "text-red-600"}`}>
-              {selected === question.answer ? "Correct! " : "Not quite. "}
-            </span>
-            {question.explain}
-          </p>
-        </div>
-      )}
+      <button
+        onClick={confirmChoice}
+        disabled={selected == null}
+        className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tiq-mint text-white font-semibold hover:bg-tiq-mint/90 transition ml-auto disabled:opacity-40"
+      >
+        {isLast ? "Submit Exam" : "Next Question"}
+        <ArrowRight className="w-4 h-4" />
+      </button>
       </>
       )}
 
-      {answered && (
-        <button
-          onClick={next}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tiq-mint text-white font-semibold hover:bg-tiq-mint/90 transition ml-auto"
-        >
-          {isLast ? "See Results" : "Next Question"}
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      )}
     </div>
   );
 }
