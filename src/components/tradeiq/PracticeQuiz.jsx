@@ -336,7 +336,7 @@ export default function PracticeQuiz({
       {questionType === "flashcard" && <FlashcardQuestion key={`fc-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation={false} />}
       {questionType === "fill-in-the-blank" && <FillInBlankQuestion key={`fb-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation={false} />}
       {questionType === "sorting" && <SortingQuestion key={`so-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation={false} />}
-      {questionType === "term-match" && <TermMatchQuestion key={`tm-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation={false} />}
+      {questionType === "term-match" && <TermMatchQuestion key={`tm-${current}`} question={question} answered={answered} onAnswered={chooseTyped} showExplanation={false} allowRetry />}
 
       {/* Correct → recall popup IS the advance control (tap = grade + next).
           No separate "Next" button anywhere. Wrong → auto-advances after a beat. */}

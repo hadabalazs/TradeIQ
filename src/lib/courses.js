@@ -306,7 +306,7 @@ export function diversifyQuestionTypes(question) {
     const correctText = question.options[question.answer];
     const types = ["flashcard"];
     // Only use fill-in-the-blank for short answers that are practical to type
-    if (correctText.length <= 45) {
+    if (canBeFillInBlank(question)) {
       types.push("fill-in-the-blank");
     }
     const chosenType = types[Math.floor(Math.random() * types.length)];
@@ -328,6 +328,20 @@ export function diversifyQuestionTypes(question) {
     }
   }
   return question;
+}
+
+// A multiple-choice question only works as fill-in-the-blank when the answer is
+// something a learner who knows it would type: a short term, not a sentence. And
+// "Which of the following…" stems make no sense once the options are hidden.
+const FILL_IN_MAX_WORDS = 4;
+const OPTION_DEPENDENT_STEM = /\b(which|what) (of the following|statement|option|choice)\b|\bnot true\b|\bexcept\b|\ball of the above\b|\bnone of the above\b/i;
+export function canBeFillInBlank(q) {
+  const t = (q?.options?.[q.answer] || "").trim();
+  if (!t || t.length > 45) return false;
+  if (t.split(/\s+/).length > FILL_IN_MAX_WORDS) return false;
+  if (OPTION_DEPENDENT_STEM.test(q.q || "")) return false;
+  if ((q.options || []).some((o) => /\b(all|none|both) of the above\b/i.test(o))) return false;
+  return true;
 }
 
 // Diversify a quiz array: interleave MCQ at every even position with a cycling
@@ -361,8 +375,7 @@ export function diversifyQuizArray(questions, { allowSelfGraded = true } = {}) {
     return { ...q, questionType: "fill-in-the-blank", q: q.q + " _______", answerText: correctText };
   }
   function canFillBlank(q) {
-    const t = q.options?.[q.answer] || "";
-    return t.length > 0 && t.length <= 45;
+    return canBeFillInBlank(q);
   }
   function isPlainMcq(q) {
     return !q.questionType || q.questionType === "multiple-choice";
@@ -465,20 +478,30 @@ export const MODULE_QUIZ_LENGTH = 20;
 // Exam LENGTH is unchanged — typed questions take slots rather than being added
 // on top, so the exam doesn't silently get longer. They are capped at roughly a
 // third so the exam stays anchored in its authored content.
+//
+// Retakes: with only the authored set, a retake asked almost the same questions
+// again. Up to a fifth of the slots are therefore drawn from the module topic
+// multiple-choice questions, and the authored questions used are a random subset,
+// so consecutive attempts differ. Authored questions are always at least half.
 export function buildFinalExamPool(course) {
   const authored = (course?.finalAssessment || []).filter((q) => q.questionType !== "flashcard");
   if (authored.length === 0) return [];
 
-  const typed = (course?.modules || [])
-    .flatMap((m) => (m.topics || []).map((t) => ({ t, m })))
-    .flatMap(({ t }) => (t.quiz || []).map((q) => ({ ...q, _topicId: t.id })))
-    .filter((q) => q.questionType && q.questionType !== "flashcard" && q.questionType !== "multiple-choice");
+  const moduleQuestions = (course?.modules || [])
+    .flatMap((m) => (m.topics || []).flatMap((t) => (t.quiz || []).map((q) => ({ ...q, _topicId: t.id }))));
+  const typed = moduleQuestions
+    .filter((q) => q.questionType && q.questionType !== "flashcard" && q.questionType !== "multiple-choice" && q.questionType !== "dilemma");
+  const authoredKeys = new Set(authored.map((q) => q.q));
+  const moduleMcq = moduleQuestions
+    .filter((q) => (!q.questionType || q.questionType === "multiple-choice") && Array.isArray(q.options) && q.answer != null && !authoredKeys.has(q.q));
 
   const total = authored.length;
   const typedSlots = Math.min(typed.length, Math.floor(total / 3));
+  const mcqSlots = Math.min(moduleMcq.length, Math.floor(total / 5), Math.max(0, total - typedSlots - Math.ceil(total / 2)));
   const picked = [
     ...shuffle(typed).slice(0, typedSlots),
-    ...shuffle(authored).slice(0, total - typedSlots),
+    ...shuffle(moduleMcq).slice(0, mcqSlots),
+    ...shuffle(authored).slice(0, total - typedSlots - mcqSlots),
   ];
   return shuffle(picked);
 }

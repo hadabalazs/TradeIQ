@@ -11,7 +11,10 @@ function shuffle(arr) {
   return a;
 }
 
-export default function TermMatchQuestion({ question, answered, onAnswered, showExplanation }) {
+// `allowRetry` keeps the "Try Again" button after a wrong check. Only for
+// ungraded practice: once the right/wrong lines are shown, a retry is no longer
+// a test, so in graded quizzes and the final exam the first check is the answer.
+export default function TermMatchQuestion({ question, answered, onAnswered, showExplanation, allowRetry = false }) {
   const { pairs, q: instruction } = question;
 
   const [terms, setTerms] = useState(() => shuffle(pairs.map((p, i) => ({ text: p.term, originalIndex: i }))));
@@ -135,6 +138,7 @@ export default function TermMatchQuestion({ question, answered, onAnswered, show
   const handleCheck = () => {
     setChecked(true);
     if (allCorrect) onAnswered(true);
+    else if (!allowRetry) onAnswered(false);
   };
 
   const handleContinue = () => {
@@ -279,7 +283,7 @@ export default function TermMatchQuestion({ question, answered, onAnswered, show
         </Button>
       )}
 
-      {checked && !answered && !allCorrect && (
+      {allowRetry && checked && !answered && !allCorrect && (
         <div className="flex items-center gap-3 flex-wrap">
           <div className="text-sm text-slate-600">
             <span className="font-semibold text-tiq-mint">{correctCount}</span> of {pairs.length} correct

@@ -4,6 +4,7 @@ import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { isTypedAnswerCorrect } from "@/lib/answerMatch";
 
 // Flashcard: user reveals the answer, then self-assesses
 export function FlashcardQuestion({ question, answered, onAnswered, showExplanation }) {
@@ -71,14 +72,14 @@ export function FlashcardQuestion({ question, answered, onAnswered, showExplanat
   );
 }
 
-// Fill-in-the-blank: user types the answer, case-insensitive match
+// Fill-in-the-blank: user types the answer. Graded leniently (case, punctuation,
+// articles, "Long name (ABBR)" forms) — see answerMatch.js.
 export function FillInBlankQuestion({ question, answered, onAnswered, showExplanation }) {
   const [input, setInput] = useState("");
   const parts = question.q.split("_______");
 
   const submit = () => {
-    const correct = input.trim().toLowerCase() === (question.answerText || "").trim().toLowerCase();
-    onAnswered(correct);
+    onAnswered(isTypedAnswerCorrect(input, question));
   };
 
   return (
@@ -153,10 +154,8 @@ export function SortingQuestion({ question, answered, onAnswered, showExplanatio
     onAnswered(correct);
   };
 
-  const letterFor = (item) => {
-    const correctIdx = question.options.indexOf(item);
-    return String.fromCharCode(65 + correctIdx);
-  };
+  // The badge is the item's CURRENT position. It used to be the item's correct
+  // position, which gave the answer away: sorting the badges A, B, C… solved it.
 
   return (
     <div className="space-y-5">
@@ -195,7 +194,7 @@ export function SortingQuestion({ question, answered, onAnswered, showExplanatio
                           </span>
                         )}
                         <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-mono-tiq shrink-0 text-slate-500">
-                          {letterFor(item)}
+                          {i + 1}
                         </span>
                         <span className="text-sm flex-1 text-slate-700">{item}</span>
                         {isCorrectPos && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
@@ -247,7 +246,7 @@ export function SortingQuestion({ question, answered, onAnswered, showExplanatio
             {question.options.map((opt, i) => (
               <div key={i} className="text-sm text-slate-700 flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-tiq-mint/10 border border-tiq-mint/30 flex items-center justify-center text-[10px] font-mono-tiq text-tiq-mint shrink-0 font-bold">
-                  {String.fromCharCode(65 + i)}
+                  {i + 1}
                 </span>
                 <span className="flex-1">{opt}</span>
               </div>
